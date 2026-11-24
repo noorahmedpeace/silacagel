@@ -8,10 +8,33 @@ import {
   defaultSeoImage,
   siteName,
 } from "@/lib/seo";
-import { moqStatement, packSizeRange, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
+import { moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
 import { getLandingSeoImage } from "@/lib/seo-images";
 import { gramSizeLandingInputs } from "@/lib/seo-landing-pages-sizes";
 import { globalSupplierLandingInput } from "@/lib/seo-landing-pages-global";
+
+// PKR figures for the Roman Urdu "rate" FAQ, read from the /pricing table so a
+// price change cannot leave this answer behind (it once still said 3g = Rs 2.64
+// two months after the table had moved).
+function faqRupees(n: number) {
+  return `Rs ${Number.isInteger(n) ? n.toLocaleString("en-US") : n.toFixed(2)}`;
+}
+function faqItems(title: string) {
+  return priceGroups.find((group) => group.title === title)?.items ?? [];
+}
+function faqSpan(items: { unitPrice: number; grams: number }[]) {
+  const lo = items[0];
+  const hi = items[items.length - 1];
+  return `${faqRupees(lo.unitPrice)} (${lo.grams}g) se ${faqRupees(hi.unitPrice)} (${hi.grams}g)`;
+}
+const faqBulkStrip = faqItems("Bulk & Strip");
+const faqStrip1kg = faqBulkStrip.find((item) => item.grams === 1000);
+const pakistanRateFaqAnswer =
+  `Reference rates: chhote PP bags ${faqSpan(faqItems("Small Sizes"))} per piece, ` +
+  `paper sachets ${faqSpan(faqItems("Paper Sachet"))}, ` +
+  `bulk packs ${faqSpan(faqBulkStrip.filter((item) => item.grams < 1000))}` +
+  (faqStrip1kg ? `, aur 1 kg container strip ${faqRupees(faqStrip1kg.unitPrice)}` : "") +
+  ". Quantity par rate behtar hota hai; exact quote ke liye WhatsApp par size aur quantity bhejein.";
 
 export type SeoLandingPage = {
   slug: string;
@@ -4173,15 +4196,12 @@ export const seoLandingPages = {
       },
       // The five below target real local search behaviour, two of them in Roman
       // Urdu on purpose: Pakistani buyers search that way and none of the
-      // competitors in this result set write it. No PKR figures are quoted -
-      // the owner has not supplied real price bands yet, and an invented number
-      // in an FAQ is worse than none. Add the bands here the day they exist.
+      // competitors in this result set write it.
       {
         question: "Silica gel ka rate kya hai in Pakistan?",
-        // Real published reference prices (owner-supplied list, 2026-08-06) -
-        // the same numbers the /pricing table and calculator use, so this
-        // answer can never drift from the site's own published rates.
-        answer: "Reference rates: chhote PP bags Rs 0.92 (0.5g) se Rs 2.64 (3g) per piece, paper sachets Rs 2.38 (2g) se Rs 23.76 (20g), bulk packs Rs 33 (25g) se Rs 660 (500g), aur 1 kg container strip Rs 1,254. Quantity par rate behtar hota hai; exact quote ke liye WhatsApp par size aur quantity bhejein.",
+        // Built from priceGroups (see pakistanRateFaqAnswer at the top), the
+        // same numbers the /pricing table and calculator use.
+        answer: pakistanRateFaqAnswer,
       },
       {
         question: "Karachi mein silica gel kahan milta hai?",
