@@ -140,6 +140,8 @@ indicator cards are documented per supplied lot.
 
 ## Core resources
 
+- [Silica gel exporter](${absoluteUrl("/silica-gel-exporter")}): export terms in one place, USD prices FOB Karachi, ports, HS 2811.22, documents, 50/50 payment, sea transit times
+- [Silica gel sachets](${absoluteUrl("/silica-gel-sachets")}): every sachet size 0.5 g-20 g in PP and paper, with the USD price per 1,000
 - [Silica gel supplier](${absoluteUrl("/silica-gel-supplier")}): packets, bulk beads, cargo strips, and private label from one supplier, no minimum order
 - [Indicative price list](${absoluteUrl("/pricing")}): USD ranges per size, no minimum order quantity, Incoterms
 - [1g silica gel sachets](${absoluteUrl("/1g-silica-gel-sachets")}): dosage, materials, custom print, MOQ, export terms for the 1 g size
@@ -374,7 +376,7 @@ A: 190+ countries by the company's own count (not independently audited), with d
 Source: [/export](${absoluteUrl("/export")})
 
 **Q: How long is the lead time for silica gel orders from Karachi?**
-A: Standard sizes typically dispatch in 3-7 days from order confirmation. Private-label print runs add 5-10 days for plate setup and approval. Final dispatch timing is confirmed at quote stage with the buyer's chosen Incoterm.
+A: Stock sizes dispatch within 24 hours of order confirmation. Larger export runs are cargo-ready 7-15 days after specification sign-off, and private-label print runs add 5-10 days for plate setup and approval.
 Source: [/products/retail-sachets](${absoluteUrl("/products/retail-sachets")})
 
 **Q: What documentation should buyers request for a moisture-damage claim?**

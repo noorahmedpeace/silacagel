@@ -24,8 +24,8 @@ const steps = [
   },
   {
     n: "3",
-    title: "Free sample, then we ship",
-    text: "Samples are free and ready to go: same day inside Karachi, or worldwide on your own DHL/courier account. Stock orders dispatch within 24 hours.",
+    title: "Sample first, then we ship",
+    text: "A 200-300 g sample is free; you pay the courier. Same day inside Karachi, or worldwide on your own DHL or courier account. Stock orders dispatch within 24 hours.",
   },
 ];
 

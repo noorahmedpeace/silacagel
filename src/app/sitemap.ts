@@ -44,7 +44,6 @@ const REDIRECTED_SLUGS = new Set<string>([
   "blue-silica-gel",
   "orange-silica-gel",
   "electronics-packaging",
-  "silica-gel-exporter",
   "silica-gel-manufacturer-exporter",
   "silica-gel-exporter-usa",
   "silica-gel-exporter-canada",

@@ -12,6 +12,7 @@ import { moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRan
 import { getLandingSeoImage } from "@/lib/seo-images";
 import { gramSizeLandingInputs } from "@/lib/seo-landing-pages-sizes";
 import { globalSupplierLandingInput } from "@/lib/seo-landing-pages-global";
+import { silicaGelExporterPage, silicaGelSachetsPage } from "@/lib/seo-landing-pages-export";
 
 // PKR figures for the Roman Urdu "rate" FAQ, read from the /pricing table so a
 // price change cannot leave this answer behind (it once still said 3g = Rs 2.64
@@ -93,6 +94,8 @@ export type SeoLandingPage = {
   comparison?: {
     title: string;
     intro: string;
+    /** Header over the row labels; defaults to "Buyer question". */
+    firstColumnLabel?: string;
     columns: [string, string, string];
     rows: Array<{
       label: string;
@@ -166,6 +169,15 @@ export type KeywordClusterInput = {
   relatedLinks: SeoLandingPage["relatedLinks"];
   faqs: SeoLandingPage["faqs"];
 };
+
+// Each gram-size page links up to the all-sizes sachet page first, so the hub
+// gets the internal links and a buyer on "5g" can see every size and price.
+function withSachetHubLink(input: KeywordClusterInput): KeywordClusterInput {
+  return {
+    ...input,
+    relatedLinks: [{ label: "All sachet sizes, USD per 1,000", href: "/silica-gel-sachets" }, ...input.relatedLinks],
+  };
+}
 
 function keywordClusterPage(input: KeywordClusterInput): SeoLandingPage {
   return {
@@ -619,6 +631,8 @@ const highIntentSeoLandingPages = {
       ],
     },
     relatedLinks: [
+      { label: "Silica gel exporter", href: "/silica-gel-exporter" },
+      { label: "Silica gel sachets, 0.5 g-20 g", href: "/silica-gel-sachets" },
       { label: "Silica gel supplier", href: "/silica-gel-supplier" },
       { label: "Export markets", href: "/export" },
       { label: "Bulk silica gel", href: "/bulk-silica-gel-desiccant" },
@@ -631,7 +645,7 @@ const highIntentSeoLandingPages = {
       { question: "Can one manufacturer supply packets and bulk silica gel?", answer: "A stronger B2B supplier should be able to discuss packets, bulk bags, cargo strips, and private-label programs in one RFQ path." },
       { question: "Does DryGelWorld export silica gel worldwide?", answer: "Yes, export orders ship from Karachi on FOB, CIF, or EXW terms with COO, COA, packing list, and SDS documentation coordinated before dispatch." },
       { question: "What documents matter for silica gel buyers?", answer: "Most industrial buyers request SDS and COA first, then ISO, labeling, DMF-free, or market-specific statements where relevant." },
-      { question: "What is the typical manufacturer lead time?", answer: "Standard stock formats may dispatch in roughly 3-7 days, while printed private-label runs commonly add 5-10 days. Final timing is confirmed against quantity, artwork, packing, and destination." },
+      { question: "What is the typical manufacturer lead time?", answer: "Stock formats dispatch within 24 hours. Larger export runs are cargo-ready 7-15 days after specification sign-off, and printed private-label runs add 5-10 days after artwork approval." },
       { question: "Can a manufacturer quote FOB, CIF, EXW, and DAP?", answer: "Yes. DryGelWorld discusses EXW, FOB Karachi, CIF, and DAP after the destination, shipment volume, packing, and buyer logistics requirements are clear." },
     ],
   }),
@@ -3302,11 +3316,14 @@ const highIntentSeoLandingPages = {
   // RFQ specs, buying steps, metadata, and JSON-LD like every other slug.
   // Top node of the topical map: entity statement + routes to every layer.
   "global-silica-gel-supplier": keywordClusterPage(globalSupplierLandingInput),
-  "1g-silica-gel-sachets": keywordClusterPage(gramSizeLandingInputs["1g-silica-gel-sachets"]),
-  "2g-silica-gel-sachets": keywordClusterPage(gramSizeLandingInputs["2g-silica-gel-sachets"]),
-  "5g-silica-gel-sachets": keywordClusterPage(gramSizeLandingInputs["5g-silica-gel-sachets"]),
-  "10g-silica-gel-sachets": keywordClusterPage(gramSizeLandingInputs["10g-silica-gel-sachets"]),
+  "1g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["1g-silica-gel-sachets"])),
+  "2g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["2g-silica-gel-sachets"])),
+  "5g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["5g-silica-gel-sachets"])),
+  "10g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["10g-silica-gel-sachets"])),
   "silica-gel-per-kg": keywordClusterPage(gramSizeLandingInputs["silica-gel-per-kg"]),
+  // Hand-written, not keywordClusterPage(): see seo-landing-pages-export.ts.
+  "silica-gel-exporter": silicaGelExporterPage,
+  "silica-gel-sachets": silicaGelSachetsPage,
 } satisfies Record<string, SeoLandingPage>;
 
 export const seoLandingPages = {

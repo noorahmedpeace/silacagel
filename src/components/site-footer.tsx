@@ -43,7 +43,9 @@ const footerColumns: FooterColumn[] = [
     links: [
       { label: "Silica gel (overview)", href: "/silica-gel" },
       { label: "Silica gel packets", href: "/silica-gel-packets" },
-      { label: "1g silica gel sachets", href: "/1g-silica-gel-sachets" },
+      // The all-sizes page replaces the 1g link here; 1g and the other size
+      // pages are linked from it, and the column keeps its height.
+      { label: "Silica gel sachets, 0.5-20 g", href: "/silica-gel-sachets" },
       {
         label: "Bulk silica gel desiccant",
         href: "/bulk-silica-gel-desiccant",
@@ -191,6 +193,7 @@ const footerColumns: FooterColumn[] = [
   {
     title: "Export Markets",
     links: [
+      { label: "Silica gel exporter (terms)", href: "/silica-gel-exporter" },
       { label: "UAE silica gel supplier", href: "/export/uae" },
       { label: "Saudi Arabia supplier", href: "/export/saudi-arabia" },
       { label: "Qatar supplier", href: "/export/qatar" },

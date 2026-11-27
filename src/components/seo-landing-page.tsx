@@ -279,16 +279,18 @@ export function SeoLandingPage({ page }: SeoLandingPageProps) {
           </div>
           <div className={styles.comparisonTable}>
             <div className={styles.comparisonHeader}>
-              <strong>Buyer question</strong>
+              <strong>{page.comparison.firstColumnLabel ?? "Buyer question"}</strong>
               {page.comparison.columns.map((column) => (
                 <strong key={column}>{column}</strong>
               ))}
             </div>
-            {page.comparison.rows.map((row) => (
-              <div className={styles.comparisonRow} key={row.label}>
+            {page.comparison.rows.map((row, rowIndex) => (
+              <div className={styles.comparisonRow} key={`${row.label}-${rowIndex}`}>
                 <strong>{row.label}</strong>
                 {row.values.map((value, index) => (
-                  <span key={`${row.label}-${page.comparison?.columns[index]}`}>
+                  // data-label prints the column name beside each value on
+                  // phones, where the header row is hidden and cells stack.
+                  <span key={`${rowIndex}-${index}`} data-label={page.comparison?.columns[index]}>
                     {value.startsWith("/") ? (
                       <Link href={value}>Open {page.comparison?.columns[index]} page</Link>
                     ) : (

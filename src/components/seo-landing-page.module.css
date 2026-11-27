@@ -582,6 +582,24 @@
     border-right: none;
     border-bottom: 1px solid var(--ds-hairline);
   }
+  /* Stacked cells lost their column names: a phone read "PP", then
+     "USD 3.85", with nothing saying which was which. The header row hides
+     and each value carries its own column name from data-label. */
+  .comparisonHeader { display: none; }
+  .comparisonRow span {
+    display: grid;
+    grid-template-columns: minmax(84px, 34%) 1fr;
+    column-gap: 12px;
+    align-items: baseline;
+  }
+  .comparisonRow span::before {
+    content: attr(data-label);
+    color: var(--ds-text-muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
 }
 
 /* ─────────────────────── QUOTE CHECKLIST + FORM ─────────────────────── */

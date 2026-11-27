@@ -155,12 +155,11 @@ const nextConfig: NextConfig = {
       // three pages competing for the same queries ("silica gel manufacturer",
       // "silica gel desiccant factory", "plant cost") at positions 50-85 —
       // classic three-way cannibalization. /silica-gel-manufacturer wins as
-      // the clean head-term slug; its content now carries the exporter angle.
-      {
-        source: "/silica-gel-exporter",
-        destination: "/silica-gel-manufacturer",
-        permanent: true,
-      },
+      // the clean head-term slug.
+      // /silica-gel-exporter left this rule on 27 Nov 2026: it is a real page
+      // again, written for export buyers (USD, FOB, ports, documents), because
+      // US "silica gel exporter" had no page of ours to rank and the old
+      // three-way overlap is gone (see seo-landing-pages-export.ts).
       {
         source: "/silica-gel-manufacturer-exporter",
         destination: "/silica-gel-manufacturer",

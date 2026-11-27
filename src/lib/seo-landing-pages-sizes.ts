@@ -199,7 +199,7 @@ export const gramSizeLandingInputs = {
       parts: [
         { text: "DryGelWorld publishes indicative ex-factory USD references for every sachet size on the " },
         { href: "/pricing", label: "silica gel pricing page" },
-        { text: "; the 1g reference there is a few tenths of a US cent per piece before freight, with the exact figure set by material, print, quantity, and Incoterm. There is no minimum order: trial orders are supported and volume pricing applies at recurring monthly quantities. Plain 1g sachets ship from stock in about 3-7 days; printed private-label runs add 5-10 days after artwork approval. Bulk buyers who fill their own sachets can compare against " },
+        { text: "; the 1g reference there is a few tenths of a US cent per piece before freight, with the exact figure set by material, print, quantity, and Incoterm. There is no minimum order: trial orders are supported and volume pricing applies at recurring monthly quantities. Plain 1g sachets dispatch from stock within 24 hours; printed private-label runs add 5-10 days after artwork approval. Bulk buyers who fill their own sachets can compare against " },
         { href: "/silica-gel-beads", label: "loose silica gel beads" },
         { text: ", and distributors can review the " },
         { href: "/private-label", label: "private-label desiccant packet program" },
@@ -348,7 +348,7 @@ export const gramSizeLandingInputs = {
       parts: [
         { text: "Indicative ex-factory USD references for the 2g size are published on the " },
         { href: "/pricing", label: "pricing page" },
-        { text: ". There is no minimum order and trial orders are supported; plain sachets ship in about 3-7 days from stock and printed runs add 5-10 days after artwork approval. If the pack is smaller, see " },
+        { text: ". There is no minimum order and trial orders are supported; plain sachets dispatch from stock within 24 hours and printed runs add 5-10 days after artwork approval. If the pack is smaller, see " },
         { href: "/1g-silica-gel-sachets", label: "1g silica gel sachets" },
         { text: "; if it is a master carton, see " },
         { href: "/5g-silica-gel-sachets", label: "5g" },
@@ -384,7 +384,7 @@ export const gramSizeLandingInputs = {
       {
         question: "What is the MOQ and lead time for 2g sachets?",
         answer:
-          "There is no minimum order quantity, and trial orders are supported; only printed private-label runs carry a minimum. Plain sachets typically ship from stock in 3-7 days; printed private-label runs add about 5-10 days after artwork approval.",
+          "There is no minimum order quantity, and trial orders are supported; only printed private-label runs carry a minimum. Plain sachets dispatch from stock within 24 hours; printed private-label runs add about 5-10 days after artwork approval.",
       },
       ...exportFaqs,
     ],
@@ -465,7 +465,7 @@ export const gramSizeLandingInputs = {
       parts: [
         { text: "Indicative ex-factory USD references for the 5g size are published on the " },
         { href: "/pricing", label: "pricing page" },
-        { text: ". There is no minimum order and trial orders are supported; plain sachets ship in about 3-7 days from stock and printed runs add 5-10 days after artwork approval. Footwear and leather buyers should read the " },
+        { text: ". There is no minimum order and trial orders are supported; plain sachets dispatch from stock within 24 hours and printed runs add 5-10 days after artwork approval. Footwear and leather buyers should read the " },
         { href: "/blog/silica-gel-for-leather-and-footwear-export", label: "leather and footwear export guide" },
         { text: " and the " },
         { href: "/industries/leather-footwear-export", label: "leather and footwear industry page" },
@@ -501,7 +501,7 @@ export const gramSizeLandingInputs = {
       {
         question: "What is the MOQ and lead time for 5g sachets?",
         answer:
-          "There is no minimum order quantity, and trial orders are supported; only printed private-label runs carry a minimum. Plain sachets typically ship from stock in 3-7 days; printed private-label runs add about 5-10 days after artwork approval.",
+          "There is no minimum order quantity, and trial orders are supported; only printed private-label runs carry a minimum. Plain sachets dispatch from stock within 24 hours; printed private-label runs add about 5-10 days after artwork approval.",
       },
       ...exportFaqs,
     ],
@@ -582,7 +582,7 @@ export const gramSizeLandingInputs = {
       parts: [
         { text: "Indicative ex-factory USD references for the 10g size are published on the " },
         { href: "/pricing", label: "pricing page" },
-        { text: ". There is no minimum order and trial orders are supported; plain sachets ship in about 3-7 days from stock and printed runs add 5-10 days after artwork approval. For larger packs see " },
+        { text: ". There is no minimum order and trial orders are supported; plain sachets dispatch from stock within 24 hours and printed runs add 5-10 days after artwork approval. For larger packs see " },
         { href: "/bulk-silica-gel-desiccant", label: "25g-500g bulk silica gel packs" },
         { text: ", and for the container itself see " },
         { href: "/container-desiccant-strips", label: "container desiccant strips" },
@@ -618,7 +618,7 @@ export const gramSizeLandingInputs = {
       {
         question: "What is the MOQ and lead time for 10g sachets?",
         answer:
-          "There is no minimum order quantity, and trial orders are supported; only printed private-label runs carry a minimum. Plain sachets typically ship from stock in 3-7 days; printed private-label runs add about 5-10 days after artwork approval.",
+          "There is no minimum order quantity, and trial orders are supported; only printed private-label runs carry a minimum. Plain sachets dispatch from stock within 24 hours; printed private-label runs add about 5-10 days after artwork approval.",
       },
       ...exportFaqs,
     ],

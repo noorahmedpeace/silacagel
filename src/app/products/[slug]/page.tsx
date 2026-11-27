@@ -358,7 +358,7 @@ const productFaqs = {
     },
     {
       q: "How long is the lead time for retail silica gel sachet orders?",
-      a: "Standard sizes (0.5g-3g) typically ship in 3-7 days from confirmation. Private-label print runs add 5-10 days for plate set-up and approval. Final dispatch is confirmed at quote stage with the buyer's Incoterm.",
+      a: "Stock sizes dispatch within 24 hours of confirmation. Private-label print runs add 5-10 days for plate set-up and approval, and larger export runs are cargo-ready 7-15 days after specification sign-off.",
     },
   ],
   "paper-sachets": [

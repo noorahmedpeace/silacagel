@@ -7,9 +7,12 @@ import styles from "../strategy-pages.module.css";
 import { contactEmailChannels, createMailtoHref } from "@/lib/product-data";
 import { exportHreflangAlternates, exportMarkets } from "./markets";
 
-const pageTitle = "Silica Gel Exporter | Worldwide B2B Desiccant Supply";
+// Retitled 27 Nov 2026 as the country hub. "Silica gel exporter" now has its
+// own page (/silica-gel-exporter), and two pages titled for the same query
+// split it; this one keeps the per-country job it actually does.
+const pageTitle = "Silica Gel Export Markets | Ports, Customs & Terms by Country";
 const pageDescription =
-  "Silica gel exporter from Pakistan for worldwide B2B supply. Request FOB, CIF, EXW or DAP quotes for packets, bulk beads, private label and cargo strips.";
+  "Silica gel export pages by country: ports, HS code and customs notes, transit times from Karachi, and FOB, CIF, EXW or DAP quotes for sachets, beads and container strips.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -88,11 +91,12 @@ export default function ExportPage() {
       />
       <section className={styles.hero}>
         <span className={styles.kicker}>Export Supply</span>
-        <h1>Silica gel exporter for worldwide B2B supply.</h1>
+        <h1>Silica gel export, country by country.</h1>
         <p>
-          A dedicated global buying path for importers, packagers, distributors, and
-          manufacturers sourcing bulk desiccant packets, cargo strips, and documentation-backed
-          moisture control products on EXW, FOB, CIF, or DAP terms.
+          Ports, customs notes and transit times for each market, for importers, packagers and
+          distributors buying on EXW, FOB, CIF or DAP terms. The terms that apply everywhere (USD
+          prices, samples, payment and documents) are on the{" "}
+          <Link href="/silica-gel-exporter">silica gel exporter page</Link>.
         </p>
         <Link className={styles.cta} href="/request-a-quote">Request Export Quote</Link>
       </section>
