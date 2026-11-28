@@ -69,7 +69,7 @@ export const gramSizeLandingInputs = {
     slug: "1g-silica-gel-sachets",
     title: "1g Silica Gel Sachets | Manufacturer, Wholesale & Export",
     metaDescription:
-      "1g silica gel sachets from a Karachi manufacturer: dosage per pack, paper and non-woven materials, custom printing, MOQ, indicative USD pricing, and worldwide export. ISO 9001:2015. Request a quote.",
+      "1g silica gel sachets from a Karachi manufacturer: dosage per pack, paper and non-woven outers, custom print, indicative USD prices and worldwide export.",
     kicker: "1g silica gel sachets",
     h1: "1g silica gel sachets, direct from the manufacturer.",
     lead:
@@ -630,7 +630,7 @@ export const gramSizeLandingInputs = {
     slug: "silica-gel-per-kg",
     title: "Silica Gel per kg | Bags, Bulk Price Basis & Export Supply",
     metaDescription:
-      "Buy silica gel by the kilogram from a Karachi manufacturer: 1, 5, 10, and 25 kg bags, drums and jumbo bags, indicative USD per kg, PKR quotes for Pakistan, MOQ, regeneration, and export terms.",
+      "Buy silica gel by the kilogram from Karachi: 1, 5, 10 and 25 kg bags, drums and jumbo bags, indicative USD per kg for export and PKR quotes for Pakistan.",
     kicker: "Silica gel per kg",
     h1: "Silica gel by the kilogram, in bags and bulk.",
     lead:

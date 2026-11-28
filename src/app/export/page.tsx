@@ -10,9 +10,9 @@ import { exportHreflangAlternates, exportMarkets } from "./markets";
 // Retitled 27 Nov 2026 as the country hub. "Silica gel exporter" now has its
 // own page (/silica-gel-exporter), and two pages titled for the same query
 // split it; this one keeps the per-country job it actually does.
-const pageTitle = "Silica Gel Export Markets | Ports, Customs & Terms by Country";
+const pageTitle = "Silica Gel Export Markets | Ports & Customs by Country";
 const pageDescription =
-  "Silica gel export pages by country: ports, HS code and customs notes, transit times from Karachi, and FOB, CIF, EXW or DAP quotes for sachets, beads and container strips.";
+  "Silica gel export pages by country: ports, HS code and customs notes, sea transit from Karachi, and FOB, CIF, EXW or DAP quotes for sachets, beads and strips.";
 
 export const metadata: Metadata = {
   title: pageTitle,

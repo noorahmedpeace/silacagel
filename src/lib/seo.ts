@@ -74,16 +74,24 @@ export function compactMetaDescription(description: string, limit = META_DESCRIP
   // and /drygelworld went to Google with a description starting at "com".
   // A sentence assembled from the middle of the text is worse than a plain
   // word-boundary truncation, so fall through to that instead.
-  const matches = [...description.matchAll(/[^.!?]+[.!?]+(?=\s|$)/g)];
-  if (matches.length && matches[0].index === 0) {
-    let assembled = "";
-    for (const match of matches) {
-      const candidate = assembled ? `${assembled} ${match[0].trim()}` : match[0].trim();
-      if (candidate.length > limit) break;
-      assembled = candidate;
-    }
-    if (assembled.length >= 70) return assembled;
+  //
+  // 28 Nov 2026: sentences are now split only where end punctuation is
+  // followed by a space and a capital, digit or quote. The old scan treated
+  // any dot as a possible end, so a decimal ("0.5 g") or a code before the
+  // first full stop made it fail and fall back to an ellipsis trim; 48 live
+  // descriptions ended in "…" that way. Splitting this way always starts at
+  // character 0, so the mid-string bug above cannot return.
+  const sentences = description
+    .split(/(?<=[.!?])\s+(?=[A-Z0-9"“‘'(])/u)
+    .map((sentence) => sentence.trim())
+    .filter(Boolean);
+  let assembled = "";
+  for (const sentence of sentences) {
+    const candidate = assembled ? `${assembled} ${sentence}` : sentence;
+    if (candidate.length > limit) break;
+    assembled = candidate;
   }
+  if (assembled.length >= 70) return assembled;
 
   return truncateAtWord(description, limit);
 }

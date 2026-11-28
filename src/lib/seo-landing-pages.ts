@@ -1,4 +1,4 @@
-﻿import type { Metadata } from "next";
+import type { Metadata } from "next";
 import {
   absoluteUrl,
   brandDomain,
@@ -23,19 +23,26 @@ function faqRupees(n: number) {
 function faqItems(title: string) {
   return priceGroups.find((group) => group.title === title)?.items ?? [];
 }
-function faqSpan(items: { unitPrice: number; grams: number }[]) {
+// Returns null for an empty group, so a renamed price group drops one clause
+// from the answer instead of throwing while every landing page loads.
+function faqSpan(label: string, items: { unitPrice: number; grams: number }[]) {
+  if (items.length === 0) return null;
   const lo = items[0];
   const hi = items[items.length - 1];
-  return `${faqRupees(lo.unitPrice)} (${lo.grams}g) se ${faqRupees(hi.unitPrice)} (${hi.grams}g)`;
+  return `${label} ${faqRupees(lo.unitPrice)} (${lo.grams}g) se ${faqRupees(hi.unitPrice)} (${hi.grams}g)`;
 }
 const faqBulkStrip = faqItems("Bulk & Strip");
 const faqStrip1kg = faqBulkStrip.find((item) => item.grams === 1000);
+const faqRateParts = [
+  faqSpan("chhote PP bags", faqItems("Small Sizes")),
+  faqSpan("paper sachets", faqItems("Paper Sachet")),
+  faqSpan("bulk packs", faqBulkStrip.filter((item) => item.grams < 1000)),
+  faqStrip1kg ? `1 kg container strip ${faqRupees(faqStrip1kg.unitPrice)}` : null,
+].filter((part): part is string => part !== null);
 const pakistanRateFaqAnswer =
-  `Reference rates: chhote PP bags ${faqSpan(faqItems("Small Sizes"))} per piece, ` +
-  `paper sachets ${faqSpan(faqItems("Paper Sachet"))}, ` +
-  `bulk packs ${faqSpan(faqBulkStrip.filter((item) => item.grams < 1000))}` +
-  (faqStrip1kg ? `, aur 1 kg container strip ${faqRupees(faqStrip1kg.unitPrice)}` : "") +
-  ". Quantity par rate behtar hota hai; exact quote ke liye WhatsApp par size aur quantity bhejein.";
+  (faqRateParts.length
+    ? `Reference rates (per piece): ${faqRateParts.slice(0, -1).join(", ")}${faqRateParts.length > 1 ? ", aur " : ""}${faqRateParts.at(-1)}. `
+    : "") + "Quantity par rate behtar hota hai; exact quote ke liye WhatsApp par size aur quantity bhejein.";
 
 export type SeoLandingPage = {
   slug: string;
@@ -343,7 +350,7 @@ const highIntentSeoLandingPages = {
     slug: "silica-gel",
     title: "Silica Gel | Types, Uses & Industrial Desiccant Supply",
     metaDescription:
-      "Silica gel explained: what it is, how it works, white vs indicating (orange/blue) types, uses, and how to buy industrial silica gel in packets, beads, and bulk from DryGelWorld.",
+      "Silica gel explained: what it is, how it works, white and indicating (blue or orange) types, uses, and buying packets, beads and bulk from Karachi.",
     kicker: "Silica gel",
     h1: "Silica gel: what it is and how to buy it.",
     lead:
@@ -425,7 +432,7 @@ const highIntentSeoLandingPages = {
     slug: "buy-silica-gel",
     title: "Buy Silica Gel in Bulk | Manufacturer-Direct Supply",
     metaDescription:
-      "Buy silica gel in bulk direct from the manufacturer. Wholesale desiccant packets, beads, and container strips with no minimum order, SDS/COA, and worldwide shipping. Get a price today.",
+      "Buy silica gel in bulk direct from a Karachi supplier: packets, beads and container strips. No minimum order, SDS and COA, shipped worldwide.",
     kicker: "Buy silica gel",
     h1: "Buy silica gel in bulk, direct from the manufacturer.",
     lead:
@@ -526,11 +533,13 @@ const highIntentSeoLandingPages = {
   }),
   "silica-gel-manufacturer": keywordClusterPage({
     slug: "silica-gel-manufacturer",
-    title: "Silica Gel Manufacturer & Exporter | Factory-Direct",
+    // "Exporter" left this title and H1 on 28 Nov 2026: /silica-gel-exporter is
+    // a page of its own again, and two pages titled for one query split it.
+    title: "Silica Gel Manufacturer | Factory-Direct Since 1983",
     metaDescription:
-      "Factory-direct silica gel manufacturer and exporter since 1983, packets, beads, and bulk desiccant with ISO 9001:2015 QC, SDS/COA, and FOB/CIF worldwide.",
+      "Factory-direct silica gel manufacturer since 1983: packets, beads and bulk desiccant with ISO 9001:2015 quality control, SDS and COA, shipped from Karachi.",
     kicker: "Silica gel manufacturer",
-    h1: "Silica gel manufacturer and exporter since 1983.",
+    h1: "Silica gel manufacturer since 1983.",
     lead:
       "Buy direct from the producer: in-house manufacturing of silica gel packets, beads, and bulk desiccant with ISO 9001:2015 quality control, full export documentation, and FOB/CIF/EXW dispatch from Karachi to worldwide destinations.",
     searchIntent:
@@ -548,7 +557,7 @@ const highIntentSeoLandingPages = {
       { label: "Cargo", title: "Container moisture control", text: "For sea freight, palletized exports, container rain risk, and long-haul shipment protection." },
     ],
     targetKeywords:
-      "Silica gel manufacturer, silica gel exporter, silica gel manufacturer exporter, silica gel company, industrial silica gel, desiccant exporter",
+      "Silica gel manufacturer, silica gel company, industrial silica gel, silica gel factory",
     formats: "Silica gel packets, bulk silica gel, cargo strips, paper sachets, private-label packets",
     buyerTypes: "Importers, distributors, packagers, warehouses, exporters, OEM buyers",
     documents: "SDS, COA, ISO support, labeling, DMF-free or market statements where valid",
@@ -812,7 +821,7 @@ const highIntentSeoLandingPages = {
     slug: "industrial-desiccant-supplier",
     title: "Industrial Desiccant & Industrial Silica Gel Supplier",
     metaDescription:
-      "Industrial desiccant supplier for industrial silica gel, desiccant bags, packaging moisture control, warehouse stock, container desiccants, SDS, COA, and export RFQs.",
+      "Industrial desiccant supplier in Karachi: silica gel, desiccant bags and container strips for packaging, warehouses and export cargo, with SDS and COA.",
     kicker: "Industrial desiccant supplier",
     h1: "Industrial desiccant supplier for factories and exporters.",
     lead:
@@ -1169,9 +1178,12 @@ const highIntentSeoLandingPages = {
   }),
   "desiccant-bags-supplier": keywordClusterPage({
     slug: "desiccant-bags-supplier",
-    title: "Desiccant Bags Supplier | Silica Gel Bags & Bulk Packs",
+    // Retitled 28 Nov 2026 for "desiccant supplier": this page sat at US
+    // positions 2-4 for it from 9 Nov with 0 clicks, under a title that named
+    // only bags (keyword audit KW-05). Re-check clicks after 4 weeks.
+    title: "Desiccant Supplier | Silica Gel Bags, Sachets & Strips",
     metaDescription:
-      "Desiccant bags supplier for silica gel bags, bulk packs, carton moisture absorbers, warehouse desiccants, container cargo protection, SDS, COA, and export RFQs.",
+      "Desiccant supplier in Karachi: silica gel bags, sachets and container strips. ISO 9001:2015, DMF-free, no minimum order, 200-300 g samples (courier paid).",
     kicker: "Desiccant bags supplier",
     h1: "Desiccant bags supplier for cartons, storage, and cargo.",
     lead:
@@ -1378,7 +1390,7 @@ const highIntentSeoLandingPages = {
     slug: "private-label",
     title: "Private Label Desiccant Packets | OEM Silica Gel",
     metaDescription:
-      "Private-label silica gel packets for brands and distributors. Compare sachet sizes, materials, print options, MOQ, cartons, SDS, COA, samples, and export terms.",
+      "Private-label silica gel packets for brands and distributors: sachet sizes, materials, print options, cartons, SDS, COA, samples and export terms.",
     kicker: "Private label desiccant packets",
     h1: "Private-label silica gel packets built for repeat supply.",
     lead:
@@ -1607,7 +1619,7 @@ const highIntentSeoLandingPages = {
     slug: "silica-gel-for-transformer-breather",
     title: "Silica Gel for Transformer Breathers | Cobalt-Free",
     metaDescription:
-      "Silica gel refill for transformer breathers. Cobalt-free orange indicating gel for REACH-sensitive and EU-bound utility and transformer OEM programs, in bulk kg with SDS, COA, and ISO 9001:2015 reference. We supply the desiccant gel, not the breather housing.",
+      "Indicating silica gel refill for transformer breathers, orange or blue, in bulk kg with SDS, COA and the ISO 9001:2015 certificate. Gel only, not the housing.",
     kicker: "Transformer breather silica gel",
     h1: "Cobalt-free orange silica gel refill for transformer breathers.",
     lead:
@@ -1862,7 +1874,7 @@ const highIntentSeoLandingPages = {
     slug: "pharmaceutical-desiccant",
     title: "Pharmaceutical Desiccant | Silica Gel for Pharma Packaging",
     metaDescription:
-      "Pharmaceutical desiccant page for silica gel packets, pharma packaging moisture control, bottle and carton desiccants, SDS, COA, documentation review, and RFQs.",
+      "Pharmaceutical desiccant: silica gel packets for bottles and cartons in pharma packaging, with SDS, COA and a documentation review before you order.",
     kicker: "Pharmaceutical desiccant",
     h1: "Pharmaceutical desiccant planning for moisture-sensitive healthcare packaging.",
     lead:
@@ -3332,7 +3344,7 @@ export const seoLandingPages = {
     slug: "silica-gel-packets",
     title: "Silica Gel Packets in Pakistan | Price & Bulk Supplier",
     metaDescription:
-      "Buy silica gel packets in Pakistan from a Karachi manufacturer. 0.5g to 20g sachets and 25g to 500g packs, PKR pricing, bulk supply, WhatsApp quotes, SDS, COA, and export support.",
+      "Buy silica gel packets in Pakistan from a Karachi manufacturer: 0.5g to 20g sachets, 25g to 500g packs, PKR prices, WhatsApp quotes, SDS and COA.",
     kicker: "Silica gel packets",
     h1: "Buy silica gel packets in Pakistan, factory-direct.",
     lead:
@@ -3773,7 +3785,7 @@ export const seoLandingPages = {
     slug: "container-desiccant-strips",
     title: "Container Desiccant Strips | Cargo Moisture Control Supplier",
     metaDescription:
-      "Container desiccant strips for 20ft and 40ft export shipments, cargo moisture control, container rain risk, pallet protection, SDS/COA support, and route planning.",
+      "Container desiccant strips for 20ft and 40ft export shipments: cargo moisture control against container rain, with SDS, COA and route planning.",
     kicker: "Container desiccant strips",
     h1: "Container desiccant strips for long-haul cargo.",
     lead:
@@ -5778,7 +5790,7 @@ export const seoLandingPages = {
     slug: "rice-export-container-desiccant",
     title: "Rice Export Container Desiccant | Karachi Supplier",
     metaDescription:
-      "Container desiccants for rice exporters shipping from Karachi - VoyaSorb hanging strips sized to the route, so bagged rice arrives without container rain damage, mould, or caked bags. SDS, COA, PKR and export quotes.",
+      "Container desiccants for rice exporters in Karachi: VoyaSorb hanging strips sized to the route against container rain, mould and caked bags. SDS and COA.",
     kicker: "Rice export protection",
     h1: "Container desiccants for rice exporters.",
     lead:

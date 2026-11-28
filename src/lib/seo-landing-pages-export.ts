@@ -15,24 +15,50 @@
  * container and packets pages read as near-copies.
  *
  * HONESTY DISCIPLINE: only ISO 9001:2015 (cert. 9101225) and a DMF-free
- * statement are claimed. No food-grade, FDA, halal, REACH or "cobalt-free"
- * claim, and no orange gel (the owner does not stock it). Beads in stock are
- * 2-4 mm (owner, 6 Sep 2026). Samples are 200-300 g, material free, courier
- * paid by the buyer. Payment terms are the owner's standing 50/50 (6 Nov
- * 2026). Stock dispatch within 24 hours is the owner's figure (25 Jul 2026);
- * 7-15 days is the export-run figure the market pages already use. Every USD
- * figure is read from priceGroups, the same source as /pricing.
+ * statement are claimed. No food-grade, FDA, halal or REACH claim, and no
+ * untested composition claim such as "no cobalt" for the white sachets (say
+ * what the fill is, not what it lacks). Orange indicating gel is not stock: it
+ * is arranged on request for larger orders (owner, 28 Nov 2026), so these
+ * pages do not offer it. Beads in stock are 2-4 mm (owner, 6 Sep 2026).
+ * Samples are 200-300 g, material free, courier paid by the buyer. Payment
+ * terms are the owner's standing 50/50 (6 Nov 2026). Stock dispatch within 24
+ * hours is the owner's figure (25 Jul 2026); 7-15 days is the export-run
+ * figure the market pages already use. Every USD figure comes from priceGroups
+ * through usdBandRange, the same band /pricing prints.
  */
 
 import type { SeoLandingPage } from "./seo-landing-pages";
-import { moqStatement, priceGroups, sachetSizeRange } from "./product-data";
+import {
+  moqStatement,
+  packSizeRange,
+  priceGroups,
+  sachetSizeRange,
+  stripSizeRange,
+  usdBandFrom,
+  usdBandRange,
+} from "./product-data";
 
 const sachetGroups = priceGroups.filter(
   (group) => group.title === "Small Sizes" || group.title === "Paper Sachet",
 );
+const sachetItems = sachetGroups.flatMap((group) =>
+  group.items.map((item) => ({ ...item, material: group.title === "Paper Sachet" ? "paper" : "PP" })),
+);
+// A renamed price group would otherwise print "USD Infinity" on a live page;
+// failing the build is the better outcome (a test also guards this).
+if (sachetItems.length === 0) {
+  throw new Error("seo-landing-pages-export: no sachet price groups found in priceGroups");
+}
+const cheapestSachet = sachetItems.reduce((lo, item) => (item.exportUsd < lo.exportUsd ? item : lo));
+const dearestSachet = sachetItems.reduce((hi, item) => (item.exportUsd > hi.exportUsd ? item : hi));
+const stripOneKg = priceGroups
+  .find((group) => group.title === "Bulk & Strip")
+  ?.items.find((item) => item.grams === 1000);
+
+const gramsLabel = (label: string) => label.replace(/\bgm\b/, "g");
 
 function usdPerThousand(exportUsd: number) {
-  return `USD ${(exportUsd * 1000).toFixed(2)}`;
+  return usdBandRange(exportUsd * 1000);
 }
 
 function sachetUse(grams: number, label: string) {
@@ -46,21 +72,27 @@ function sachetUse(grams: number, label: string) {
   return "Large master cartons, machinery parts, bulky export cartons";
 }
 
-const sachetPriceRows: NonNullable<SeoLandingPage["comparison"]>["rows"] = sachetGroups.flatMap((group) => {
-  const material = group.title === "Paper Sachet" ? "Paper" : "PP";
-  return group.items.map((item) => ({
-    label: item.label.replace(/\bgm\b/, "g"),
-    values: [material, usdPerThousand(item.exportUsd), sachetUse(item.grams, item.label)] as [string, string, string],
-  }));
-});
+const sachetPriceRows: NonNullable<SeoLandingPage["comparison"]>["rows"] = sachetItems.map((item) => ({
+  label: gramsLabel(item.label),
+  values: [
+    item.material === "paper" ? "Paper" : "PP",
+    usdPerThousand(item.exportUsd),
+    sachetUse(item.grams, item.label),
+  ] as [string, string, string],
+}));
 
-const cheapestSachet = Math.min(...sachetGroups.flatMap((group) => group.items.map((item) => item.exportUsd)));
+const sachetSizeList = sachetGroups
+  .map(
+    (group) =>
+      `${group.title === "Paper Sachet" ? "paper" : "PP"} sachets in ${group.items.map((item) => gramsLabel(item.label)).join(", ")}`,
+  )
+  .join(", and ");
 
 export const silicaGelExporterPage: SeoLandingPage = {
   slug: "silica-gel-exporter",
   title: "Silica Gel Exporter in Pakistan | FOB Karachi, USD Prices",
   metaDescription:
-    "Silica gel exporter in Karachi: sachets, carton packs, container strips and beads for importers. USD prices FOB Karachi, no minimum order, ISO 9001:2015, SDS and COA.",
+    "Silica gel exporter in Karachi for importers: sachets, packs, container strips, beads. USD prices, FOB Karachi, no minimum order, ISO 9001:2015, SDS, COA.",
   kicker: "Silica gel exporter",
   h1: "Silica gel exporter for importers and distributors.",
   lead:
@@ -86,12 +118,12 @@ export const silicaGelExporterPage: SeoLandingPage = {
   fitItems: [
     {
       label: "Unit and carton packs",
-      title: `Sachets ${sachetSizeRange} and packs 25 g-500 g`,
+      title: `Sachets ${sachetSizeRange} and packs ${packSizeRange}`,
       text: "For packagers, distributors, and garment, leather, electronics and pharma secondary packing lines. Plain sachets carry a 'Do not eat' warning; private-label printing is available on any size.",
     },
     {
       label: "Sea freight",
-      title: "Container strips 1 kg-5 kg",
+      title: `Container strips ${stripSizeRange}`,
       text: "Hanging strips for 20 ft and 40 ft containers against container rain. The number per container depends on the route, the loading month and the cargo, so size it with the container calculator before you order.",
     },
     {
@@ -106,6 +138,10 @@ export const silicaGelExporterPage: SeoLandingPage = {
     {
       label: "Price basis",
       value: "US dollars per piece, per 1,000 or per kg. FOB Karachi by default; EXW factory and CIF your port on request.",
+    },
+    {
+      label: "Reference prices",
+      value: `Indicative ex-factory bands from the price list, before freight: sachets from ${usdBandFrom(cheapestSachet.exportUsd * 1000)} per 1,000 (${gramsLabel(cheapestSachet.label)} ${cheapestSachet.material})${stripOneKg ? `; a 1 kg container strip ${usdBandRange(stripOneKg.exportUsd)} each` : ""}. Volume, print and Incoterm set the firm quote.`,
     },
     { label: "Minimum order", value: moqStatement },
     {
@@ -333,10 +369,10 @@ export const silicaGelSachetsPage: SeoLandingPage = {
   slug: "silica-gel-sachets",
   title: "Silica Gel Sachets Manufacturer | 0.5-20 g, USD Prices",
   metaDescription:
-    "Silica gel sachets from 0.5 g to 20 g in PP and paper, filled and packed in Karachi. USD price per 1,000, no minimum order, private label, SDS, COA and ISO 9001:2015.",
+    "Silica gel sachets in PP and paper, half a gram to 20 g, filled and packed in Karachi. USD prices per 1,000, no minimum order, private label, SDS and COA.",
   kicker: "Silica gel sachets",
   h1: "Silica gel sachets, 0.5 g to 20 g.",
-  lead: `Sachets are filled, sealed and packed on our own line in North Karachi and sold by the thousand to packagers, distributors and exporters. Reference prices are published in US dollars below, starting at ${usdPerThousand(cheapestSachet)} per 1,000. There is no minimum order, and a 200-300 g sample of any size can go out first.`,
+  lead: `Sachets are filled, sealed and packed on our own line in North Karachi and sold by the thousand to packagers, distributors and exporters. Indicative US dollar prices per 1,000 are listed below, in the same bands as the price list, from ${usdBandFrom(cheapestSachet.exportUsd * 1000)}. There is no minimum order, and a 200-300 g sample of any size can go out first.`,
   searchIntent:
     "For buyers choosing a sachet size and material for unit packs, cartons or a private-label programme, who want a price per 1,000 before asking for a quote.",
   primaryCta: "Request Sachet Quote",
@@ -344,7 +380,7 @@ export const silicaGelSachetsPage: SeoLandingPage = {
   secondaryHref: "/pricing",
   proofPoints: [
     `${sachetSizeRange}, PP and paper`,
-    `From ${usdPerThousand(cheapestSachet)} per 1,000`,
+    `From ${usdBandFrom(cheapestSachet.exportUsd * 1000)} per 1,000`,
     "No minimum order",
     "Private-label printing",
   ],
@@ -412,8 +448,8 @@ export const silicaGelSachetsPage: SeoLandingPage = {
       },
       {
         label: "Safety",
-        title: "No cobalt, no DMF",
-        text: "Standard sachets are filled with white non-indicating gel, which contains no colour indicator, and a DMF-free statement goes with every order. The beads are inert but not food, so each sachet carries a 'Do not eat' warning.",
+        title: "White gel, DMF-free",
+        text: "Standard sachets are filled with white non-indicating gel, 2-4 mm beads, and a DMF-free statement goes with every order. The beads are inert but not food, so each sachet carries a 'Do not eat' warning.",
       },
     ],
   },
@@ -447,9 +483,9 @@ export const silicaGelSachetsPage: SeoLandingPage = {
   comparison: {
     title: "Reference prices in US dollars",
     intro:
-      "Ex-factory references from the published price list, per 1,000 sachets, before freight. Quantity, printing and the Incoterm set the final quote.",
+      "Indicative ex-factory USD per 1,000 sachets, the same bands as the price list, before freight. Quantity, printing and the Incoterm set the firm quote within the band.",
     firstColumnLabel: "Size",
-    columns: ["Material", "Price per 1,000", "Typical use"],
+    columns: ["Material", "USD per 1,000", "Typical use"],
     rows: sachetPriceRows,
   },
   quoteChecklist: {
@@ -520,13 +556,11 @@ export const silicaGelSachetsPage: SeoLandingPage = {
   faqs: [
     {
       question: "What sizes of silica gel sachets do you make?",
-      answer: `${sachetSizeRange}. PP sachets in 0.5, 1, 2, 3, 4 and 5 g plus a 1 g XL envelope, and paper sachets in 1, 2, 3, 10, 15 and 20 g. Larger 25 g-500 g packs and 1-5 kg container strips are on the price list too.`,
+      answer: `${sachetSizeRange}: ${sachetSizeList}. Larger ${packSizeRange} packs and ${stripSizeRange} container strips are on the price list too.`,
     },
     {
       question: "How much do silica gel sachets cost?",
-      answer: `The published references start at ${usdPerThousand(cheapestSachet)} per 1,000 for 0.5 g and run to ${usdPerThousand(
-        Math.max(...sachetGroups.flatMap((group) => group.items.map((item) => item.exportUsd))),
-      )} per 1,000 for 20 g paper, ex-factory before freight. Quantity, printing and the Incoterm set the firm price.`,
+      answer: `Indicative ex-factory prices run from ${usdPerThousand(cheapestSachet.exportUsd)} per 1,000 for ${gramsLabel(cheapestSachet.label)} ${cheapestSachet.material} to ${usdPerThousand(dearestSachet.exportUsd)} per 1,000 for ${gramsLabel(dearestSachet.label)} ${dearestSachet.material}, before freight, the same bands as the price list. Quantity, printing and the Incoterm set the firm price.`,
     },
     {
       question: "What is the minimum order?",
@@ -548,9 +582,9 @@ export const silicaGelSachetsPage: SeoLandingPage = {
         "No such certification is held. DryGelWorld holds ISO 9001:2015 and issues an SDS, a batch COA and a DMF-free statement. Buyers who need food-contact or FDA paperwork should not rely on these sachets for that purpose.",
     },
     {
-      question: "Do the sachets contain cobalt?",
+      question: "Which gel is inside the sachets?",
       answer:
-        "Standard sachets do not. They are filled with white non-indicating silica gel, which contains no colour indicator. Blue indicating gel does contain cobalt(II) chloride; it is a separate product and is named as such on any quote.",
+        "White non-indicating silica gel, 2-4 mm beads, with no colour indicator. Blue indicating gel contains cobalt(II) chloride; it is a separate product and is named as such on any quote.",
     },
     {
       question: "Can you ship sachets abroad?",

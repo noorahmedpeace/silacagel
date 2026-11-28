@@ -678,6 +678,30 @@ export const priceGroups: PriceGroup[] = [
   },
 ];
 
+// Indicative band applied around the fixed export reference (exportUsd).
+// Final quotes move within it on packaging, certification scope, volume,
+// payment terms and Incoterm. Every USD price display uses usdBandRange(), so
+// /pricing and the landing pages cannot show two figures for one item: the
+// sachets page once printed the bare reference ("USD 3.85 per 1,000") while
+// /pricing showed "$3.47 to $5.00" for the same 0.5 g sachet.
+export const exportUsdBand = { low: 0.9, high: 1.3 } as const;
+
+export function fmtUsdReference(value: number) {
+  if (value >= 100) return value.toFixed(0);
+  if (value >= 1) return value.toFixed(2);
+  return value.toFixed(4);
+}
+
+/** "$3.47 to $5.00" for a reference of 3.85 (pass exportUsd x 1000 for per-1,000). */
+export function usdBandRange(reference: number) {
+  return `$${fmtUsdReference(reference * exportUsdBand.low)} to $${fmtUsdReference(reference * exportUsdBand.high)}`;
+}
+
+/** The low end of the band, for "from $3.47" lines. */
+export function usdBandFrom(reference: number) {
+  return `$${fmtUsdReference(reference * exportUsdBand.low)}`;
+}
+
 // ---------------------------------------------------------------------------
 // Commercial terms, derived once so no page can contradict another.
 //

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
-import { moqShort, priceGroups, whatsappNumber } from "@/lib/product-data";
+import { moqShort, priceGroups, usdBandRange, whatsappNumber } from "@/lib/product-data";
 import { EvidencePack } from "@/components/evidence-pack";
 import { FaqBlock, type Faq } from "@/components/faq-block";
 import styles from "./pricing.module.css";
@@ -19,12 +19,9 @@ export const metadata: Metadata = {
   },
 };
 
-// Indicative band applied around the fixed export reference price in
-// src/lib/product-data.ts (the same priceGroups list the on-site calculator
-// uses). Final quotes move within this band on packaging, certification
-// scope, MOQ commitment, payment terms, and Incoterm.
-const BAND_LOW = 0.9;
-const BAND_HIGH = 1.3;
+// The indicative USD band (0.9-1.3 x the export reference) lives in
+// product-data.ts as usdBandRange, so this table and the landing pages that
+// quote the same items always print the same figures.
 
 // Confirmed by the owner, 4 Sep 2026: there is no minimum order on any format.
 // This used to read "Low MOQ … confirmed at quote" here and "from 100 kg or
@@ -35,12 +32,6 @@ const groupMoq: Record<string, string> = {
   "Paper Sachet": moqShort + "; the rate scales with monthly or container volume",
   "Bulk & Strip": moqShort + "; carton and pallet multiples quoted per size",
 };
-
-function fmtUsd(value: number) {
-  if (value >= 100) return value.toFixed(0);
-  if (value >= 1) return value.toFixed(2);
-  return value.toFixed(4);
-}
 
 function fmtPkr(value: number) {
   // Sachets are priced in paisa, so rounding to whole rupees made every small
@@ -54,9 +45,7 @@ function fmtPkr(value: number) {
   })}`;
 }
 
-function usdRange(reference: number) {
-  return `$${fmtUsd(reference * BAND_LOW)} to $${fmtUsd(reference * BAND_HIGH)}`;
-}
+const usdRange = usdBandRange;
 
 const incoterms = [
   { code: "EXW", note: "Factory-gate Karachi price; buyer arranges all logistics." },

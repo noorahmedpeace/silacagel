@@ -23,6 +23,16 @@ describe("compactMetaDescription", () => {
     expect(out).toBe(first);
   });
 
+  it("does not treat a decimal or a code as a sentence end", () => {
+    // Before 28 Nov 2026 the "0.5" below broke the scan and the result was
+    // a word trim ending in an ellipsis.
+    const first = "Silica gel sachets from 0.5 g to 20 g in PP and paper, filled and packed in Karachi for export.";
+    const src = `${first} ISO 9001:2015 certified. A third sentence that is long enough to push the whole description well past the limit for sure.`;
+    const out = compactMetaDescription(src);
+    expect(out).toBe(`${first} ISO 9001:2015 certified.`);
+    expect(out.endsWith("…")).toBe(false);
+  });
+
   it("returns short descriptions untouched", () => {
     expect(compactMetaDescription("Short and fine.")).toBe("Short and fine.");
   });
