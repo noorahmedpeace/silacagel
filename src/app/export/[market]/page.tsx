@@ -276,11 +276,21 @@ export default async function ExportMarketPage({ params }: ExportMarketPageProps
         </div>
         <div className={styles.grid}>
           {[
-            {
-              label: "Incoterms",
-              title: "FOB / CIF / EXW / DAP",
-              text: "Share whether you want factory handover, FOB Karachi, CIF destination, or delivered support so the quote can be structured correctly.",
-            },
+            // A market that lists FOB Karachi as its only term (the owner's
+            // standard offer since 13 Dec 2026) must not be shown a card
+            // advertising CIF and DAP. Markets that still list those keep the
+            // original card until their terms are reviewed.
+            market.incoterms?.length === 1 && market.incoterms[0] === "FOB Karachi"
+              ? {
+                  label: "Incoterms",
+                  title: "FOB Karachi",
+                  text: "We deliver the packed order to Karachi Port and handle the export side. Your forwarder arranges the freight, insurance and destination clearance. Other terms are discussed separately.",
+                }
+              : {
+                  label: "Incoterms",
+                  title: "FOB / CIF / EXW / DAP",
+                  text: "Share whether you want factory handover, FOB Karachi, CIF destination, or delivered support so the quote can be structured correctly.",
+                },
             {
               label: "RFQ Tip",
               title: "Send better inputs",

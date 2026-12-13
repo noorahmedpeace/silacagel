@@ -451,7 +451,7 @@ export function getCompareSeoImage(slug: string) {
 }
 
 export function getExportMarketSeoImage(slug: string) {
-  if (/(vietnam|bangladesh|indonesia|malaysia|india|pakistan|brazil|australia)/.test(slug)) {
+  if (/(vietnam|bangladesh|indonesia|malaysia|india|pakistan|brazil|australia|singapore|thailand)/.test(slug)) {
     return seoImages.containerHumidityDamage;
   }
 
