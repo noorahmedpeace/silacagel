@@ -194,6 +194,7 @@ const footerColumns: FooterColumn[] = [
     title: "Export Markets",
     links: [
       { label: "Silica gel exporter (terms)", href: "/silica-gel-exporter" },
+      { label: "Worldwide supply, FOB Karachi", href: "/worldwide-supply" },
       { label: "UAE silica gel supplier", href: "/export/uae" },
       { label: "Saudi Arabia supplier", href: "/export/saudi-arabia" },
       { label: "Qatar supplier", href: "/export/qatar" },

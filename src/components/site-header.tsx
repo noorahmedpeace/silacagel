@@ -105,6 +105,7 @@ const navGroups: NavGroup[] = [
     href: "/export",
     children: [
       { label: "Export hub", href: "/export", icon: Globe, desc: "Incoterms, MOQ & markets" },
+      { label: "Worldwide supply", href: "/worldwide-supply", icon: Ship, desc: "FOB Karachi: who arranges what" },
       { label: "Silica gel supplier", href: "/silica-gel-supplier", icon: Globe, desc: "All formats, worldwide delivery" },
       { label: "USA", href: "/export/usa", icon: MapPin },
       { label: "United Kingdom", href: "/export/uk", icon: MapPin },
