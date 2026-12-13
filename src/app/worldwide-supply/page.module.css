@@ -1,0 +1,955 @@
+/*
+ * /worldwide-supply. Values come from design-tokens.css (--ds-*); breakpoints
+ * are the three documented there (640 / 900 / 1200 neighbourhood).
+ *
+ * Card rule, same as strategy-pages.module.css: a card that lifts on hover
+ * holds exactly one destination and its link stretches over the whole card.
+ * Cards that only inform (responsibilities, steps, regions) stay flat.
+ */
+
+.page {
+  background: var(--ds-bg);
+  color: var(--ds-text);
+}
+
+.container {
+  max-width: var(--ds-container-max);
+  margin: 0 auto;
+}
+
+/* ─────────────────────── HERO ─────────────────────── */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--ds-hero-py) var(--ds-page-px) clamp(56px, 7vw, 96px);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60% 80% at 14% 8%, rgba(45, 91, 255, 0.12) 0%, rgba(45, 91, 255, 0) 60%),
+    linear-gradient(180deg, var(--ds-surface-tint) 0%, var(--ds-bg) 100%);
+}
+
+.heroInner {
+  max-width: var(--ds-container-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 72px);
+  align-items: center;
+}
+
+@media (min-width: 980px) {
+  .heroInner {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.heroCopy h1 {
+  margin: 0;
+  font-size: var(--ds-h1);
+  font-weight: 800;
+  line-height: var(--ds-lh-tight);
+  letter-spacing: var(--ds-ls-tight);
+  color: var(--ds-text);
+  max-width: 19ch;
+  text-wrap: balance;
+}
+
+.tagline {
+  margin: 18px 0 0;
+  font-size: var(--ds-h4);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  color: var(--ds-brand-deep);
+  max-width: 40ch;
+}
+
+.lead {
+  margin: 12px 0 0;
+  font-size: var(--ds-lead);
+  line-height: 1.6;
+  color: var(--ds-text-muted);
+  max-width: 56ch;
+}
+
+/* ─────────────────────── BUTTONS ─────────────────────── */
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.ctaPrimary,
+.ctaSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 14px 28px;
+  border-radius: var(--ds-cta-radius);
+  font-size: 0.95rem;
+  font-weight: var(--ds-cta-weight);
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--ds-dur-quick) var(--ds-ease),
+    background-color var(--ds-dur-quick) var(--ds-ease),
+    border-color var(--ds-dur-quick) var(--ds-ease),
+    box-shadow var(--ds-dur-base) var(--ds-ease);
+}
+
+.ctaPrimary {
+  background: var(--ds-accent-on-light);
+  color: #fff;
+  box-shadow: var(--ds-shadow-cta);
+}
+
+.ctaSecondary {
+  background: var(--ds-surface);
+  color: var(--ds-text);
+  border: 1px solid var(--ds-hairline-strong);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ctaPrimary:hover {
+    transform: translateY(-2px);
+    background: #b3371a;
+  }
+
+  .ctaSecondary:hover {
+    border-color: var(--ds-brand);
+    color: var(--ds-brand-deep);
+  }
+}
+
+.ctaPrimary:focus-visible,
+.ctaSecondary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring);
+}
+
+.centerRow {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+/* ─────────────────────── HERO FACTS ─────────────────────── */
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 28px;
+  margin: clamp(28px, 4vw, 40px) 0 0;
+  padding-top: clamp(20px, 3vw, 28px);
+  border-top: 1px solid var(--ds-hairline-strong);
+}
+
+@media (min-width: 640px) {
+  .facts {
+    grid-template-columns: repeat(4, minmax(0, auto));
+    justify-content: space-between;
+  }
+}
+
+.facts dt {
+  font-size: var(--ds-meta);
+  color: var(--ds-text-faint);
+  margin-bottom: 4px;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: var(--ds-small);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ds-text);
+}
+
+/* ─────────────────────── ROUTE CARD ─────────────────────── */
+
+.route {
+  background: var(--ds-bg-deep);
+  color: var(--ds-text-on-dark);
+  border-radius: var(--ds-radius-hero);
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: var(--ds-shadow-hero);
+  min-width: 0;
+}
+
+.routeTitle {
+  margin: 0 0 clamp(18px, 2.4vw, 26px);
+  font-size: var(--ds-h4);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  color: var(--ds-text-on-dark);
+}
+
+.routeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.routeStop {
+  position: relative;
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 14px;
+  padding-bottom: 22px;
+}
+
+.routeStop:last-child {
+  padding-bottom: 0;
+}
+
+/* The line between stops. Cobalt while the cargo is ours, coral once it is
+   the buyer's; the handover stop is where the colour changes. */
+.routeStop::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 16px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--ds-brand-bright);
+}
+
+.routeStop:last-child::before {
+  display: none;
+}
+
+.routeStop[data-party="handover"]::before,
+.routeStop[data-party="buyer"]::before {
+  background: var(--ds-accent);
+}
+
+.routeMarker {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  margin-top: 3px;
+  border-radius: 50%;
+  background: var(--ds-bg-deep);
+  border: 2px solid var(--ds-brand-bright);
+}
+
+.routeStop[data-party="buyer"] .routeMarker {
+  border-color: var(--ds-accent);
+}
+
+.routeStop[data-party="handover"] .routeMarker {
+  border-color: #fff;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.16);
+}
+
+.routeText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.routeText strong {
+  font-size: var(--ds-body);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.routeText span {
+  font-size: var(--ds-small);
+  line-height: 1.45;
+  color: var(--ds-text-on-dark-muted);
+}
+
+.routeParty {
+  margin-top: 1px;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-pill);
+  font-size: var(--ds-meta);
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: #c8d6ff;
+  background: rgba(91, 134, 255, 0.16);
+}
+
+.routeStop[data-party="buyer"] .routeParty {
+  color: #ffc9b6;
+  background: rgba(255, 107, 61, 0.16);
+}
+
+.routeStop[data-party="handover"] .routeParty {
+  color: var(--ds-bg-deep);
+  background: #fff;
+}
+
+.routeNote {
+  margin: clamp(18px, 2.4vw, 24px) 0 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--ds-hairline-dark);
+  font-size: var(--ds-small);
+  line-height: 1.5;
+  color: var(--ds-text-on-dark-muted);
+}
+
+/* ─────────────────────── SECTIONS ─────────────────────── */
+
+.section {
+  padding: var(--ds-section-py-tight) var(--ds-page-px);
+  background: var(--ds-surface);
+}
+
+.sectionTint {
+  background: var(--ds-bg);
+}
+
+.section[id] {
+  scroll-margin-top: 84px;
+}
+
+.sectionHead {
+  max-width: var(--ds-container-prose);
+  margin: 0 0 clamp(28px, 4vw, 44px);
+}
+
+.sectionHead h2,
+.quoteIntro h2 {
+  margin: 0;
+  font-size: var(--ds-h2);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  letter-spacing: var(--ds-ls-snug);
+  color: var(--ds-text);
+  text-wrap: balance;
+}
+
+.sectionHead p {
+  margin: 12px 0 0;
+  font-size: var(--ds-body);
+  line-height: var(--ds-lh-body);
+  color: var(--ds-text-muted);
+}
+
+/* ─────────────────────── WHO DOES WHAT ─────────────────────── */
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.4vw, 28px);
+}
+
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.splitCard {
+  padding: clamp(22px, 3vw, 34px);
+  border: 1px solid var(--ds-hairline);
+  border-top: 3px solid var(--ds-brand);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+}
+
+.splitCardBuyer {
+  border-top-color: var(--ds-accent);
+}
+
+.splitLabel {
+  display: block;
+  font-size: var(--ds-meta);
+  font-weight: 700;
+  color: var(--ds-brand-deep);
+}
+
+.splitCardBuyer .splitLabel {
+  color: var(--ds-accent-on-light);
+}
+
+.splitCard h3 {
+  margin: 6px 0 18px;
+  font-size: var(--ds-h3);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  color: var(--ds-text);
+}
+
+.checkList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.checkList li {
+  position: relative;
+  padding-left: 26px;
+  font-size: var(--ds-body);
+  line-height: 1.55;
+  color: var(--ds-text-muted);
+}
+
+.checkList li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.5em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--ds-brand);
+  border-bottom: 2px solid var(--ds-brand);
+  transform: rotate(-45deg);
+}
+
+.splitCardBuyer .checkList li::before {
+  border-color: var(--ds-accent-on-light);
+}
+
+.termsNote {
+  margin: 22px 0 0;
+  padding: 14px 16px;
+  border-radius: var(--ds-radius-tight);
+  background: var(--ds-accent-soft);
+  font-size: var(--ds-small);
+  line-height: 1.55;
+  color: var(--ds-text);
+}
+
+.photo {
+  margin: clamp(20px, 3vw, 32px) 0 0;
+}
+
+.photoImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface-tint);
+}
+
+.photo figcaption {
+  margin-top: 10px;
+  font-size: var(--ds-meta);
+  color: var(--ds-text-faint);
+}
+
+@media (max-width: 640px) {
+  .photoImage {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ─────────────────────── PROCESS ─────────────────────── */
+
+.steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+}
+
+@media (min-width: 640px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.step {
+  padding: clamp(20px, 2.4vw, 28px);
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+}
+
+.stepNumber {
+  display: block;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: var(--ds-h3);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ds-brand);
+}
+
+/* The last step is the handover, so it takes the buyer's colour: the same
+   cobalt-to-coral change the route card makes. */
+.step:last-child .stepNumber {
+  color: var(--ds-accent-on-light);
+}
+
+.step h3 {
+  margin: 16px 0 8px;
+  font-size: var(--ds-h4);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  color: var(--ds-text);
+}
+
+.step p {
+  margin: 0;
+  font-size: var(--ds-body);
+  line-height: 1.55;
+  color: var(--ds-text-muted);
+}
+
+/* ─────────────────────── PRODUCTS ─────────────────────── */
+
+.formatGrid,
+.gradeGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 24px);
+}
+
+.gradeGrid {
+  margin-top: clamp(14px, 2vw, 24px);
+}
+
+@media (min-width: 640px) {
+  .formatGrid,
+  .gradeGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .formatGrid,
+  .gradeGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.productCard,
+.gradeCard,
+.relatedCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-card);
+  background: var(--ds-surface);
+  overflow: hidden;
+  transition: transform var(--ds-dur-base) var(--ds-ease),
+    box-shadow var(--ds-dur-base) var(--ds-ease),
+    border-color var(--ds-dur-base) var(--ds-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .productCard:hover,
+  .gradeCard:hover,
+  .relatedCard:hover {
+    transform: translateY(-3px);
+    border-color: var(--ds-brand);
+    box-shadow: var(--ds-shadow-card);
+  }
+}
+
+.productCard:focus-within,
+.gradeCard:focus-within,
+.relatedCard:focus-within {
+  outline: 2px solid var(--ds-brand);
+  outline-offset: 2px;
+}
+
+.productMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--ds-surface-tint);
+}
+
+.productImage {
+  object-fit: cover;
+}
+
+.productBody,
+.gradeCard {
+  padding: clamp(18px, 2vw, 22px);
+}
+
+.productBody {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.productBody h3,
+.gradeCard h3 {
+  margin: 0 0 8px;
+  font-size: var(--ds-h4);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  color: var(--ds-text);
+}
+
+.productBody p,
+.gradeCard p,
+.relatedCard p {
+  margin: 0;
+  font-size: var(--ds-small);
+  line-height: 1.55;
+  color: var(--ds-text-muted);
+}
+
+.gradeTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: var(--ds-meta);
+  font-weight: 600;
+  color: var(--ds-text-muted);
+}
+
+/* The bead colour when dry. It carries information (which gel this is), so it
+   stays; it is not the decorative dot the homepage pass removed. */
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(10, 14, 23, 0.18);
+  flex-shrink: 0;
+}
+
+.swatchWhite { background: #f7f9fc; }
+.swatchBlue { background: #2a63d4; }
+.swatchOrange { background: #ec8a1f; }
+.swatchClay { background: #a39a88; }
+
+.cardLink {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: var(--ds-small);
+  font-weight: 700;
+  color: var(--ds-brand);
+  text-decoration: none;
+}
+
+/* Stretch the single link over its card. */
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.afterGrid {
+  margin: clamp(20px, 3vw, 28px) 0 0;
+  font-size: var(--ds-body);
+  color: var(--ds-text-muted);
+}
+
+.afterGrid a,
+.quoteContact a {
+  color: var(--ds-brand);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─────────────────────── COVERAGE (dark band) ─────────────────────── */
+
+.coverage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--ds-section-py) var(--ds-page-px);
+  background: var(--ds-bg-deep);
+  color: var(--ds-text-on-dark);
+}
+
+/* Concentric rings from the lower left: Karachi as the origin, nothing more
+   literal than that. Static, so it costs no script and no animation. */
+.coverage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -22vw;
+  bottom: -42vw;
+  width: 90vw;
+  height: 90vw;
+  border-radius: 50%;
+  background: repeating-radial-gradient(
+    circle at center,
+    rgba(91, 134, 255, 0) 0,
+    rgba(91, 134, 255, 0) 58px,
+    rgba(91, 134, 255, 0.13) 59px,
+    rgba(91, 134, 255, 0) 60px
+  );
+  -webkit-mask-image: radial-gradient(circle at center, #000 0%, transparent 68%);
+  mask-image: radial-gradient(circle at center, #000 0%, transparent 68%);
+  pointer-events: none;
+}
+
+.sectionHeadDark h2 {
+  color: var(--ds-text-on-dark);
+}
+
+.sectionHeadDark p {
+  color: var(--ds-text-on-dark-muted);
+}
+
+.regionGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+@media (min-width: 640px) {
+  .regionGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .regionGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.region {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(18px, 2vw, 24px);
+  border: 1px solid var(--ds-glass-border-dark);
+  border-radius: var(--ds-radius-card);
+  background: rgba(11, 14, 24, 0.82);
+}
+
+.region h3 {
+  margin: 0 0 8px;
+  font-size: var(--ds-h4);
+  font-weight: 700;
+  line-height: var(--ds-lh-snug);
+  color: var(--ds-text-on-dark);
+}
+
+.region p {
+  margin: 0 0 16px;
+  font-size: var(--ds-small);
+  line-height: 1.55;
+  color: var(--ds-text-on-dark-muted);
+}
+
+.regionLinks {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.regionLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--ds-radius-pill);
+  font-size: var(--ds-meta);
+  font-weight: 600;
+  color: var(--ds-text-on-dark);
+  text-decoration: none;
+  transition: border-color var(--ds-dur-quick) var(--ds-ease),
+    background-color var(--ds-dur-quick) var(--ds-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .regionLinks a:hover {
+    border-color: var(--ds-brand-bright);
+    background: rgba(91, 134, 255, 0.16);
+  }
+}
+
+.regionLinks a:focus-visible,
+.regionCta .ctaPrimary:focus-visible {
+  outline: none;
+  box-shadow: var(--ds-focus-ring-dark);
+}
+
+.regionCta {
+  border-color: rgba(91, 134, 255, 0.4);
+  background: rgba(45, 91, 255, 0.14);
+}
+
+.regionCta .ctaPrimary {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* ─────────────────────── RFQ ─────────────────────── */
+
+/* Source order is intro, form, aside. On a phone that puts the first field
+   directly under the heading instead of below the checklist (the main RFQ page
+   learned this the hard way: its first input once sat 1,150px down). From
+   980px the aside moves under the intro and the form takes the right column. */
+.quote {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 36px);
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .quote {
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas:
+      "intro form"
+      "aside form";
+    column-gap: clamp(36px, 4vw, 56px);
+    row-gap: 0;
+  }
+
+  .quoteIntro { grid-area: intro; }
+  .quoteForm { grid-area: form; }
+  .quoteAside { grid-area: aside; }
+}
+
+.quoteForm {
+  min-width: 0;
+}
+
+.quoteIntro > p {
+  margin: 12px 0 0;
+  font-size: var(--ds-body);
+  line-height: var(--ds-lh-body);
+  color: var(--ds-text-muted);
+}
+
+.quoteAside h3 {
+  margin: 0 0 14px;
+  font-size: var(--ds-h4);
+  font-weight: 700;
+  color: var(--ds-text);
+}
+
+@media (min-width: 980px) {
+  .quoteAside h3 {
+    margin-top: clamp(22px, 3vw, 30px);
+  }
+}
+
+.quoteContact {
+  margin: clamp(22px, 3vw, 30px) 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--ds-hairline-strong);
+  font-size: var(--ds-small);
+  line-height: var(--ds-lh-body);
+  color: var(--ds-text-muted);
+}
+
+/* ─────────────────────── RELATED ─────────────────────── */
+
+.relatedGrid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(12px, 1.6vw, 20px);
+}
+
+@media (min-width: 640px) {
+  .relatedGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .relatedGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.relatedCard {
+  padding: clamp(16px, 2vw, 22px);
+}
+
+.relatedCard .cardLink {
+  margin: 0 0 6px;
+  padding: 0;
+  font-size: var(--ds-body);
+}
+
+/* ─────────────────────── PHONE ─────────────────────── */
+
+@media (max-width: 640px) {
+  .ctaRow {
+    flex-direction: column;
+  }
+
+  .ctaPrimary,
+  .ctaSecondary {
+    width: 100%;
+  }
+
+  .regionCta .ctaPrimary {
+    align-self: stretch;
+  }
+
+  .routeStop {
+    grid-template-columns: 14px minmax(0, 1fr);
+  }
+
+  /* The party tag drops under the text instead of squeezing it. */
+  .routeParty {
+    grid-column: 2;
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctaPrimary,
+  .ctaSecondary,
+  .productCard,
+  .gradeCard,
+  .relatedCard,
+  .regionLinks a {
+    transition: none;
+  }
+
+  .ctaPrimary:hover,
+  .productCard:hover,
+  .gradeCard:hover,
+  .relatedCard:hover {
+    transform: none;
+  }
+}

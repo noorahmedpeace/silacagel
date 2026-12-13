@@ -65,6 +65,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 // known surfaces server-side; everything else collapses to "unknown".
 const KNOWN_SOURCES = new Set([
   "quote_form", "rfq_form", "add_to_cart", "sticky_bar", "packaging", "drybot", "samples",
+  "worldwide_supply",
 ]);
 const normalizeSource = (v: unknown): string =>
   typeof v === "string" && KNOWN_SOURCES.has(v) ? v : "unknown";

@@ -141,6 +141,7 @@ indicator cards are documented per supplied lot.
 ## Core resources
 
 - [Silica gel exporter](${absoluteUrl("/silica-gel-exporter")}): export terms in one place, USD prices FOB Karachi, ports, HS 2811.22, documents, 50/50 payment, sea transit times
+- [Worldwide supply, FOB Karachi](${absoluteUrl("/worldwide-supply")}): the standard export offer is FOB Karachi Port; what DryGelWorld handles up to the port, what the buyer arranges after it, regions accepted, and an FOB enquiry form
 - [Silica gel sachets](${absoluteUrl("/silica-gel-sachets")}): every sachet size 0.5 g-20 g in PP and paper, with the USD price per 1,000
 - [Silica gel supplier](${absoluteUrl("/silica-gel-supplier")}): packets, bulk beads, cargo strips, and private label from one supplier, no minimum order
 - [Indicative price list](${absoluteUrl("/pricing")}): USD ranges per size, no minimum order quantity, Incoterms

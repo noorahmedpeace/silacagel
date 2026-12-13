@@ -108,6 +108,7 @@ const STATIC_ROUTES = [
   "/soap-packing-services",
   "/flow-wrap-packing-services",
   "/export",
+  "/worldwide-supply",
   "/compare",
   "/compare/suppliers",
   "/guides",
@@ -129,6 +130,7 @@ const staticRouteImages: Partial<Record<(typeof STATIC_ROUTES)[number], string[]
   "/products": [seoImages.silicaGelSachets.src, seoImages.industrialBulk.src, seoImages.containerDesiccant.src],
   "/blog": [seoImages.buyerGuideProcess.src, seoImages.desiccantSizing.src],
   "/export": [seoImages.exportRouteHumidity.src, seoImages.exportLogistics.src],
+  "/worldwide-supply": ["/facility/warehouse-aisle-rolls-bags.webp", seoImages.containerDesiccant.src],
   "/compare": [
     seoImages.silicaGelVsClay.src,
     seoImages.silicaGelVsMolecularSieve.src,
