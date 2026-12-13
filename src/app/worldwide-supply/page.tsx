@@ -250,6 +250,8 @@ const regions: Array<{
       { label: "Indonesia", href: "/export/indonesia" },
       { label: "Malaysia", href: "/export/malaysia" },
       { label: "Philippines", href: "/export/philippines" },
+      { label: "Singapore", href: "/export/singapore" },
+      { label: "Thailand", href: "/export/thailand" },
     ],
   },
   {

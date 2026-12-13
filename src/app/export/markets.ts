@@ -1037,6 +1037,146 @@ export const exportMarkets: ExportMarket[] = [
       ],
     },
   },
+  {
+    // Added 13 Dec 2026 from Search Console: Singapore sent 35 clicks on 4,271
+    // impressions in 90 days with no page of its own. Terms follow the owner's
+    // brief of the same day: FOB Karachi is the standard offer, so no CIF or
+    // DAP is listed here. No sailing time is stated because none is sourced.
+    slug: "singapore",
+    country: "Singapore",
+    updatedAt: "2026-12-13",
+    title: "Silica gel supplier for Singapore importers and distributors.",
+    description:
+      "Silica gel sachets, 2-4 mm bulk beads, and container desiccant strips for Singapore distributors, electronics packers, and re-exporters, quoted FOB Karachi in US dollars.",
+    buyerTypes: [
+      "Packaging and industrial-supply distributors",
+      "Electronics and precision-parts packers",
+      "Re-exporters and regional trading companies",
+      "Freight and warehousing operators",
+    ],
+    ports: ["Port of Singapore (PSA terminals)", "Jurong Port"],
+    products: ["0.5g-20g sachets", "25g-500g carton packs", "1kg-5kg container strips", "2-4 mm bulk beads"],
+    documents: ["ISO 9001:2015", "SDS", "COA", "DMF-free statement"],
+    routeNote:
+      "Singapore is humid all year, and much of the cargo that lands there is repacked or re-exported, so the desiccant has to cover the onward leg as well as the voyage from Karachi. Give the final destination in the RFQ, not only Singapore.",
+    rfqTip: "Send the product format, quantity, whether the goods stay in Singapore or are re-exported, and your forwarder's details for the FOB Karachi handover.",
+    moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
+    leadTime: "Stock sizes dispatch within 24 hours; larger runs are cargo-ready 7-15 days after sign-off. Your forwarder confirms the sailing from Karachi.",
+    currency: "Quoted in USD",
+    incoterms: ["FOB Karachi"],
+    procurementNotes: [
+      {
+        label: "Climate",
+        title: "High humidity in every month",
+        text: "Singapore has no dry season to plan around. Cartons opened and repacked in a warehouse take on moisture each time, so size sachets for the packed carton as it will finally ship, and use the container desiccant calculator for the onward container.",
+      },
+      {
+        label: "Re-export",
+        title: "Tell us where the goods end up",
+        text: "A consignment that only transits Singapore may be judged by the rules of its final market. We hold ISO 9001:2015 and issue a DMF-free statement; REACH registration, FDA and food-contact certification are not held, so name the final destination before terms are agreed.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you supply silica gel to Singapore?",
+        answer: "Yes. Sachets, carton packs, 2-4 mm bulk beads and container strips are supplied to Singapore buyers from Karachi. Orders are quoted FOB Karachi in US dollars, and your forwarder arranges the sea freight to Singapore.",
+      },
+      {
+        question: "What are the shipping terms for Singapore orders?",
+        answer: "FOB Karachi is the standard offer: we prepare and pack the order, deliver it to Karachi Port and handle the export side. Freight, insurance if wanted, and Singapore clearance and GST are arranged by the buyer. Other terms are discussed separately.",
+      },
+      {
+        question: "What is the minimum order for Singapore?",
+        answer: "There is no minimum order quantity on standard formats. Trial and sample quantities are supplied, and the rate improves with volume. A printed private-label run is the only exception, since printing has a practical minimum.",
+      },
+      {
+        question: "Where can I check Singapore duty and GST for silica gel?",
+        answer: "Use Singapore Customs' HS/CA Product Code Checker with the HS root 2811.22 to confirm the eight-digit code, whether the line is dutiable and any controlling agency. Confirm the result with your declaring agent rather than a supplier's estimate.",
+      },
+    ],
+    customs: {
+      hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
+      dutyNote:
+        "Singapore Customs publishes the eight-digit code, duty status and any controlling agency for each line. Check the official tool below and confirm with your declaring agent:",
+      tariffLookup: {
+        label: "Singapore Customs - HS/CA Product Code Checker",
+        href: "https://www.customs.gov.sg/transaction/search-tools/hs-ca-product-code-checker",
+      },
+      requiredDocs: ["Commercial invoice", "Packing list", "Bill of lading", "Certificate of Origin (COO)", "SDS", "COA on request"],
+      regulatoryNotes: [
+        "Silica gel desiccant is supplied as an industrial product; food-contact use is a separate review and no food-contact certification is held.",
+        "Blue indicating gel contains cobalt(II) chloride. If the goods are re-exported to the EU, choose white non-indicating gel.",
+      ],
+    },
+  },
+  {
+    // Added 13 Dec 2026 from Search Console: Thailand sent 16 clicks on 7,141
+    // impressions in 90 days with no page of its own. Same rules as Singapore
+    // above: FOB Karachi only, no unsourced sailing time or duty rate.
+    slug: "thailand",
+    country: "Thailand",
+    updatedAt: "2026-12-13",
+    title: "Silica gel supplier for Thai importers and exporters.",
+    description:
+      "Silica gel sachets, 2-4 mm bulk beads, and container desiccant strips for Thai packaging distributors, electronics and auto-parts packers, and food and garment exporters, quoted FOB Karachi.",
+    buyerTypes: [
+      "Packaging distributors in Bangkok and the Eastern Seaboard",
+      "Electronics and auto-parts packers",
+      "Dried-fruit, rice and food-product exporters",
+      "Garment and footwear exporters",
+    ],
+    ports: ["Laem Chabang", "Bangkok Port (Khlong Toei)"],
+    products: ["0.5g-20g sachets", "25g-500g carton packs", "1kg-5kg container strips", "2-4 mm bulk beads"],
+    documents: ["ISO 9001:2015", "SDS", "COA", "DMF-free statement"],
+    routeNote:
+      "Thailand is hot and humid for most of the year, and the rainy season, roughly mid-May to mid-October, raises the moisture load on both imported cargo and the export cartons Thai factories ship out. State the loading month in the RFQ.",
+    rfqTip: "Send the destination port (Laem Chabang or Bangkok), product format, quantity, loading month, and your forwarder's details for the FOB Karachi handover.",
+    moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
+    leadTime: "Stock sizes dispatch within 24 hours; larger runs are cargo-ready 7-15 days after sign-off. Your forwarder confirms the sailing from Karachi.",
+    currency: "Quoted in USD",
+    incoterms: ["FOB Karachi"],
+    procurementNotes: [
+      {
+        label: "Climate",
+        title: "Size for the rainy season, not the average",
+        text: "A container loaded between mid-May and mid-October carries more moisture than the same load in the cool season. Run the container desiccant calculator with the real loading month and cargo type rather than a yearly average.",
+      },
+      {
+        label: "Exporters",
+        title: "Many Thai buyers protect outbound cargo",
+        text: "Electronics, auto parts, garments and dried foods leave Thailand for long sea voyages. Sachets go inside the carton or outer packaging and strips hang in the container. For food, the sachet sits in the outer packaging and never touches the product; no food-contact certification is held.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you supply silica gel to Thailand?",
+        answer: "Yes. Sachets, carton packs, 2-4 mm bulk beads and container strips are supplied to Thai buyers from Karachi. Orders are quoted FOB Karachi in US dollars, and your forwarder arranges the sea freight to Laem Chabang or Bangkok.",
+      },
+      {
+        question: "What are the shipping terms for Thailand orders?",
+        answer: "FOB Karachi is the standard offer: we prepare and pack the order, deliver it to Karachi Port and handle the export side. Freight, insurance if wanted, and Thai customs clearance, duty and VAT are arranged by the buyer. Other terms are discussed separately.",
+      },
+      {
+        question: "What is the minimum order for Thailand?",
+        answer: "There is no minimum order quantity on standard formats. Trial and sample quantities are supplied, and the rate improves with volume. A printed private-label run is the only exception, since printing has a practical minimum.",
+      },
+      {
+        question: "How much desiccant does a rainy-season shipment need?",
+        answer: "It depends on the cargo, the container size and the loading month. Loadings from mid-May to mid-October sit at the higher end of the range. Use the container desiccant calculator with the actual month, and mention the season in the RFQ so the quotation reflects it.",
+      },
+    ],
+    customs: {
+      hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
+      dutyNote:
+        "Thai import duty and VAT are set by the Thai Customs Department's tariff schedule and vary by line and trade agreement. Confirm the rate with your customs broker against the official source:",
+      tariffLookup: { label: "Thai Customs Department (official site)", href: "https://www.customs.go.th/" },
+      requiredDocs: ["Commercial invoice", "Packing list", "Bill of lading", "Certificate of Origin (COO)", "SDS", "COA on request"],
+      regulatoryNotes: [
+        "Silica gel desiccant is supplied as an industrial product; food-contact use is a separate review and no food-contact certification is held.",
+        "A DMF-free statement is supplied with shipments, which footwear and leather export programmes usually ask for.",
+      ],
+    },
+  },
 ];
 
 export function getExportMarket(slug: string) {
@@ -1077,6 +1217,8 @@ const MARKET_HREFLANG: Record<string, string> = {
   france: "en-FR",
   canada: "en-CA",
   australia: "en-AU",
+  singapore: "en-SG",
+  thailand: "en-TH",
   "fob-karachi": "en", // the single bare-"en" default for the cluster
 };
 
