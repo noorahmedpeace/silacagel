@@ -101,3 +101,16 @@ describe("priced snippets", () => {
     }
   });
 });
+
+describe("size and per-kg price tables", () => {
+  it("price every size page and keep the per-kg snippet whole", () => {
+    for (const slug of ["1g-silica-gel-sachets", "2g-silica-gel-sachets", "5g-silica-gel-sachets", "10g-silica-gel-sachets", "silica-gel-per-kg"] as const) {
+      const table = seoLandingPages[slug].priceTable;
+      expect(table?.rows.length).toBeGreaterThan(0);
+      expect(allText(table)).not.toMatch(/Infinity|NaN|undefined/);
+    }
+    const perKg = seoLandingPages["silica-gel-per-kg"].metaDescription;
+    expect(perKg).toMatch(/PKR [\d,]+ to PKR [\d,]+ per kg/);
+    expect(perKg.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
+  });
+});

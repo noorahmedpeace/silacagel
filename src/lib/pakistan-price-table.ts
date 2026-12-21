@@ -90,3 +90,13 @@ export function pakistanPriceStats(
   );
   return { low: Math.min(...prices), high: Math.max(...prices), count: prices.length };
 }
+
+// Per-kg span of the packed bulk formats (25 g packs to 5 kg strips), e.g.
+// "PKR 1,162 to PKR 1,320 per kg", for the /silica-gel-per-kg snippet.
+const bulkPerKg = priceGroups
+  .filter((group) => group.title === "Bulk & Strip")
+  .flatMap((group) => group.items)
+  .map((item) => Math.round((item.unitPrice / item.grams) * 1000));
+export const packedPerKgSpan = bulkPerKg.length
+  ? `PKR ${Math.min(...bulkPerKg).toLocaleString("en-PK")} to PKR ${Math.max(...bulkPerKg).toLocaleString("en-PK")} per kg`
+  : "";

@@ -47,6 +47,21 @@ const faqRateParts = [
   faqSpan("bulk packs", faqBulkStrip.filter((item) => item.grams < 1000)),
   faqStrip1kg ? `1 kg container strip ${faqRupees(faqStrip1kg.unitPrice)}` : null,
 ].filter((part): part is string => part !== null);
+// PKR table for one sachet size page (1g, 2g, 5g, 10g): every priced item of
+// that fill weight, PP and paper.
+function sizePriceTable(grams: number): NonNullable<SeoLandingPage["priceTable"]> {
+  const pick = (_group: string, item: { grams: number }) => item.grams === grams;
+  return {
+    title: `${grams}g silica gel sachet price in Pakistan (PKR)`,
+    intro: `Published prices for ${grams} g sachets, per piece and per 1,000. Export buyers are quoted in USD per 1,000, FOB Karachi.`,
+    columns: pakistanPriceColumns,
+    rows: pakistanPriceRows(pick),
+    basis: pakistanPriceBasis,
+    productName: `${grams}g silica gel sachets`,
+    offer: pakistanPriceStats(pick),
+  };
+}
+
 // The sizes the Karachi page prices (its table and its AggregateOffer).
 function karachiPopularSize(group: string, item: { grams: number; label: string }) {
   return (
@@ -3364,11 +3379,37 @@ const highIntentSeoLandingPages = {
   // RFQ specs, buying steps, metadata, and JSON-LD like every other slug.
   // Top node of the topical map: entity statement + routes to every layer.
   "global-silica-gel-supplier": keywordClusterPage(globalSupplierLandingInput),
-  "1g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["1g-silica-gel-sachets"])),
-  "2g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["2g-silica-gel-sachets"])),
-  "5g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["5g-silica-gel-sachets"])),
-  "10g-silica-gel-sachets": keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["10g-silica-gel-sachets"])),
-  "silica-gel-per-kg": keywordClusterPage(gramSizeLandingInputs["silica-gel-per-kg"]),
+  // Size and per-kg pages print the PKR figures for their own size (SEO audit,
+  // 22 Dec 2026: they showed only USD or "PKR quotes" while competitors'
+  // pages for the same searches printed a rupee price).
+  "1g-silica-gel-sachets": {
+    ...keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["1g-silica-gel-sachets"])),
+    priceTable: sizePriceTable(1),
+  },
+  "2g-silica-gel-sachets": {
+    ...keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["2g-silica-gel-sachets"])),
+    priceTable: sizePriceTable(2),
+  },
+  "5g-silica-gel-sachets": {
+    ...keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["5g-silica-gel-sachets"])),
+    priceTable: sizePriceTable(5),
+  },
+  "10g-silica-gel-sachets": {
+    ...keywordClusterPage(withSachetHubLink(gramSizeLandingInputs["10g-silica-gel-sachets"])),
+    priceTable: sizePriceTable(10),
+  },
+  "silica-gel-per-kg": {
+    ...keywordClusterPage(gramSizeLandingInputs["silica-gel-per-kg"]),
+    priceTable: {
+      title: "Silica gel price per kg in Pakistan (PKR)",
+      intro: "Packed bulk formats from the published price list, with the per-kg figure each one works out to. Loose beads in 25 kg bags are quoted per kg on WhatsApp.",
+      columns: pakistanPriceColumns,
+      rows: pakistanPriceRows((group) => group === "Bulk & Strip"),
+      basis: pakistanPriceBasis,
+      productName: "Silica gel packs and container strips",
+      offer: pakistanPriceStats((group) => group === "Bulk & Strip"),
+    },
+  },
   // Hand-written, not keywordClusterPage(): see seo-landing-pages-export.ts.
   "silica-gel-exporter": silicaGelExporterPage,
   "silica-gel-sachets": silicaGelSachetsPage,

@@ -30,7 +30,12 @@ type SeoLandingPageProps = {
  * ranking), suppress the ones that are plainly internal notes and keep the
  * ones written as real buyer sentences. Reversible by deleting this filter.
  */
-const INTERNAL_NOTE = /^[A-Za-z0-9 /+-]*\b(keywords?|head term|transactional|intent|pillar)\b\s*[:/]/i;
+// 22 Dec 2026: widened. "Commercial and B2B: 1g silica gel, ..." and
+// "Transactional and B2B: silica gel per kg, ..." slipped past the old pattern
+// (it wanted the colon right after the keyword) and printed a keyword list on
+// the 1g, 2g, 5g, 10g and per-kg pages. Any short label made of these words
+// and ending in a colon is an internal note.
+const INTERNAL_NOTE = /^[A-Za-z0-9 /+-]*\b(keywords?|head term|transactional|commercial|intent|pillar)\b[A-Za-z0-9 /+-]*[:/]/i;
 
 function buyerFacingIntent(intent: string | undefined) {
   if (!intent) return null;
