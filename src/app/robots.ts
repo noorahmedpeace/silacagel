@@ -15,6 +15,13 @@ import { absoluteUrl } from "@/lib/seo";
 // If AI *training* must instead be blocked while still allowing grounding,
 // keep /llms.txt and uncomment the explicit trainer block below - so the policy
 // lives in version control rather than an unversioned edge toggle.
+// Content Signals (contentsignals.org): states in machine-readable form what the
+// allow rules below already mean. Search indexing, AI answers that cite the
+// page (ai-input) and AI training are all allowed. This matches the policy
+// above: GPTBot and CCBot, both training crawlers, are explicitly allowed.
+// Noor wants the company named in AI answers (Dec 2026).
+const CONTENT_SIGNAL = { "Content-Signal": "search=yes, ai-input=yes, ai-train=yes" };
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -22,6 +29,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         disallow: ["/preview", "/preview/", "/admin", "/admin/"],
+        other: CONTENT_SIGNAL,
       },
       // Explicit, version-controlled welcome for AI search / grounding crawlers
       // so the policy is unambiguous. These agents consume /llms.txt and can
@@ -33,16 +41,21 @@ export default function robots(): MetadataRoute.Robots {
           "OAI-SearchBot",
           "ChatGPT-User",
           "ClaudeBot",
+          "Claude-SearchBot",
+          "Claude-User",
           "Claude-Web",
           "anthropic-ai",
           "PerplexityBot",
           "Perplexity-User",
           "Google-Extended",
+          "Applebot-Extended",
+          "DuckAssistBot",
           "Bingbot",
           "CCBot",
         ],
         allow: "/",
         disallow: ["/preview", "/preview/"],
+        other: CONTENT_SIGNAL,
       },
     ],
     sitemap: absoluteUrl("/sitemap.xml"),
