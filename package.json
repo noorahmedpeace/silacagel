@@ -15,25 +15,30 @@
     "gsc:watch": "node scripts/gsc-watch.mjs",
     "freshness:pick": "node scripts/daily-freshness.mjs pick",
     "freshness:bump": "node scripts/daily-freshness.mjs bump",
-    "freshness:ai": "node scripts/daily-blog-ai-faq.mjs"
+    "freshness:ai": "node scripts/daily-blog-ai-faq.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "@vercel/blob": "^2.6.1",
     "@vercel/speed-insights": "^2.0.0",
     "lucide-react": "^1.8.0",
-    "next": "^16.4.5",
+    "next": "^16.5.3",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
     "@playwright/test": "^1.62.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.5",
+    "eslint-config-next": "^16.5.3",
     "typescript": "^5",
-    "vitest": "^4.1.10"
+    "vitest": "^4.1.10",
+    "wrangler": "^4.176.1"
   }
 }

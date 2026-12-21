@@ -1,0 +1,37 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Cloudflare Workers build of drygelworld.com, produced by @opennextjs/cloudflare.
+	// Secrets (RESEND_API_KEY, BLOB_READ_WRITE_TOKEN, ...) are set with `wrangler secret`, never in this file.
+	"main": ".open-next/worker.js",
+	"name": "drygelworld",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			// Self-reference binding; the service name must match the worker name.
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "drygelworld"
+		}
+	],
+	"images": {
+		// next/image optimisation through Cloudflare Images.
+		"binding": "IMAGES"
+	},
+	"observability": {
+		"enabled": true
+	},
+	// The zone's existing proxied DNS records stay as they are; these routes make the
+	// Worker answer every request on both hostnames. Removing the routes hands traffic
+	// back to whatever the DNS records point at. The apex -> www 301 lives in next.config.ts.
+	"routes": [
+		{ "pattern": "www.drygelworld.com/*", "zone_name": "drygelworld.com" },
+		{ "pattern": "drygelworld.com/*", "zone_name": "drygelworld.com" }
+	],
+	// No public workers.dev / preview copies of the site, so Google only ever sees www.drygelworld.com.
+	"workers_dev": false,
+	"preview_urls": false
+}

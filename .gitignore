@@ -74,3 +74,8 @@ playwright-report/
 /sc-scheduled-50.json
 /sc-scheduled-50b.json
 /outreach-pk-*.csv
+
+# Cloudflare Workers build (OpenNext)
+.open-next/
+.wrangler/
+.dev.vars*
