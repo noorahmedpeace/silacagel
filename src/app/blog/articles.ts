@@ -4529,7 +4529,7 @@ export const blogArticles: BlogArticle[] = [
           "Ask bead type / pore grade and its humidity-range fit.",
           "Ask how adsorption capacity is verified and whether a per-lot COA is available.",
           "Ask about washing / residual-salt control (affects capacity and stickiness).",
-          "Confirm quality management - DryGelWorld manufactures under ISO 9001:2015.",
+          "Confirm quality management. DryGelWorld does not run this synthesis itself: it fills and packs sachets and strips in Karachi from beads made by an established bead producer, under ISO 9001:2015 for packaging and supply.",
           "Request SDS and DMF-free statement if your end-market requires them.",
         ],
       },

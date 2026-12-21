@@ -516,6 +516,19 @@
   margin: 0;
 }
 
+/* Basis line under the landing price table: what the figures include, plus
+   the two next steps (full list, WhatsApp). Same measure as the table. */
+.priceBasis {
+  max-width: var(--ds-container-narrow);
+  margin: 14px auto 0;
+  color: var(--ds-text-muted);
+  font-size: var(--ds-small);
+  line-height: 1.6;
+}
+
+.priceBasis a { color: var(--ds-brand); font-weight: 700; text-decoration: none; }
+.priceBasis a:hover { color: var(--ds-brand-deep); text-decoration: underline; }
+
 /* ─────────────────────── COMPARISON TABLE ─────────────────────── */
 
 .comparisonTable {

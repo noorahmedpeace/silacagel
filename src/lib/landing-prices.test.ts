@@ -49,3 +49,55 @@ describe("Roman Urdu rate FAQ", () => {
     expect(faq?.answer).not.toMatch(/Infinity|NaN|undefined/);
   });
 });
+
+// 22 Dec 2026 SEO audit: the Pakistan "price" pages print a PKR table read
+// from the /pricing list, and their snippets stay whole.
+import { formatPkr, pakistanPriceRows, pakistanPriceSpan } from "./pakistan-price-table";
+import { beadSourcingStatement } from "./product-data";
+
+describe("Pakistan price tables", () => {
+  const all = priceGroups.flatMap((group) => group.items);
+
+  it("print every /pricing item at its own PKR figure", () => {
+    const rows = pakistanPriceRows();
+    expect(rows.length).toBe(all.length);
+    rows.forEach((row, index) => {
+      expect(row.values[0]).toBe(formatPkr(all[index].unitPrice));
+      expect(allText(row)).not.toMatch(/Infinity|NaN|undefined/);
+    });
+  });
+
+  it("are on the pages Google shows for price searches", () => {
+    for (const slug of ["silica-gel-manufacturer-pakistan", "silica-gel-packets", "silica-gel-supplier-karachi"] as const) {
+      const table = seoLandingPages[slug].priceTable;
+      expect(table?.rows.length).toBeGreaterThan(0);
+      expect(allText(table)).toMatch(/PKR \d/);
+    }
+  });
+
+  it("keep the Pakistan page snippet whole and priced", () => {
+    const description = seoLandingPages["silica-gel-manufacturer-pakistan"].metaDescription;
+    expect(description).toContain(pakistanPriceSpan);
+    expect(description.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
+  });
+});
+
+describe("bead sourcing wording", () => {
+  it("says the beads are sourced, not synthesised", () => {
+    expect(beadSourcingStatement).toMatch(/sourced/);
+    expect(beadSourcingStatement).toMatch(/do not synthesise/);
+    const pakistan = allText(seoLandingPages["silica-gel-manufacturer-pakistan"]);
+    expect(pakistan).not.toMatch(/cobalt-free orange indicating gel,/);
+    expect(pakistan).not.toMatch(/Local MOQs are lower/);
+  });
+});
+
+describe("priced snippets", () => {
+  it("quote a rupee figure and fit the SERP on every price-table page", () => {
+    for (const slug of ["silica-gel-manufacturer-pakistan", "silica-gel-packets", "silica-gel-supplier-karachi"] as const) {
+      const description = seoLandingPages[slug].metaDescription;
+      expect(description).toMatch(/PKR \d/);
+      expect(description.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
+    }
+  });
+});

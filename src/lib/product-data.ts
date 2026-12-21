@@ -721,6 +721,23 @@ export const moqStatement =
 /** One-line form for spec tables and chips. */
 export const moqShort = "No minimum order quantity";
 
+// What is made in Karachi and what is bought in. Owner's brief, 22 Dec 2026:
+// "Our business packs and converts sourced silica gel beads into finished
+// sachets and strips. Do not falsely claim that we synthesize or chemically
+// manufacture raw silica gel beads." The site said "manufacturer since 1983"
+// on 100+ pages and, on the Pakistan page, listed clay and calcium chloride as
+// sourced - which read as if the silica beads were made in-house. The batch
+// COA is the bead producer's mill certificate, not our own test.
+/** Full statement, for About, the manufacturer pages, FAQs and llms.txt. */
+export const beadSourcingStatement =
+  "DryGelWorld manufactures finished desiccant products: silica gel sachets, packs and container strips are filled, sealed and packed at our Karachi facility. " +
+  "The silica gel beads themselves (white 2-4 mm and blue indicating 2-4 mm) are sourced from an established bead producer; we do not synthesise silica gel. " +
+  "The batch certificate of analysis supplied with an order is the bead producer's certificate, and our ISO 9001:2015 certificate covers the packaging and supply of silica desiccant.";
+
+/** One-line form for spec rows and short answers. */
+export const beadSourcingShort =
+  "Finished sachets, packs and strips are made in Karachi from sourced silica gel beads; the beads are not synthesised in-house.";
+
 function gramsRange(items: PriceItem[]) {
   const grams = items.map((item) => item.grams);
   return { min: Math.min(...grams), max: Math.max(...grams) };

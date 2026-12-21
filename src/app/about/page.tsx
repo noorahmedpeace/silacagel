@@ -11,6 +11,7 @@ import {
   companyPostalCode,
   companyStreet,
   factoryAddressFull,
+  beadSourcingStatement,
 } from "@/lib/product-data";
 import styles from "./about.module.css";
 
@@ -118,7 +119,15 @@ const verifiableClaims = [
   {
     label: "Manufacturing site",
     value: factoryAddressFull,
-    note: "Production factory in North Karachi Industrial Area, where silica gel desiccant sachets and strips are converted and packed on-site. Clay, calcium chloride and PPE are sourced.",
+    // Was "...converted and packed on-site. Clay, calcium chloride and PPE are
+    // sourced." - naming everything sourced except the silica beads, which
+    // read as in-house bead production. Owner's brief, 22 Dec 2026.
+    note: "Production factory in North Karachi Industrial Area, where silica gel desiccant sachets, packs and strips are filled, sealed and packed on-site. The silica gel beads, clay, calcium chloride and PPE are sourced.",
+  },
+  {
+    label: "What we make and what we source",
+    value: "Finished packs made here; beads sourced",
+    note: beadSourcingStatement,
   },
   {
     label: "Manufacturer certification",
@@ -183,10 +192,10 @@ export default function AboutPage() {
             <span className={styles.kicker}>Industrial Profile</span>
             <h1>Built for global buyers who cannot risk moisture damage.</h1>
             <p>
-              DryGelWorld has manufactured{" "}
-              <Link href="/silica-gel-manufacturer-pakistan">silica gel in Pakistan</Link>{" "}
-              since 1983, from our Karachi factory, helping buyers protect stock, cartons, and
-              container shipments worldwide.
+              DryGelWorld has made{" "}
+              <Link href="/silica-gel-manufacturer-pakistan">silica gel desiccant packs in Pakistan</Link>{" "}
+              since 1983, filling and packing sachets and strips at our Karachi factory from sourced
+              silica gel beads, to help buyers protect stock, cartons, and container shipments.
             </p>
           </div>
         </Reveal>
@@ -407,7 +416,7 @@ export default function AboutPage() {
                 "@id": `${absoluteUrl("/about")}#aboutpage`,
                 name: `About ${siteName}`,
                 description:
-                  "DryGelWorld is a Karachi-based silica gel desiccant manufacturer and exporter operating since 1983.",
+                  "DryGelWorld is a Karachi-based maker and exporter of silica gel desiccant sachets, packs and strips, operating since 1983. The silica gel beads are sourced from a bead producer.",
                 url: absoluteUrl("/about"),
                 inLanguage: "en",
                 mainEntity: {

@@ -1,0 +1,92 @@
+// Visible PKR price tables for the Pakistan landing pages.
+//
+// Why this exists (SEO audit, 22 Dec 2026): the pages Google shows for
+// "silica gel price in pakistan" (/silica-gel-manufacturer-pakistan, position
+// ~6.6) and "silica gel packets" (/silica-gel-packets) promised "PKR pricing"
+// in their titles and snippets but printed no rupee figure at all - the only
+// prices sat on /pricing and inside one Roman Urdu FAQ answer. A searcher who
+// typed "price" landed on a page without one.
+//
+// Every figure here is read from priceGroups, the owner's published price
+// list that /pricing already prints, so the tables cannot drift from /pricing
+// and no new price is introduced. Per-1,000 and per-kg columns are arithmetic
+// on the same per-piece figure.
+import { priceGroups, type PriceItem } from "./product-data";
+
+export function formatPkr(value: number) {
+  // Sachets are priced in paisa: show decimals below PKR 100, whole rupees
+  // above, matching the /pricing table.
+  const decimals = value < 100 ? 2 : 0;
+  return `PKR ${value.toLocaleString("en-PK", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  })}`;
+}
+
+export const pakistanPriceColumns: [string, string, string] = [
+  "Price per piece",
+  "Per 1,000 pieces",
+  "Works out per kg of gel",
+];
+
+export type PakistanPriceRow = { label: string; values: [string, string, string] };
+
+function formatLabel(groupTitle: string, item: PriceItem) {
+  const size = item.label.replace(/\s*gm\b/, " g").replace(/\s*grams\b/, " g");
+  if (groupTitle === "Small Sizes") return `${size} PP sachet`;
+  if (groupTitle === "Paper Sachet") return `${size} paper sachet`;
+  return item.grams >= 1000 ? `${size.replace(/ strip$/, "")} container strip` : `${size} bulk pack`;
+}
+
+function toRow(groupTitle: string, item: PriceItem): PakistanPriceRow {
+  // Per-1,000 only means something for sachets a packer buys by the thousand.
+  const perThousand = item.grams < 25 ? formatPkr(item.unitPrice * 1000) : "Sold per piece";
+  const perKg = `PKR ${Math.round((item.unitPrice / item.grams) * 1000).toLocaleString("en-PK")}`;
+  return { label: formatLabel(groupTitle, item), values: [formatPkr(item.unitPrice), perThousand, perKg] };
+}
+
+/** Every priced item, in /pricing order, optionally filtered. */
+export function pakistanPriceRows(
+  include: (groupTitle: string, item: PriceItem) => boolean = () => true,
+): PakistanPriceRow[] {
+  return priceGroups.flatMap((group) =>
+    group.items.filter((item) => include(group.title, item)).map((item) => toRow(group.title, item)),
+  );
+}
+
+function describe(item: PriceItem) {
+  if (item.grams >= 1000) return `${item.grams / 1000} kg strip`;
+  return item.grams >= 25 ? `${item.grams} g pack` : `${item.grams} g sachet`;
+}
+
+/**
+ * "PKR 1.10 for a 0.5 g sachet to PKR 5,808 for a 5 kg strip" over the
+ * filtered items, for search snippets: competitors' snippets show a rupee
+ * figure (Daraz, packinginnovation.com, dryondesiccants.com) and ours did not.
+ */
+export function pakistanPriceSpanFor(
+  include: (groupTitle: string, item: PriceItem) => boolean = () => true,
+) {
+  const items = priceGroups.flatMap((group) => group.items.filter((item) => include(group.title, item)));
+  if (items.length === 0) return "";
+  const cheapest = items.reduce((a, b) => (b.unitPrice < a.unitPrice ? b : a));
+  const dearest = items.reduce((a, b) => (b.unitPrice > a.unitPrice ? b : a));
+  return `${formatPkr(cheapest.unitPrice)} for a ${describe(cheapest)} to ${formatPkr(dearest.unitPrice)} for a ${describe(dearest)}`;
+}
+
+export const pakistanPriceSpan = pakistanPriceSpanFor();
+
+export const pakistanPriceBasis =
+  "Reference prices for buyers in Pakistan, per piece, from the published DryGelWorld price list (revised November 2026). " +
+  "Sales tax, delivery and printed packaging are extra, larger quantities are quoted lower, and there is no minimum order. " +
+  "Loose beads in 25 kg bags are quoted per kg on WhatsApp. Export buyers are quoted in USD, FOB Karachi.";
+
+/** Low / high / count of the same filtered items, for the AggregateOffer JSON-LD. */
+export function pakistanPriceStats(
+  include: (groupTitle: string, item: PriceItem) => boolean = () => true,
+) {
+  const prices = priceGroups.flatMap((group) =>
+    group.items.filter((item) => include(group.title, item)).map((item) => item.unitPrice),
+  );
+  return { low: Math.min(...prices), high: Math.max(...prices), count: prices.length };
+}

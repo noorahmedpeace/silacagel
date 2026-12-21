@@ -12,7 +12,7 @@
  */
 
 import { absoluteUrl, brandName, siteUrl } from "@/lib/seo";
-import { contactEmailChannels, mainEmail } from "@/lib/product-data";
+import { beadSourcingStatement, contactEmailChannels, mainEmail } from "@/lib/product-data";
 
 export const dynamic = "force-static";
 
@@ -23,7 +23,7 @@ export async function GET() {
 
   const body = `# DryGelWorld
 
-> DryGelWorld is an industrial silica gel desiccant manufacturer and exporter, and a B2B PPE supplier, in Karachi, Pakistan. The company has produced silica gel sachets since 1983 and supplies silica gel packets, bulk silica gel, container desiccants, dry clay desiccant, and industrial PPE (hair nets, beard covers) to international export buyers across 190+ countries (company figure).
+> DryGelWorld is an industrial silica gel desiccant manufacturer and exporter, and a B2B PPE supplier, in Karachi, Pakistan. The company has filled and packed silica gel sachets in Karachi since 1983, from sourced silica gel beads (it does not synthesise the beads), and supplies silica gel packets, bulk silica gel, container desiccants, dry clay desiccant, and industrial PPE (hair nets, beard covers) to international export buyers across 190+ countries (company figure).
 
 ## What ${brandName} actually is
 
@@ -69,7 +69,8 @@ These are not credentials currently held by ${brandName}. When a buyer asks abou
 - Material: amorphous silicon dioxide (SiO₂)
 - Adsorption capacity: up to 33% of own weight in water vapor (roughly 35% higher per gram than typical clay desiccants)
 - Regeneration: 150°C (max 250°C)
-- Indicating colors available: orange (cobalt-free indicator with no REACH-restricted cobalt dichloride) and blue (cobalt-chloride type, only for markets where it remains permitted) indicating silica gel, alongside standard white non-indicating gel
+- Indicating colors: blue (contains cobalt(II) chloride; only for markets where it remains permitted) is the indicating grade supplied; orange (cobalt-free) is arranged only for larger orders. Standard white non-indicating gel is the main product.
+- What is made in Karachi and what is sourced: ${beadSourcingStatement}
 - Format families: breathable paper sachets, woven bead bags, non-woven bead bags, custom
 - Per-size sachet pages: /1g-silica-gel-sachets, /2g-silica-gel-sachets, /5g-silica-gel-sachets, /10g-silica-gel-sachets
 
@@ -116,7 +117,7 @@ as verified.
 
 ## Export support
 
-- FOB Karachi, CIF, DAP, EXW available
+- Standard export offer: FOB Karachi, quoted in USD. Any other Incoterm is discussed separately for a specific order.
 - Priority export market pages: USA, Vietnam, Russia, Bangladesh, Indonesia, Mexico, Turkey, India, Brazil, Malaysia, Pakistan, UAE, Saudi Arabia, Qatar, UK, Germany, Canada, Australia, EU-wide
 - WhatsApp sales: +92 333 022 3337
 
@@ -359,7 +360,7 @@ A: DryGelWorld supplies industrial-grade silica gel. FDA food-contact, EU 1935/2
 Source: [/blog/food-grade-silica-gel-procurement-guide](${absoluteUrl("/blog/food-grade-silica-gel-procurement-guide")})
 
 **Q: Does DryGelWorld supply silica gel with REACH registration?**
-A: DryGelWorld's silica gel contains no REACH-restricted substances in its base form; a formal REACH registration is not held, and EU importers should confirm their own registration obligations (registration is the importer's or Only Representative's duty for volumes over 1 t/yr). Indicating gel: orange (cobalt-free dye, avoids the restricted cobalt dichloride) is supplied; blue (cobalt chloride) is stocked only for markets where it remains permitted.
+A: No. A formal REACH registration is not held, and EU importers should confirm their own registration obligations (registration is the importer's or Only Representative's duty for volumes over 1 t/yr). White silica gel is amorphous silicon dioxide. The blue indicating grade contains cobalt(II) chloride, which is restricted in the EU, so it is offered only for markets where it remains permitted; orange (cobalt-free) indicating gel is arranged only for larger orders.
 Source: [/blog/silica-gel-sds-coa-requirements-for-buyers](${absoluteUrl("/blog/silica-gel-sds-coa-requirements-for-buyers")})
 
 **Q: What is a DMF-free statement?**
@@ -369,7 +370,7 @@ Source: [/blog/silica-gel-sds-coa-requirements-for-buyers](${absoluteUrl("/blog/
 #### Shipping and export
 
 **Q: What Incoterms does DryGelWorld quote?**
-A: FOB Karachi, CIF, DAP, EXW available. FOB is the cleanest for first-time importers; EXW gives the cheapest factory-gate quote but buyer absorbs all subsequent logistics; CIF includes supplier-arranged ocean freight (typically 10-20% markup over direct forwarder pricing); DAP includes destination-port delivery.
+A: FOB Karachi is the standard offer: DryGelWorld's side ends when the goods are loaded at Karachi port with export documents, and ocean freight, insurance, and destination charges are the buyer's. Other terms (EXW, CIF, DAP) are discussed separately for a specific order.
 Source: [/export](${absoluteUrl("/export")})
 
 **Q: Which countries does DryGelWorld export to?**
@@ -405,7 +406,7 @@ Source: [/products/beard-covers](${absoluteUrl("/products/beard-covers")})
 #### DryGelWorld supplier scope
 
 **Q: Who is DryGelWorld?**
-A: DryGelWorld is a silica gel desiccant manufacturer and exporter based in Karachi, Pakistan, producing silica gel sachets, container desiccants, and bulk silica gel beads since 1983, and supplying sourced dry clay desiccant and industrial PPE to international buyers. Its registered legal entity is Kamran Enterprises.
+A: DryGelWorld is a maker and exporter of silica gel desiccant products based in Karachi, Pakistan. Since 1983 it has filled and packed silica gel sachets, packs, and container strips from sourced silica gel beads (the beads are not synthesised in-house), and it supplies loose beads, sourced dry clay desiccant and industrial PPE to international buyers. Its registered legal entity is Kamran Enterprises.
 Source: [/about](${absoluteUrl("/about")})
 
 **Q: Does DryGelWorld supply oxygen absorbers?**

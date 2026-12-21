@@ -4,11 +4,15 @@ import Link from "next/link";
 import { moqShort, priceGroups, usdBandRange, whatsappNumber } from "@/lib/product-data";
 import { EvidencePack } from "@/components/evidence-pack";
 import { FaqBlock, type Faq } from "@/components/faq-block";
+import { formatPkr } from "@/lib/pakistan-price-table";
 import styles from "./pricing.module.css";
 
-const pageTitle = "Silica Gel Price & Wholesale Quote | Pakistan & Export";
+// 22 Dec 2026 SEO audit: this page ranks for "silica gel price per kg in
+// pakistan" (position ~8) and "silica gel price per ton", but printed no
+// per-kg rupee figure and its title did not say "price list". Both fixed.
+const pageTitle = "Silica Gel Price List: PKR & USD per Piece, 1,000 & kg";
 const pageDescription =
-  "Indicative silica gel prices for packets, bulk beads, and container strips - no minimum order quantity. PKR rates for Pakistan, USD terms for export, firm quote on request.";
+  "Silica gel price list: PKR per piece for Pakistan, USD bands for export, per 1,000 sachets and per kg of gel. No minimum order; firm quote on request.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -33,17 +37,7 @@ const groupMoq: Record<string, string> = {
   "Bulk & Strip": moqShort + "; carton and pallet multiples quoted per size",
 };
 
-function fmtPkr(value: number) {
-  // Sachets are priced in paisa, so rounding to whole rupees made every small
-  // size read "PKR 1" - a 0.5 gm at 0.92 and a 1 gm XL at 1.32 looked identical,
-  // and a price rise was invisible on the page. Show decimals below PKR 100 and
-  // whole rupees above it, where the paisa genuinely do not matter.
-  const decimals = value < 100 ? 2 : 0;
-  return `PKR ${value.toLocaleString("en-PK", {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  })}`;
-}
+const fmtPkr = formatPkr;
 
 const usdRange = usdBandRange;
 
@@ -159,7 +153,16 @@ export default function PricingPage() {
                     <tr key={`${group.title}-${item.label}`}>
                       <th scope="row">{item.label}</th>
                       <td>{item.grams >= 1000 ? `${item.grams / 1000} kg` : `${item.grams} g`}</td>
-                      <td>{fmtPkr(item.unitPrice)}</td>
+                      <td>
+                        {fmtPkr(item.unitPrice)}
+                        {/* Same figure re-expressed, so "per kg" and "per
+                            1,000" searchers find the unit they asked for. */}
+                        <span className={styles.unitNote}>
+                          {item.grams >= 25
+                            ? `${fmtPkr(Math.round((item.unitPrice / item.grams) * 1000))} per kg`
+                            : `${fmtPkr(item.unitPrice * 1000)} per 1,000`}
+                        </span>
+                      </td>
                       <td>{usdRange(item.exportUsd)}</td>
                       <td>
                         {perKg

@@ -8,7 +8,15 @@ import {
   defaultSeoImage,
   siteName,
 } from "@/lib/seo";
-import { moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
+import { beadSourcingStatement, moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
+import {
+  pakistanPriceBasis,
+  pakistanPriceColumns,
+  pakistanPriceRows,
+  pakistanPriceSpan,
+  pakistanPriceSpanFor,
+  pakistanPriceStats,
+} from "@/lib/pakistan-price-table";
 import { getLandingSeoImage } from "@/lib/seo-images";
 import { gramSizeLandingInputs } from "@/lib/seo-landing-pages-sizes";
 import { globalSupplierLandingInput } from "@/lib/seo-landing-pages-global";
@@ -39,6 +47,15 @@ const faqRateParts = [
   faqSpan("bulk packs", faqBulkStrip.filter((item) => item.grams < 1000)),
   faqStrip1kg ? `1 kg container strip ${faqRupees(faqStrip1kg.unitPrice)}` : null,
 ].filter((part): part is string => part !== null);
+// The sizes the Karachi page prices (its table and its AggregateOffer).
+function karachiPopularSize(group: string, item: { grams: number; label: string }) {
+  return (
+    (group === "Small Sizes" && [1, 2, 5].includes(item.grams) && !item.label.includes("XL")) ||
+    (group === "Paper Sachet" && [1, 10, 20].includes(item.grams)) ||
+    (group === "Bulk & Strip" && [100, 500, 1000].includes(item.grams))
+  );
+}
+
 const pakistanRateFaqAnswer =
   (faqRateParts.length
     ? `Reference rates (per piece): ${faqRateParts.slice(0, -1).join(", ")}${faqRateParts.length > 1 ? ", aur " : ""}${faqRateParts.at(-1)}. `
@@ -97,6 +114,21 @@ export type SeoLandingPage = {
       bestFor: string;
       buyerNote: string;
     }>;
+  };
+  /**
+   * Visible price table rendered straight after the hero, for pages Google
+   * shows on "price" searches. Rows come from pakistan-price-table.ts (the
+   * /pricing figures), never typed by hand.
+   */
+  priceTable?: {
+    title: string;
+    intro: string;
+    columns: [string, string, string];
+    rows: Array<{ label: string; values: [string, string, string] }>;
+    basis: string;
+    /** Product name and price span for the AggregateOffer JSON-LD; same items as rows. */
+    productName: string;
+    offer: { low: number; high: number; count: number };
   };
   comparison?: {
     title: string;
@@ -652,10 +684,14 @@ const highIntentSeoLandingPages = {
     faqs: [
       { question: "What should I ask a silica gel manufacturer before ordering?", answer: "Ask about product format, size range, MOQ, repeat capacity, documents, packing, destination support, and private-label options." },
       { question: "Can one manufacturer supply packets and bulk silica gel?", answer: "A stronger B2B supplier should be able to discuss packets, bulk bags, cargo strips, and private-label programs in one RFQ path." },
-      { question: "Does DryGelWorld export silica gel worldwide?", answer: "Yes, export orders ship from Karachi on FOB, CIF, or EXW terms with COO, COA, packing list, and SDS documentation coordinated before dispatch." },
+      // Owner's brief, 22 Dec 2026: say plainly what is made here and what is
+      // sourced. A buyer comparing "manufacturers" deserves the answer first.
+      { question: "Does DryGelWorld make the silica gel beads?", answer: beadSourcingStatement },
+      // Owner, 13 Dec 2026: FOB Karachi is the standard export offer.
+      { question: "Does DryGelWorld export silica gel worldwide?", answer: "Yes. Export orders are quoted in USD, FOB Karachi as standard, with COO, COA, packing list, and SDS documentation coordinated before dispatch. Any other term is discussed separately." },
       { question: "What documents matter for silica gel buyers?", answer: "Most industrial buyers request SDS and COA first, then ISO, labeling, DMF-free, or market-specific statements where relevant." },
       { question: "What is the typical manufacturer lead time?", answer: "Stock formats dispatch within 24 hours. Larger export runs are cargo-ready 7-15 days after specification sign-off, and printed private-label runs add 5-10 days after artwork approval." },
-      { question: "Can a manufacturer quote FOB, CIF, EXW, and DAP?", answer: "Yes. DryGelWorld discusses EXW, FOB Karachi, CIF, and DAP after the destination, shipment volume, packing, and buyer logistics requirements are clear." },
+      { question: "Which Incoterm is quoted as standard?", answer: "FOB Karachi. Our side ends when the goods are loaded at Karachi port with export documents; ocean freight, insurance, and destination charges are arranged by the buyer. Other terms can be discussed separately for a specific order." },
     ],
   }),
   "silica-gel-supplier": keywordClusterPage({
@@ -3343,8 +3379,9 @@ export const seoLandingPages = {
   "silica-gel-packets": {
     slug: "silica-gel-packets",
     title: "Silica Gel Packets in Pakistan | Price & Bulk Supplier",
-    metaDescription:
-      "Buy silica gel packets in Pakistan from a Karachi manufacturer: 0.5g to 20g sachets, 25g to 500g packs, PKR prices, WhatsApp quotes, SDS and COA.",
+    // Snippet now quotes the figures the table prints (was "PKR prices" with
+    // no number, SEO audit 22 Dec 2026).
+    metaDescription: `Silica gel packets in Pakistan: ${pakistanPriceSpanFor((_group, item) => item.grams < 1000)}. Packed in Karachi, rates per 1,000, WhatsApp quotes.`,
     kicker: "Silica gel packets",
     h1: "Buy silica gel packets in Pakistan, factory-direct.",
     lead:
@@ -3360,6 +3397,18 @@ export const seoLandingPages = {
       alt: "Clean white silica gel packets with clear beads for industrial packaging",
       caption: "Clean white non-indicating silica gel packets for cartons, unit packaging, and repeat export orders.",
       chips: ["White non-indicating", "Carton-ready", "0.5g-20g", "Private label"],
+    },
+    // The title and snippet promised "PKR prices" but the page printed none
+    // (SEO audit, 22 Dec 2026). Packets and packs only; strips are on the
+    // Pakistan page and /pricing.
+    priceTable: {
+      title: "Silica gel packet price in Pakistan (PKR)",
+      intro: "Packet and pack prices per piece, per 1,000 for sachets, and per kg of gel. Buying from outside Pakistan? See the silica gel sachets page for USD prices per 1,000, FOB Karachi.",
+      columns: pakistanPriceColumns,
+      rows: pakistanPriceRows((_group, item) => item.grams < 1000),
+      basis: pakistanPriceBasis,
+      productName: "Silica gel packets",
+      offer: pakistanPriceStats((_group, item) => item.grams < 1000),
     },
     fitTitle: "Where silica gel packets fit best",
     fitItems: [
@@ -3524,6 +3573,10 @@ export const seoLandingPages = {
       ],
     },
     relatedLinks: [
+      // "silica gel sachets" drew 937 impressions in 90 days, almost all from
+      // outside Pakistan, and Google sent them to this rupee page while the
+      // USD sachets page had never been discovered. Point export buyers there.
+      { label: "Silica gel sachets for export (USD per 1,000)", href: "/silica-gel-sachets" },
       { label: "1g silica gel sachets", href: "/1g-silica-gel-sachets" },
       { label: "2g silica gel sachets", href: "/2g-silica-gel-sachets" },
       { label: "5g silica gel sachets", href: "/5g-silica-gel-sachets" },
@@ -4064,13 +4117,17 @@ export const seoLandingPages = {
     // into "...Bulk Supplier |…", a dangling pipe and ellipsis in the SERP.
     // Opens with the exact query and names Karachi, the word a local buyer
     // adds when they want a supplier they can actually visit.
-    title: "Silica Gel Pakistan | Packets & Bulk from Karachi",
+    // 22 Dec 2026 SEO audit: this page is the one Google shows for "silica gel
+    // price in pakistan" (84 of the query's 99 impressions in 90 days, position
+    // ~7), so the title now names the price list the page finally prints.
+    title: "Silica Gel in Pakistan: PKR Price List, Packets & Bulk",
     // 152 chars, under the 158 limit so nothing truncates. The old source was
     // 183, so the compactor kept only its 84-char first sentence and half the
     // SERP space went unused. City, year, currency, paperwork - the four
     // things a Pakistani buyer scans for.
-    metaDescription:
-      "Silica gel packets and bulk desiccant from a Karachi manufacturer since 1983. PKR pricing, no minimum order, ISO 9001:2015, SDS and COA with every order.",
+    // Built from priceGroups, so the snippet quotes the same figures as the
+    // table below and /pricing.
+    metaDescription: `Silica gel price list in PKR: ${pakistanPriceSpan}. Packed in Karachi, no minimum order, ISO 9001:2015, SDS and COA.`,
     kicker: "Silica gel in Pakistan",
     h1: "Silica gel packets and bulk desiccants in Pakistan, factory-direct.",
     lead:
@@ -4079,12 +4136,21 @@ export const seoLandingPages = {
     primaryCta: "Get a PKR Price Quote",
     secondaryCta: "View Product Range",
     secondaryHref: "/products",
-    proofPoints: ["Factory-direct in Pakistan", "0.5g packets to bulk drums", "Quick PKR quotes", "Ships worldwide or factory pickup"],
+    proofPoints: ["Factory-direct in Pakistan", "0.5g packets to bulk drums", "PKR price list on this page", "Factory pickup or dispatch across Pakistan"],
     heroImage: {
       src: "/applications/export-logistics.webp",
       alt: "Silica gel export logistics from Pakistan for global buyers",
       caption: "Pakistan-based silica gel buying path for packets, bulk desiccants, private label, and export-ready RFQs.",
       chips: ["Pakistan supply", "Export support", "Bulk RFQ", "Documents"],
+    },
+    priceTable: {
+      title: "Silica gel price in Pakistan (PKR)",
+      intro: "Every size we pack, priced per piece, per 1,000 pieces for sachets, and per kg of gel so different formats can be compared.",
+      columns: pakistanPriceColumns,
+      rows: pakistanPriceRows(),
+      basis: pakistanPriceBasis,
+      productName: "Silica gel sachets, packs and container strips",
+      offer: pakistanPriceStats(),
     },
     fitTitle: "Who this Pakistan silica gel page is for",
     fitItems: [
@@ -4139,7 +4205,7 @@ export const seoLandingPages = {
         {
           label: "Manufacturer",
           title: "Factory in Karachi, not a trading desk",
-          text: "Sachets, bulk beads, and container strips are filled and packed at the North Karachi facility. Buyers are welcome to arrange a plant visit; a reseller cannot offer one. The company holds ISO 9001:2015 (certificate 9101225, QMEC Group Intl, valid to December 2028) for packaging and supply of silica desiccant.",
+          text: "Sachets, packs, and container strips are filled and packed at the North Karachi facility from sourced silica gel beads; the beads themselves are not made in-house. Buyers are welcome to arrange a plant visit; a reseller cannot offer one. The company holds ISO 9001:2015 (certificate 9101225, QMEC Group Intl, valid to December 2028) for packaging and supply of silica desiccant.",
         },
         {
           label: "Documents",
@@ -4149,7 +4215,11 @@ export const seoLandingPages = {
         {
           label: "Scope",
           title: "What is made here and what is not",
-          text: "White non-indicating silica gel in 0.5g-20g sachets and 25g-500g packs, loose beads in 25kg bags, cobalt-free orange indicating gel, silica and calcium chloride container strips, and activated clay packs (clay and calcium chloride are sourced). Molecular sieve, activated alumina, and lab-grade silica are not in the catalog.",
+          // Was "...cobalt-free orange indicating gel... (clay and calcium
+          // chloride are sourced)", which listed orange as stock and implied
+          // the silica beads were made here. Owner, 28 Nov: orange is only
+          // arranged for large orders. Owner, 22 Dec: the beads are sourced.
+          text: `Made here: silica gel sachets (${sachetSizeRange}), packs (${packSizeRange}), and container strips (${stripSizeRange}). Sourced: the silica gel beads themselves (white and blue indicating, 2-4 mm, also sold loose in 25 kg bags), activated clay, and calcium chloride. Orange indicating gel is arranged only for larger orders. Molecular sieve, activated alumina, and lab-grade silica are not in the catalog.`,
         },
         {
           label: "Local buyers",
@@ -4158,8 +4228,9 @@ export const seoLandingPages = {
         },
         {
           label: "Export buyers",
-          title: "FOB Karachi, CIF, DAP in USD",
-          text: "International buyers are quoted in USD on EXW, FOB Karachi, CIF, or DAP terms, with Karachi port routing to the Gulf, Europe, the UK, North America, and Asia. Country pages cover ports, customs codes, and document sets for the main destinations.",
+          // Owner, 13 Dec 2026: FOB Karachi is the standard export offer.
+          title: "FOB Karachi, in USD",
+          text: "International buyers are quoted in USD, FOB Karachi as standard; any other term is discussed separately. Karachi port routing to the Gulf, Europe, the UK, North America, and Asia. Country pages cover ports, customs codes, and document sets for the main destinations.",
         },
         {
           label: "Choosing",
@@ -4201,7 +4272,7 @@ export const seoLandingPages = {
     faqs: [
       {
         question: "Is DryGelWorld a silica gel manufacturer in Pakistan?",
-        answer: "Yes. DryGelWorld is the export brand of Kamran Enterprises, which has manufactured silica gel desiccants in Karachi since 1983. Production is at North Karachi Industrial Area; the head office is in Gulshan-e-Iqbal, Karachi.",
+        answer: "Yes, of finished desiccant products. DryGelWorld is the export brand of Kamran Enterprises, which has made silica gel desiccant packs in Karachi since 1983. Sachets, packs, and container strips are filled and packed at North Karachi Industrial Area from sourced silica gel beads; the beads are not synthesised in-house. The head office is in Gulshan-e-Iqbal, Karachi.",
       },
       {
         question: "What certifications does DryGelWorld hold?",
@@ -4213,7 +4284,7 @@ export const seoLandingPages = {
       },
       {
         question: "What silica gel sizes are made in Pakistan by DryGelWorld?",
-        answer: "Sachets from 0.5g, 1g, 2g, 3g, 5g, 10g, and 20g up to 25g-500g packs, loose beads in 25kg bags, and 1kg-5kg container strips. Cobalt-free orange indicating gel is available for buyers who need a visual saturation check.",
+        answer: `Sachets from ${sachetSizeRange}, ${packSizeRange} packs, loose beads in 25 kg bags, and ${stripSizeRange} container strips, all priced in the table on this page. For a visual saturation check there is blue indicating gel (it contains cobalt chloride); orange indicating gel is arranged only for larger orders.`,
       },
       {
         question: "What details are needed for Pakistan silica gel pricing?",
@@ -4238,7 +4309,9 @@ export const seoLandingPages = {
       },
       {
         question: "What is the minimum order for silica gel in Pakistan?",
-        answer: "Local MOQs are lower than export MOQs and depend on the format: retail sachets are supplied by the carton, bulk beads by the bag or drum. Share the format and use case and we will confirm the smallest practical order.",
+        // Was "Local MOQs are lower than export MOQs", which contradicted the
+        // owner-confirmed no-minimum rule printed in this page's own spec table.
+        answer: moqStatement,
       },
       {
         question: "Do you deliver silica gel to Lahore, Faisalabad and Sialkot?",
@@ -5304,8 +5377,9 @@ export const seoLandingPages = {
   "silica-gel-supplier-karachi": {
     slug: "silica-gel-supplier-karachi",
     title: "Silica Gel Supplier in Karachi | DryGelWorld",
-    metaDescription:
-      "Silica gel supplier in Karachi, factory-direct, packets and bulk desiccants for packaging lines, warehouses, and export cartons. Quick PKR quotes, factory pickup, plus SDS, COA, and export RFQs.",
+    // Was 190 chars and cut to its first sentence in the SERP; now whole and
+    // priced from the same popular sizes as the table.
+    metaDescription: `Silica gel supplier in Karachi: ${pakistanPriceSpanFor(karachiPopularSize)}. Factory pickup or delivery, WhatsApp quotes, SDS and COA.`,
     kicker: "Karachi silica gel supplier",
     h1: "Silica gel supplier in Karachi.",
     lead:
@@ -5320,6 +5394,18 @@ export const seoLandingPages = {
       alt: "Silica gel product range for Karachi packaging and export buyers",
       caption: "Karachi buyer path for silica gel packets, bulk desiccants, packaging desiccants, and export RFQs.",
       chips: ["Karachi", "Silica gel", "Bulk supply", "Packaging"],
+    },
+    // Karachi is the page that turns searchers into WhatsApp and call clicks
+    // (Clarity, 15 Nov-15 Dec 2026), so it carries the popular sizes only and
+    // links on to the full list rather than pushing the use cases far down.
+    priceTable: {
+      title: "Silica gel prices in Karachi: popular sizes (PKR)",
+      intro: "The sizes Karachi packers and warehouses buy most, priced per piece. Every other size is on the Pakistan price list and /pricing.",
+      columns: pakistanPriceColumns,
+      rows: pakistanPriceRows(karachiPopularSize),
+      basis: pakistanPriceBasis,
+      productName: "Silica gel packets and container strips",
+      offer: pakistanPriceStats(karachiPopularSize),
     },
     fitTitle: "Karachi silica gel buying use cases",
     fitItems: [
@@ -5374,7 +5460,7 @@ export const seoLandingPages = {
         {
           label: "Location",
           title: "Factory in North Karachi, office in Gulshan-e-Iqbal",
-          text: "Sachets, loose beads, and container strips are filled and packed at the North Karachi Industrial Area plant in Sector 6B. Commercial enquiries are handled from the Gulshan-e-Iqbal head office. Buyers in SITE, Korangi, North Karachi, and the Port Qasim industrial zones can arrange a plant visit before a first order, which is the simplest way to confirm that the supplier is a manufacturer rather than a trading counter in a wholesale market.",
+          text: "Sachets, packs, and container strips are filled and packed at the North Karachi Industrial Area plant in Sector 6B, from sourced silica gel beads; the beads themselves are not made in-house. Commercial enquiries are handled from the Gulshan-e-Iqbal head office. Buyers in SITE, Korangi, North Karachi, and the Port Qasim industrial zones can arrange a plant visit before a first order, which is the simplest way to confirm that the supplier is a manufacturer rather than a trading counter in a wholesale market.",
         },
         {
           label: "Pickup",
@@ -7268,6 +7354,29 @@ export function landingPageJsonLd(page: SeoLandingPage) {
         areaServed: "Worldwide",
         serviceType: "Industrial silica gel desiccant supply",
       },
+      // Only pages that print a price table get a Product, and its offer span
+      // is computed from the same rows the table shows.
+      ...(page.priceTable
+        ? [
+            {
+              "@type": "Product",
+              name: page.priceTable.productName,
+              description: page.priceTable.intro,
+              image: absoluteUrl(heroImage.src),
+              brand: { "@type": "Brand", name: brandName },
+              offers: {
+                "@type": "AggregateOffer",
+                priceCurrency: "PKR",
+                lowPrice: page.priceTable.offer.low,
+                highPrice: page.priceTable.offer.high,
+                offerCount: page.priceTable.offer.count,
+                availability: "https://schema.org/InStock",
+                areaServed: { "@type": "Country", name: "Pakistan" },
+                url: absoluteUrl(`/${page.slug}#price-list`),
+              },
+            },
+          ]
+        : []),
       {
         "@type": "FAQPage",
         mainEntity: page.faqs.map((faq) => ({

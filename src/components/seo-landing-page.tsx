@@ -177,6 +177,42 @@ export function SeoLandingPage({ page }: SeoLandingPageProps) {
         </aside>
       </section>
 
+      {/* Price table first: these pages are what Google shows for "price"
+          searches, and the figures used to sit only on /pricing. */}
+      {page.priceTable ? (
+        <section className={styles.section} id="price-list" aria-labelledby="price-list-title">
+          <div className={styles.sectionHead}>
+            <h2 id="price-list-title">{page.priceTable.title}</h2>
+            <p>{page.priceTable.intro}</p>
+          </div>
+          <div className={styles.comparisonTable}>
+            <div className={styles.comparisonHeader}>
+              <strong>Size and format</strong>
+              {page.priceTable.columns.map((column) => (
+                <strong key={column}>{column}</strong>
+              ))}
+            </div>
+            {page.priceTable.rows.map((row) => (
+              <div className={styles.comparisonRow} key={row.label}>
+                <strong>{row.label}</strong>
+                {row.values.map((value, index) => (
+                  <span key={`${row.label}-${index}`} data-label={page.priceTable?.columns[index]}>
+                    {value}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+          <p className={styles.priceBasis}>
+            {page.priceTable.basis}{" "}
+            <Link href="/pricing">Full price list with USD export rates</Link>
+            {" · "}
+            <a href={isLocalBuyerPage ? localWhatsAppHref : whatsappHref} target="_blank" rel="noopener noreferrer">
+              Get today&apos;s rate on WhatsApp
+            </a>
+          </p>
+        </section>
+      ) : null}
 
       <section className={styles.section}>
         <div className={styles.sectionHead}>
