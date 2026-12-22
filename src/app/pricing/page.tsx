@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import Link from "next/link";
-import { moqShort, priceGroups, usdBandRange, whatsappNumber } from "@/lib/product-data";
+import { looseBeadPricesPkr, moqShort, priceGroups, usdBandRange, whatsappNumber } from "@/lib/product-data";
 import { EvidencePack } from "@/components/evidence-pack";
 import { FaqBlock, type Faq } from "@/components/faq-block";
 import { formatPkr } from "@/lib/pakistan-price-table";
@@ -173,10 +173,18 @@ export default function PricingPage() {
                   ))}
                   {perKg ? (
                     <tr>
-                      <th scope="row">Loose bulk beads (per kg / per MT)</th>
-                      <td>25 kg bags, drums, jumbo bags</td>
-                      <td colSpan={3}>
-                        Quoted by tonnage, typically 1 to 5 metric tons per shipment,
+                      <th scope="row">Loose beads, 2-4 mm (per kg)</th>
+                      <td>Sold by weight, from 1 kg</td>
+                      <td>
+                        {/* Owner approved publishing these on 22 Dec 2026; Pakistan only. */}
+                        {looseBeadPricesPkr.map((bead) => (
+                          <span key={bead.grade} className={styles.unitNote}>
+                            {bead.grade === "white" ? "White" : "Blue indicating"} {fmtPkr(bead.pkrPerKg)} per kg
+                          </span>
+                        ))}
+                      </td>
+                      <td colSpan={2}>
+                        Export: quoted in USD by tonnage, typically 1 to 5 metric tons per shipment,
                         below packed format per kg rates. <Link href="/request-a-quote">Request a bulk quote</Link>.
                       </td>
                     </tr>

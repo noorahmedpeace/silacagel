@@ -8,7 +8,7 @@ import {
   defaultSeoImage,
   siteName,
 } from "@/lib/seo";
-import { beadSourcingStatement, moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
+import { beadSourcingStatement, looseBeadPricesPkr, moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
 import {
   pakistanPriceBasis,
   pakistanPriceColumns,
@@ -16,6 +16,9 @@ import {
   pakistanPriceSpan,
   pakistanPriceSpanFor,
   pakistanPriceStats,
+  perKgPriceColumns,
+  perKgPriceRows,
+  perKgPriceStats,
 } from "@/lib/pakistan-price-table";
 import { getLandingSeoImage } from "@/lib/seo-images";
 import { gramSizeLandingInputs } from "@/lib/seo-landing-pages-sizes";
@@ -74,7 +77,9 @@ function karachiPopularSize(group: string, item: { grams: number; label: string 
 const pakistanRateFaqAnswer =
   (faqRateParts.length
     ? `Reference rates (per piece): ${faqRateParts.slice(0, -1).join(", ")}${faqRateParts.length > 1 ? ", aur " : ""}${faqRateParts.at(-1)}. `
-    : "") + "Quantity par rate behtar hota hai; exact quote ke liye WhatsApp par size aur quantity bhejein.";
+    : "") +
+  `Khule dane (2-4 mm) kilo ke hisaab se: ${looseBeadPricesPkr.map((bead) => `${bead.grade} ${faqRupees(bead.pkrPerKg)}`).join(", ")} per kg, courier alag. ` +
+  "Quantity par rate behtar hota hai; exact quote ke liye WhatsApp par size aur quantity bhejein.";
 
 export type SeoLandingPage = {
   slug: string;
@@ -3402,12 +3407,12 @@ const highIntentSeoLandingPages = {
     ...keywordClusterPage(gramSizeLandingInputs["silica-gel-per-kg"]),
     priceTable: {
       title: "Silica gel price per kg in Pakistan (PKR)",
-      intro: "Packed bulk formats from the published price list, with the per-kg figure each one works out to. Loose beads in 25 kg bags are quoted per kg on WhatsApp.",
-      columns: pakistanPriceColumns,
-      rows: pakistanPriceRows((group) => group === "Bulk & Strip"),
+      intro: "Loose beads are sold by the kilogram; the packed formats below them are priced per pack, with the per-kg figure each one works out to. Packs cost more per kg because the price includes the pack.",
+      columns: perKgPriceColumns,
+      rows: perKgPriceRows(),
       basis: pakistanPriceBasis,
-      productName: "Silica gel packs and container strips",
-      offer: pakistanPriceStats((group) => group === "Bulk & Strip"),
+      productName: "Silica gel by the kg: loose beads, packs and container strips",
+      offer: perKgPriceStats(),
     },
   },
   // Hand-written, not keywordClusterPage(): see seo-landing-pages-export.ts.

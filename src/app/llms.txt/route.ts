@@ -12,7 +12,13 @@
  */
 
 import { absoluteUrl, brandName, siteUrl } from "@/lib/seo";
-import { beadSourcingStatement, contactEmailChannels, mainEmail } from "@/lib/product-data";
+import { beadSourcingStatement, contactEmailChannels, looseBeadPricesPkr, mainEmail } from "@/lib/product-data";
+import { formatPkr } from "@/lib/pakistan-price-table";
+
+// "PKR 750 per kg (white) and PKR 1,000 per kg (blue)", Pakistan only.
+const looseBeadsLine = looseBeadPricesPkr
+  .map((bead) => `${formatPkr(bead.pkrPerKg)} per kg (${bead.grade})`)
+  .join(" and ");
 
 export const dynamic = "force-static";
 
@@ -149,7 +155,7 @@ indicator cards are documented per supplied lot.
 - [1g silica gel sachets](${absoluteUrl("/1g-silica-gel-sachets")}): dosage, materials, custom print, MOQ, export terms for the 1 g size
 - [2g](${absoluteUrl("/2g-silica-gel-sachets")}), [5g](${absoluteUrl("/5g-silica-gel-sachets")}) and [10g](${absoluteUrl("/10g-silica-gel-sachets")}) silica gel sachets: per-size dosage and applications
 - [Silica gel packets hub](${absoluteUrl("/silica-gel-packets")}): all sizes 0.5 g-100 g, materials, size guide
-- [Silica gel per kg](${absoluteUrl("/silica-gel-per-kg")}): 1/5/10/25 kg bags, drums, jumbo bags, per-kg price basis, PKR and USD, MOQ
+- [Silica gel per kg](${absoluteUrl("/silica-gel-per-kg")}): loose beads ${looseBeadsLine} in Pakistan, packed formats per kg, USD basis for export
 - [Buy silica gel](${absoluteUrl("/buy-silica-gel")}): bulk / wholesale, manufacturer-direct
 - [Product catalog](${absoluteUrl("/products")}): full range of silica gel, clay desiccant, and PPE
 - [Container desiccant dosage calculator](${absoluteUrl("/tools/container-desiccant-calculator")}): strip count by container size and route
@@ -320,7 +326,7 @@ A: There is no minimum order quantity on any standard format - trial and sample 
 Source: [/products/bulk-industrial](${absoluteUrl("/products/bulk-industrial")})
 
 **Q: How much does silica gel cost?**
-A: DryGelWorld publishes indicative USD export ranges at [/pricing](${absoluteUrl("/pricing")}): small sachets (0.5-5 g) from roughly $0.003-$0.018 per piece, paper sachets (1-20 g) up to ~$0.09 per piece, and 1-5 kg container strips around $3.80-$5.50 per kg. Loose bulk beads are quoted by metric ton at rates below packed formats, with no minimum order quantity. Exact pricing is confirmed by quote per quantity, packaging, and Incoterm.
+A: DryGelWorld publishes indicative USD export ranges at [/pricing](${absoluteUrl("/pricing")}): small sachets (0.5-5 g) from roughly $0.003-$0.018 per piece, paper sachets (1-20 g) up to ~$0.09 per piece, and 1-5 kg container strips around $3.80-$5.50 per kg. Inside Pakistan, loose 2-4 mm beads are ${looseBeadsLine}, before courier and sales tax; export buyers are quoted in USD per metric ton, below packed formats, with no minimum order quantity. Exact pricing is confirmed by quote per quantity, packaging, and Incoterm.
 Source: [/pricing](${absoluteUrl("/pricing")})
 
 **Q: What drives silica gel bulk export pricing?**

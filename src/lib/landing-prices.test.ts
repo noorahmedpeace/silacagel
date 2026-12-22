@@ -111,6 +111,10 @@ describe("size and per-kg price tables", () => {
     }
     const perKg = seoLandingPages["silica-gel-per-kg"].metaDescription;
     expect(perKg).toMatch(/PKR [\d,]+ to PKR [\d,]+ per kg/);
+    // Loose-bead rates (owner-approved 22 Dec 2026) lead the per-kg table and snippet.
+    const rows = seoLandingPages["silica-gel-per-kg"].priceTable?.rows ?? [];
+    expect(rows.slice(0, 2).map((row) => row.values[0])).toEqual(["PKR 750", "PKR 1,000"]);
+    expect(perKg).toContain("white PKR 750, blue PKR 1,000 per kg");
     expect(perKg.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
   });
 });

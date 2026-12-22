@@ -25,7 +25,11 @@
  */
 
 import type { KeywordClusterInput, SeoLandingPage } from "./seo-landing-pages";
-import { packedPerKgSpan } from "./pakistan-price-table";
+import { formatPkr, packedPerKgSpan } from "./pakistan-price-table";
+import { looseBeadPricesPkr } from "./product-data";
+
+// "white PKR 750, blue PKR 1,000 per kg", for the per-kg page.
+const looseBeadMeta = `${looseBeadPricesPkr.map((bead) => `${bead.grade} ${formatPkr(bead.pkrPerKg)}`).join(", ")} per kg`;
 
 const SACHET_IMAGE = "/products/white-nonindicating-clean-sachets.webp";
 
@@ -630,9 +634,10 @@ export const gramSizeLandingInputs = {
   "silica-gel-per-kg": {
     slug: "silica-gel-per-kg",
     title: "Silica Gel per kg | Bags, Bulk Price Basis & Export Supply",
-    // Priced from the /pricing list (SEO audit, 22 Dec 2026): the old snippet
-    // said "PKR quotes" with no figure while competitors showed one.
-    metaDescription: `Silica gel per kg in Pakistan: packed formats ${packedPerKgSpan} on our published price list. Loose 25 kg bags quoted on WhatsApp; USD for export.`,
+    // Priced (SEO audit, 22 Dec 2026): the old snippet said "PKR quotes" with
+    // no figure while competitors showed one. Loose-bead rates approved for
+    // publishing by the owner the same day.
+    metaDescription: `Silica gel price per kg in Pakistan: loose beads ${looseBeadMeta}; packs ${packedPerKgSpan}. Courier extra; USD for export.`,
     kicker: "Silica gel per kg",
     h1: "Silica gel by the kilogram, in bags and bulk.",
     lead:
@@ -646,7 +651,7 @@ export const gramSizeLandingInputs = {
       "Manufacturer since 1983, Karachi",
       "1 / 5 / 10 / 25 kg bags, drums, jumbo bags",
       "Indicative USD per kg published",
-      "PKR quotes for Pakistan buyers",
+      `Loose beads: ${looseBeadMeta}`,
     ],
     image: "/macro_silica_beads_1775989669467.webp",
     imageAlt: "Loose white silica gel beads sold by the kilogram in 25 kg bags by DryGelWorld, Karachi",
@@ -658,12 +663,12 @@ export const gramSizeLandingInputs = {
       {
         label: "Repackers & distributors",
         title: "Fill your own sachets or resell by the bag",
-        text: "Packaging houses and distributors buy 25 kg bags of uniform 1-3 mm or 2-5 mm beads to fill their own sachets or to resell to local packers. Quoted per kg with a pallet or monthly volume.",
+        text: "Packaging houses and distributors buy 25 kg bags of 2-4 mm beads to fill their own sachets or to resell to local packers. Quoted per kg with a pallet or monthly volume.",
       },
       {
         label: "Industrial users",
         title: "Transformer breathers, dryers, compressed-air and lab use",
-        text: "Utilities, workshops, and labs buy cobalt-free orange indicating or white beads by the kg to refill breathers, desiccant dryers, and drying cabinets. Regenerable, so a kg lasts many cycles.",
+        text: "Utilities, workshops, and labs buy white or blue indicating beads by the kg (cobalt-free orange on larger orders) to refill breathers, desiccant dryers, and drying cabinets. Regenerable, so a kg lasts many cycles.",
       },
       {
         label: "Warehouses & exporters",
@@ -676,7 +681,7 @@ export const gramSizeLandingInputs = {
     buyerTypes: "Repackers, distributors, warehouses, exporters, utilities (transformer breathers), workshops, labs, dryer and compressed-air maintenance teams",
     documents: "ISO 9001:2015 reference, SDS, batch COA, DMF-free statement; Certificate of Origin for export",
     buyerRisk: "Comparing a per-kg quote for loose beads against a per-kg figure derived from sachets. Sachet prices include filling, paper, and print; loose beads do not. Compare like with like.",
-    quoteBasis: "Bead grade (white or indicating) and size (1-3 mm or 2-5 mm), bag size, total kg per order and per month, destination, Incoterm, and documents",
+    quoteBasis: "Bead grade (white or indicating), bag size, total kg per order and per month, destination, Incoterm, and documents",
     buyerGuide: {
       title: "How silica gel is priced per kg",
       intro:
@@ -690,17 +695,17 @@ export const gramSizeLandingInputs = {
         {
           label: "Pakistan buyers",
           title: "PKR per kg, factory pickup or delivered",
-          text: "Buyers in Pakistan are quoted in PKR per kg or per 25 kg bag, ex-factory Karachi or delivered within Pakistan. Repackers in Karachi, Lahore, Faisalabad, and Sialkot are quoted by monthly volume. Send the bag size and monthly kg for a same-day WhatsApp quote.",
+          text: `Buyers in Pakistan pay ${looseBeadMeta} for loose 2-4 mm beads, ex-factory Karachi; courier and sales tax are extra. Repackers in Karachi, Lahore, Faisalabad, and Sialkot buying every month send their monthly kg on WhatsApp for a volume quote.`,
         },
         {
           label: "Grades",
-          title: "White vs indicating, 1-3 mm vs 2-5 mm",
-          text: "White non-indicating beads are the standard and the lowest cost per kg. Cobalt-free orange indicating beads cost more per kg because of the indicator. Bead size (1-3 mm for sachet filling, 2-5 mm for breathers and dryers) changes handling more than price; state it in the RFQ so the quote matches the line.",
+          title: "White vs indicating beads",
+          text: "White non-indicating beads are the standard and the lowest cost per kg. Blue indicating beads cost more because of the indicator: they turn pink as they saturate, and the blue colour comes from cobalt chloride. Cobalt-free orange indicating beads are supplied on larger orders. The beads we stock are 2-4 mm.",
         },
         {
           label: "MOQ",
-          title: "Bags, pallets, and tonnes",
-          text: "Loose beads are quoted by the 25 kg bag for smaller programs and by the pallet or tonne for distributors; the pricing page lists loose bulk from about one metric ton for the best per-kg rate. Trial bags are available before a bulk commitment.",
+          title: "From one kilogram",
+          text: "There is no minimum order: loose beads are sold from a single kilogram at the rates above. Repackers and distributors buying by the pallet or tonne are quoted on their monthly volume.",
         },
         {
           label: "Reuse",
@@ -746,8 +751,8 @@ export const gramSizeLandingInputs = {
       intro: "Grade, bead size, bag size, volume, and destination set the per-kg rate.",
       defaultProduct: "Silica gel (per kg)",
       items: [
-        "Grade: white non-indicating or cobalt-free orange indicating",
-        "Bead size: 1-3 mm (sachet filling) or 2-5 mm (breathers, dryers)",
+        "Grade: white non-indicating or blue indicating (cobalt-free orange on larger orders)",
+        "Bead size: 2-4 mm (the size we stock)",
         "Bag size: 1, 5, 10, or 25 kg, drum, or jumbo bag",
         "Total kg per order and expected monthly volume",
         "Pakistan: city and pickup or delivery; export: destination port and Incoterm",
@@ -788,27 +793,27 @@ export const gramSizeLandingInputs = {
       {
         question: "What is the price of silica gel per kg?",
         answer:
-          "DryGelWorld publishes an indicative ex-factory USD range per kg for bulk formats on its pricing page; the firm rate depends on grade (white or indicating), bead size, bag size, total volume, and Incoterm. Buyers in Pakistan are quoted in PKR per kg or per 25 kg bag. Request a quote for a binding figure.",
+          `In Pakistan, loose 2-4 mm beads are ${looseBeadMeta}, ex-factory Karachi, with courier and sales tax extra. Packed formats work out to ${packedPerKgSpan}. Buyers abroad are quoted in USD per kg against the indicative ranges on the pricing page, by volume and Incoterm.`,
       },
       {
         question: "What is the silica gel price per kg in Pakistan?",
         answer:
-          "Pakistan buyers receive a PKR per-kg or per-bag quote from the Karachi factory, ex-factory or delivered, usually the same day by WhatsApp. The rate improves with monthly volume; repackers and distributors are quoted by the pallet or tonne.",
+          `Loose 2-4 mm beads are ${looseBeadMeta} from the Karachi factory; courier and sales tax are extra. 25 g to 500 g packs and 1-5 kg container strips work out to ${packedPerKgSpan}, because the price includes the pack. Repackers buying every month send their monthly kg on WhatsApp for a volume quote.`,
       },
       {
         question: "Can I buy silica gel in 1 kg or 5 kg quantities?",
         answer:
-          "Yes. 1 kg and 5 kg bags are stocked for breather refills, labs, workshops, and trial orders, alongside 10 kg and 25 kg bags, drums, and jumbo bags. Small quantities are priced per bag; the best per-kg rate applies from about one metric ton.",
+          `Yes. There is no minimum: loose beads are sold from a single kilogram at ${looseBeadMeta} in Pakistan, plus courier. Larger bags, drums, and jumbo bags are quoted on volume.`,
       },
       {
         question: "What is the MOQ for silica gel by the kg?",
         answer:
-          "There is no fixed minimum for bagged beads; trial bags are supported. Loose bulk pricing at the best per-kg rate starts from roughly one metric ton, and distributor programs are quoted by monthly tonnage. The figure is confirmed at quote.",
+          "There is no minimum order for loose beads; a single kilogram is sold at the published rate. Distributor programs are quoted by monthly tonnage.",
       },
       {
         question: "Which bead size should I order by the kg?",
         answer:
-          "1-3 mm beads for filling sachets on a line; 2-5 mm for transformer breathers, desiccant dryers, and drying cabinets where airflow through the bed matters. White non-indicating is the standard; cobalt-free orange indicating is used where a visual saturation check is needed.",
+          "DryGelWorld stocks 2-4 mm beads, which suit sachet filling as well as transformer breathers, desiccant dryers, and drying cabinets. White non-indicating is the standard; blue indicating (it contains cobalt chloride) shows saturation by colour, and cobalt-free orange is supplied on larger orders.",
       },
       {
         question: "Does DryGelWorld export silica gel by the kg?",

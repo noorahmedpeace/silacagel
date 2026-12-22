@@ -618,6 +618,17 @@ export const productCatalog: ProductItem[] = [
 // Pricing basis (reviewed 2026-05): domestic = PKR per piece (kept at market
 // for Pakistan), export = fixed USD per piece set against India/China/UAE B2B
 // ranges so the brand reads premium internationally without rupee erosion.
+/**
+ * Loose beads sold by weight inside Pakistan, in PKR per kg, before courier
+ * and sales tax. The owner approved publishing these on 22 Dec 2026 (rates set
+ * 16 Nov 2026). Pakistan only: buyers abroad are quoted in USD, never in these
+ * rupee figures. 2-4 mm is the bead size we stock.
+ */
+export const looseBeadPricesPkr = [
+  { label: "White silica gel beads, loose (2-4 mm)", grade: "white", pkrPerKg: 750 },
+  { label: "Blue indicating silica gel beads, loose (2-4 mm)", grade: "blue", pkrPerKg: 1000 },
+] as const;
+
 export const priceGroups: PriceGroup[] = [
   {
     title: "Small Sizes",

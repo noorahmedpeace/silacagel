@@ -11,7 +11,7 @@
 // list that /pricing already prints, so the tables cannot drift from /pricing
 // and no new price is introduced. Per-1,000 and per-kg columns are arithmetic
 // on the same per-piece figure.
-import { priceGroups, type PriceItem } from "./product-data";
+import { looseBeadPricesPkr, priceGroups, type PriceItem } from "./product-data";
 
 export function formatPkr(value: number) {
   // Sachets are priced in paisa: show decimals below PKR 100, whole rupees
@@ -76,10 +76,16 @@ export function pakistanPriceSpanFor(
 
 export const pakistanPriceSpan = pakistanPriceSpanFor();
 
+// "white PKR 750 per kg, blue PKR 1,000 per kg": the loose-bead rates the
+// owner approved for publishing (22 Dec 2026), Pakistan only.
+export const looseBeadSpan = looseBeadPricesPkr
+  .map((bead) => `${bead.grade} ${formatPkr(bead.pkrPerKg)} per kg`)
+  .join(", ");
+
 export const pakistanPriceBasis =
   "Reference prices for buyers in Pakistan, per piece, from the published DryGelWorld price list (revised November 2026). " +
   "Sales tax, delivery and printed packaging are extra, larger quantities are quoted lower, and there is no minimum order. " +
-  "Loose beads in 25 kg bags are quoted per kg on WhatsApp. Export buyers are quoted in USD, FOB Karachi.";
+  `Loose beads (2-4 mm) are sold by weight: ${looseBeadSpan}. Export buyers are quoted in USD, FOB Karachi.`;
 
 /** Low / high / count of the same filtered items, for the AggregateOffer JSON-LD. */
 export function pakistanPriceStats(
@@ -100,3 +106,39 @@ const bulkPerKg = priceGroups
 export const packedPerKgSpan = bulkPerKg.length
   ? `PKR ${Math.min(...bulkPerKg).toLocaleString("en-PK")} to PKR ${Math.max(...bulkPerKg).toLocaleString("en-PK")} per kg`
   : "";
+
+// The /silica-gel-per-kg table: loose beads by weight first, then the packed
+// bulk formats with the per-kg figure each works out to. Its own columns,
+// because a loose kilogram has no "price per piece".
+export const perKgPriceColumns: [string, string, string] = ["Price", "Sold as", "Works out per kg"];
+
+export function perKgPriceRows(): PakistanPriceRow[] {
+  const loose = looseBeadPricesPkr.map((bead) => ({
+    label: bead.label,
+    values: [formatPkr(bead.pkrPerKg), "Per kg, loose beads", formatPkr(bead.pkrPerKg)] as [string, string, string],
+  }));
+  const packed = priceGroups
+    .filter((group) => group.title === "Bulk & Strip")
+    .flatMap((group) =>
+      group.items.map((item) => ({
+        label: formatLabel(group.title, item),
+        values: [
+          formatPkr(item.unitPrice),
+          item.grams >= 1000 ? "Per strip" : "Per pack",
+          `PKR ${Math.round((item.unitPrice / item.grams) * 1000).toLocaleString("en-PK")}`,
+        ] as [string, string, string],
+      })),
+    );
+  return [...loose, ...packed];
+}
+
+/** Offer span for the per-kg page: a 1 kg loose bag is a sellable unit too. */
+export function perKgPriceStats() {
+  const packed = pakistanPriceStats((group) => group === "Bulk & Strip");
+  const loose = looseBeadPricesPkr.map((bead) => bead.pkrPerKg);
+  return {
+    low: Math.min(packed.low, ...loose),
+    high: Math.max(packed.high, ...loose),
+    count: packed.count + loose.length,
+  };
+}
