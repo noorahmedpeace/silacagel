@@ -220,6 +220,11 @@ const blogSeoImages: Record<string, SeoImage> = {
     caption: "Desiccant packs help manage humidity inside a secure metal storage cabinet.",
     ...seoImageSize,
   },
+  "top-10-silica-gel-suppliers-2027": {
+    ...seoImages.exportLogistics,
+    title: "Top 10 silica gel suppliers and manufacturers in 2027",
+    caption: "The ten silica gel suppliers buyers compare in 2027, grouped in three tiers by what they sell.",
+  },
   "top-10-silica-gel-suppliers-world-pakistan": {
     ...seoImages.exportLogistics,
     title: "Global silica gel suppliers and Pakistan sourcing guide visual",

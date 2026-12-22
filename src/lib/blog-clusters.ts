@@ -505,11 +505,22 @@ export const blogClusters: Record<string, BlogCluster> = {
   },
   "top-10-silica-gel-suppliers-world-pakistan": {
     guides: [
+      guide("top-10-silica-gel-suppliers-2027", "Top 10 silica gel suppliers in 2027"),
       guide("how-silica-gel-is-made-manufacturing-process", "How silica gel is made"),
       guide("silica-gel-bulk-pricing-factors-for-exporters", "Silica gel bulk pricing factors"),
       guide("bulk-silica-gel-supplier-checklist", "Bulk silica gel supplier checklist"),
     ],
     products: [PRODUCT_BULK, PRODUCT_RETAIL],
+  },
+  "top-10-silica-gel-suppliers-2027": {
+    guides: [
+      guide("top-10-silica-gel-suppliers-world-pakistan", "Top silica gel suppliers (2026 edition) and choosing one in Pakistan"),
+      guide("silica-gel-sachet-manufacturers-how-to-evaluate", "How to evaluate silica gel sachet manufacturers"),
+      guide("bulk-silica-gel-supplier-checklist", "Bulk silica gel supplier checklist"),
+      guide("cobalt-free-orange-vs-blue-indicating-silica-gel-safety", "Cobalt-free orange vs blue indicating gel"),
+    ],
+    products: [PRODUCT_BULK, PRODUCT_RETAIL],
+    industry: IND_LEATHER,
   },
   "silica-gel-colors-white-blue-orange-explained": {
     guides: [
