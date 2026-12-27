@@ -19,6 +19,7 @@ const MAX_MESSAGE_CHARS = 2000;
 const MAX_TOTAL_CHARS = 8000;
 const CHATS_PER_WINDOW = 30;
 const WINDOW_MS = 60 * 60 * 1000;
+const FIRST_BYTE_MS = 12_000;
 
 // Per-instance, in memory: free, adds no latency, and resets on cold start.
 // Not a global ceiling, but it stops one client hammering one instance, which
@@ -71,17 +72,18 @@ const PROVIDERS: Provider[] = (
       key: process.env.GROQ_API_KEY || "",
     },
     {
-      name: "gemini",
-      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model: process.env.GEMINI_CHAT_MODEL || "gemini-flash-latest",
-      key: process.env.GEMINI_API_KEY || "",
-    },
-    {
-      // Same key, separate capacity. On 27 Dec 2026 the model above answered
-      // 503 "high demand" and visitors read the hiccup line.
+      // First of the two Gemini legs since 27 Dec 2026: the bigger model kept
+      // answering 503 "high demand", which cost visitors 9 to 16 seconds or
+      // the hiccup line. Same key, separate capacity.
       name: "gemini-lite",
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
       model: "gemini-flash-lite-latest",
+      key: process.env.GEMINI_API_KEY || "",
+    },
+    {
+      name: "gemini",
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      model: process.env.GEMINI_CHAT_MODEL || "gemini-flash-latest",
       key: process.env.GEMINI_API_KEY || "",
     },
     {
@@ -189,11 +191,25 @@ export async function POST(req: Request) {
         // (402 quota, 401 key, 404 model, 5xx) hands straight to the next one.
         outer: for (const p of PROVIDERS) {
           for (let attempt = 0; ; attempt++) {
-            gres = await fetch(p.url, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", Authorization: `Bearer ${p.key}` },
-              body: JSON.stringify({ ...payload, model: p.model }),
-            });
+            // A provider that has not started answering in time is treated as
+            // down. The limit ends with the first byte, never mid-answer.
+            const limit = new AbortController();
+            const timer = setTimeout(() => limit.abort(), FIRST_BYTE_MS);
+            try {
+              gres = await fetch(p.url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Authorization: `Bearer ${p.key}` },
+                body: JSON.stringify({ ...payload, model: p.model }),
+                signal: limit.signal,
+              });
+            } catch (error) {
+              gres = null;
+              lastStatus = 504;
+              console.error(`LLM no answer [${p.name} ${p.model}]:`, String(error));
+              break;
+            } finally {
+              clearTimeout(timer);
+            }
             if (gres.ok && gres.body) {
               served = p;
               break outer;
