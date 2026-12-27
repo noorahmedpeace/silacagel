@@ -22,12 +22,32 @@ function countTo(element: HTMLElement) {
   requestAnimationFrame(step);
 }
 
+/**
+ * Tells what is still below the first screen. Anything in a section that starts
+ * below it is too, and is not measured: a measurement inside a section the
+ * browser has skipped makes it lay that whole section out.
+ */
+function foldCheck() {
+  const fold = window.innerHeight;
+  const sections = new Map<Element, boolean>();
+  return (element: Element) => {
+    const section = element.closest("main section");
+    if (section && section !== element) {
+      let below = sections.get(section);
+      if (below === undefined) sections.set(section, (below = section.getBoundingClientRect().top >= fold));
+      if (below) return true;
+    }
+    return element.getBoundingClientRect().top >= fold;
+  };
+}
+
 /** Pictures, cards and rows below the opening screen, numbered within their list. */
-function markBlocks(root: HTMLElement) {
+function markBlocks(root: HTMLElement, isBelow: (element: Element) => boolean) {
   const found = root.querySelectorAll<HTMLElement>("main section :is(figure, li, details, table, form, aside, dl)");
-  for (const element of found) {
-    if (element.closest("[data-nav]") || element.parentElement?.closest("[data-rise], nav, form")) continue;
-    if (element.getBoundingClientRect().top < window.innerHeight) continue;
+  // Measure everything first, then write: mixing the two redoes the layout each time.
+  const below = [...found].filter((element) => !element.closest("[data-nav]") && isBelow(element));
+  for (const element of below) {
+    if (element.parentElement?.closest("[data-rise], nav, form")) continue;
     const order = [...(element.parentElement?.children ?? [])].indexOf(element);
     element.style.setProperty("--n", String(Math.min(order, 7) % 4));
     element.dataset.rise = element.tagName === "FIGURE" ? "picture" : "";
@@ -55,11 +75,10 @@ export function RevealRoot({
     const root = rootRef.current;
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    if (blocks) markBlocks(root);
+    const isBelow = foldCheck();
+    if (blocks) markBlocks(root, isBelow);
     const targets = [...root.querySelectorAll<HTMLElement>("[data-reveal], [data-rise]")];
-    for (const target of targets) {
-      if (target.getBoundingClientRect().top < window.innerHeight) target.dataset.seen = "";
-    }
+    for (const target of targets.filter((element) => !isBelow(element))) target.dataset.seen = "";
     root.dataset.live = "";
 
     const show = (target: HTMLElement) => {

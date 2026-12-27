@@ -77,6 +77,14 @@ const PROVIDERS: Provider[] = (
       key: process.env.GEMINI_API_KEY || "",
     },
     {
+      // Same key, separate capacity. On 27 Dec 2026 the model above answered
+      // 503 "high demand" and visitors read the hiccup line.
+      name: "gemini-lite",
+      url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+      model: "gemini-flash-lite-latest",
+      key: process.env.GEMINI_API_KEY || "",
+    },
+    {
       name: "cerebras",
       url: "https://api.cerebras.ai/v1/chat/completions",
       model: process.env.CEREBRAS_MODEL || "gpt-oss-120b",
@@ -198,6 +206,11 @@ export async function POST(req: Request) {
             if (gres.status === 429 && attempt < 2) {
               const m = errText.match(/try again in ([0-9.]+)s/);
               await new Promise((r) => setTimeout(r, m ? Math.min(6000, Math.ceil(parseFloat(m[1]) * 1000) + 300) : 3000));
+              continue;
+            }
+            // "High demand" usually clears within a second or two.
+            if (gres.status === 503 && attempt < 1) {
+              await new Promise((r) => setTimeout(r, 1200));
               continue;
             }
             break; // this provider is out for this request; try the next

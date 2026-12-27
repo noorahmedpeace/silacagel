@@ -14,8 +14,9 @@ import styles from "./home.module.css";
  * The ship, sachet and container interior are illustrations, not plant photos,
  * and nothing on the page presents them as our own site. All the copy is server
  * rendered. The scene code (a hand-written WebGL container, no library) loads
- * after the page is interactive; without it, or under reduced motion, the same
- * three messages stack as ordinary panels.
+ * on the visitor's first move, since nothing in it shows before they scroll;
+ * without it, or under reduced motion, the same three messages stack as
+ * ordinary panels.
  */
 const SHIP_ALT = "Container ship at sea at dusk";
 const ship = getImageProps({ src: "/home/ship.webp", alt: SHIP_ALT, fill: true, sizes: "93vw" }).props;
@@ -31,19 +32,20 @@ export function HeroVoyage() {
   const [armed, setArmed] = useState(false);
 
   useEffect(() => {
-    let idle = 0;
-    const arm = () => setArmed(true);
-    const afterLoad = () => {
-      if ("requestIdleCallback" in window) idle = window.requestIdleCallback(arm, { timeout: 1200 });
-      else arm();
+    const signs = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown", "scroll"] as const;
+    const stopListening = () => signs.forEach((sign) => window.removeEventListener(sign, arm));
+    const arm = () => {
+      stopListening();
+      setArmed(true);
     };
-    if (document.readyState === "complete") afterLoad();
-    else window.addEventListener("load", afterLoad, { once: true });
-    window.addEventListener("scroll", arm, { once: true, passive: true });
+    signs.forEach((sign) => window.addEventListener(sign, arm, { passive: true }));
+    // A reload or a jump link can land part-way down with no event to follow.
+    const landed = requestAnimationFrame(() => {
+      if (window.scrollY > 0) arm();
+    });
     return () => {
-      window.removeEventListener("load", afterLoad);
-      window.removeEventListener("scroll", arm);
-      if (idle) window.cancelIdleCallback(idle);
+      cancelAnimationFrame(landed);
+      stopListening();
     };
   }, []);
 

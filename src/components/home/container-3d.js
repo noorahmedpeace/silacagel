@@ -9,12 +9,14 @@
 /**
  * @param {HTMLCanvasElement} cv
  * @param {HTMLImageElement} photo the container interior, already decoded
- * @returns {{
+ * @param {() => boolean} [stopped] true once the scene has been taken down
+ * @returns {Promise<{
  *   size: (width: number, height: number, ratio: number) => void,
  *   draw: (t: number, from: ShipSpot, picture: PictureSpot, sway: number) => void,
- * } | null} null when WebGL2 is not available
+ * } | null>} null when WebGL2 is not available. Built in slices, so a slow phone keeps scrolling meanwhile.
  */
-export function createContainer(cv, photo) {
+const breathe = () => new Promise(done => setTimeout(done));
+export async function createContainer(cv, photo, stopped = () => false) {
   const gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl)
     return null;
@@ -141,6 +143,7 @@ export function createContainer(cv, photo) {
     }
   }
   B.quad([-1.2, 0, E], [1.2, 0, E], [1.2, 2.4, E], [-1.2, 2.4, E], 0, .8, .8, [0, 0, -1]);
+  await breathe();
   const Zb = -LEN, I = 3;
   B.quad([-OW, 0, 0], [-OW, 0, Zb], [-OW, 2.39, Zb], [-OW, 2.39, 0], I);
   B.quad([OW, 0, 0], [OW, 0, Zb], [OW, 2.39, Zb], [OW, 2.39, 0], I);
@@ -153,6 +156,7 @@ export function createContainer(cv, photo) {
   crate(-.70, .70, CY - .285, -.20, Zb);
   crate(-OW, -.70, CY - .29, -2.05, Zb);
   crate(.70, OW, CY - .29, -2.05, Zb);
+  await breathe();
   // one door, hinge on x=0, outside facing +z; the other is its mirror
   const D = mesh();
   {
@@ -193,6 +197,9 @@ export function createContainer(cv, photo) {
   // rod + cams + handle, spins on its own axis
   const rodM = dir => { const R = mesh(); R.cyl(0, 0, -.02, DH + .02, .0165, 1, 16); for (const y of [-.03, DH - .03])
     R.box(-.032, y, -.02, .032, y + .05, .034, 1, .007); R.cyl(0, 0, -.0, .05, .024, 1, 14); const y = dir > 0 ? 1.03 : .93; R.box(-.03, y - .035, -.024, .03, y + .045, .03, 1, .007); const a = dir > 0 ? [.02, .40] : [-.44, -.02]; R.box(a[0], y - .013, .006, a[1], y + .022, .024, 1, .005); const g = dir > 0 ? [.33, .46] : [-.50, -.37]; R.box(g[0], y - .02, .0, g[1], y + .029, .032, 1, .01); return R; };
+  await breathe();
+  if (stopped())
+    return null;
   const G = { body: up(B), d: [up(D, -1), up(D, 1)], r: [[up(rodM(1), -1), up(rodM(-1), -1)], [up(rodM(1), 1), up(rodM(-1), 1)]] };
   // ---------- shaders
   const VS = `#version 300 es
@@ -230,26 +237,35 @@ precision mediump float;void main(){}`;
     const q = gl.createShader(t);
     gl.shaderSource(q, s);
     gl.compileShader(q);
-    if (!gl.getShaderParameter(q, gl.COMPILE_STATUS))
-      console.error('box3d', gl.getShaderInfoLog(q));
     gl.attachShader(p, q);
-  } gl.linkProgram(p); const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
+  } gl.linkProgram(p); return p; };
+  const uniforms = p => { const u = {}; for (let i = 0, n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS); i < n; i++) {
     const a = gl.getActiveUniform(p, i);
     u[a.name] = gl.getUniformLocation(p, a.name);
   } return { p, u }; };
-  const main = prog(VS, FS), dep = prog(DV, DF);
-  if (!gl.getProgramParameter(main.p, gl.LINK_STATUS) || !gl.getProgramParameter(dep.p, gl.LINK_STATUS))
+  await breathe();
+  const mainP = prog(VS, FS), depP = prog(DV, DF);
+  // let the driver compile in the background; asking for the result early would block the page
+  const par = gl.getExtension('KHR_parallel_shader_compile');
+  if (par)
+    for (let i = 0; i < 300 && !stopped() && !(gl.getProgramParameter(mainP, par.COMPLETION_STATUS_KHR) && gl.getProgramParameter(depP, par.COMPLETION_STATUS_KHR)); i++)
+      await new Promise(done => setTimeout(done, 16));
+  if (stopped() || !gl.getProgramParameter(mainP, gl.LINK_STATUS) || !gl.getProgramParameter(depP, gl.LINK_STATUS))
     return null;
+  const main = uniforms(mainP), dep = uniforms(depP);
+  await breathe();
   // textures: the picture, tiling noise, shadow map
   const tex = (unit, set) => { const t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); set(); return t; };
   tex(0, () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, photo); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); for (const w of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T])
     gl.texParameteri(gl.TEXTURE_2D, w, gl.CLAMP_TO_EDGE); });
-  tex(1, () => {
-    const N = 256, d = new Uint8Array(N * N * 4);
+  await breathe();
+  const N = 256, d = new Uint8Array(N * N * 4);
+  {
     let s = 11;
     const R = () => ((s = Math.imul(s ^ s >>> 15, 2246822519) + 0x9e3779b9 | 0) >>> 0) / 4294967296;
     for (let c = 0; c < 4; c++) {
       const f = new Float32Array(N * N);
+      await breathe();
       for (const [g, a] of [[4, 1], [8, .7], [16, .5], [32, .36], [64, .26], [128, .16]]) {
         const L = Array.from({ length: g * g }, R);
         for (let y = 0; y < N; y++)
@@ -268,6 +284,10 @@ precision mediump float;void main(){}`;
       for (let i = 0; i < N * N; i++)
         d[i * 4 + c] = (f[i] - lo) / (hi - lo) * 255;
     }
+  }
+  if (stopped())
+    return null;
+  tex(1, () => {
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, N, N, 0, gl.RGBA, gl.UNSIGNED_BYTE, d);
     gl.generateMipmap(gl.TEXTURE_2D);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);

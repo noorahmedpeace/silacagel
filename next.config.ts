@@ -11,11 +11,11 @@ import type { NextConfig } from "next";
 // "Content-Security-Policy-Report-Only" to "Content-Security-Policy" below.
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://www.clarity.ms https://www.googletagmanager.com https://va.vercel-scripts.com",
+  "script-src 'self' 'unsafe-inline' https://www.clarity.ms https://www.googletagmanager.com https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: https://images.pexels.com https://www.clarity.ms",
   "font-src 'self' data:",
-  "connect-src 'self' https://www.clarity.ms https://*.clarity.ms https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://vitals.vercel-insights.com",
+  "connect-src 'self' https://www.clarity.ms https://*.clarity.ms https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com https://cloudflareinsights.com",
   // google.com is here for the embedded map on /contact. The policy is
   // Report-Only today, so its absence was silent - but the browser was already
   // logging the violation on every contact-page view, and the day this is
@@ -49,7 +49,7 @@ const SECURITY_HEADERS = [
   },
   {
     key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), browsing-topics=()",
+    value: "camera=(), microphone=(), geolocation=()",
   },
   {
     key: "X-DNS-Prefetch-Control",

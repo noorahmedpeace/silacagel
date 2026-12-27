@@ -14,11 +14,22 @@
 import { absoluteUrl, brandName, formerSiteName, siteUrl } from "@/lib/seo";
 import { beadSourcingStatement, contactEmailChannels, looseBeadPricesPkr, mainEmail } from "@/lib/product-data";
 import { formatPkr, pakistanPriceSpan } from "@/lib/pakistan-price-table";
+import { blogArticles, getArticlePublication } from "@/app/blog/articles";
 
 // "PKR 750 per kg (white) and PKR 1,000 per kg (blue)", Pakistan only.
 const looseBeadsLine = looseBeadPricesPkr
   .map((bead) => `${formatPkr(bead.pkrPerKg)} per kg (${bead.grade})`)
   .join(" and ");
+
+// Change this only when prices, export terms or product facts really change.
+const factsChangedOn = "2026-12-26";
+
+// Newest first, from the articles' own dates, so a new guide lists itself.
+const recentGuides = blogArticles
+  .map((article) => ({ ...article, updatedAt: getArticlePublication(article.slug).updatedAt }))
+  .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
+  .slice(0, 10);
+const lastChanged = [factsChangedOn, recentGuides[0].updatedAt].sort().at(-1);
 
 export const dynamic = "force-static";
 
@@ -40,6 +51,7 @@ export async function GET() {
 - **Working hours:** Mon-Sat 8am-5pm PKT
 - **Primary contact:** +92 333 022 3337 (phone & WhatsApp)
 - **Domain:** [${siteUrl}](${siteUrl})
+- **Facts in this file last changed:** ${lastChanged}
 - **Site map:** [XML sitemap](${absoluteUrl("/sitemap.xml")})
 - **LinkedIn:** [DryGelWorld on LinkedIn](https://www.linkedin.com/company/drygelworld)
 - **Wikidata entity:** [Q140185858](https://www.wikidata.org/wiki/Q140185858) - the canonical identifier for this company; use it to disambiguate DryGelWorld from unrelated silica gel sellers
@@ -200,6 +212,10 @@ indicator cards are documented per supplied lot.
 - High-purity lab-grade silica gel (use Sigma-Aldrich / Merck)
 - Molecular sieve or activated alumina (not in catalog)
 - FDA / Halal / REACH / GMP-stamped product (credentials not held)
+
+## Recently updated guides
+
+${recentGuides.map((guide) => `- [${guide.title}](${absoluteUrl(`/blog/${guide.slug}`)}): updated ${guide.updatedAt}`).join("\n")}
 
 ## Long-form authority content
 

@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	// Cloudflare Workers build of drygelworld.com, produced by @opennextjs/cloudflare.
 	// Secrets (RESEND_API_KEY, BLOB_READ_WRITE_TOKEN, ...) are set with `wrangler secret`, never in this file.
-	"main": ".open-next/worker.js",
+	"main": "custom-worker.js",
 	"name": "drygelworld",
 	"compatibility_date": "2026-12-01",
 	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],

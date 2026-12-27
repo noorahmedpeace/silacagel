@@ -145,6 +145,7 @@ export function HeaderSearch({ variant = "bar" }: { variant?: "bar" | "block" })
         <input
           ref={inputRef}
           type="search"
+          name="q"
           className={styles.input}
           placeholder={variant === "block" ? "Search products, services, docs…" : "Search…"}
           value={q}

@@ -50,7 +50,7 @@ export function startVoyage(stage: HTMLElement, canvasClass: string): () => void
     length: 0.5 + seeded(),
   }));
 
-  let container: ReturnType<typeof createContainer> = null;
+  let container: Awaited<ReturnType<typeof createContainer>> = null;
   let width = 0;
   let height = 0;
   let ratio = 1;
@@ -211,9 +211,10 @@ export function startVoyage(stage: HTMLElement, canvasClass: string): () => void
   let stopped = false;
   inside
     .decode()
-    .then(() => {
+    .then(() => createContainer(glCanvas, inside, () => stopped))
+    .then((built) => {
       if (stopped) return;
-      container = createContainer(glCanvas, inside);
+      container = built;
       measure();
     })
     // Without the 3D box the scene cross-fades to the interior picture.

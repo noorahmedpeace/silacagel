@@ -84,7 +84,7 @@ export default function RequestQuotePage() {
         <p className={kit.person}>
           {/* A face beside a form measurably lifts B2B submissions. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/authors/noor-ahmed-khan.jpg" alt="" width={52} height={52} />
+          <img src="/images/authors/noor-ahmed-khan.jpg" alt="" width={52} height={52} loading="lazy" />
           <span>
             Your quote is prepared by <strong>Noor Ahmed Khan</strong>, Owner &amp; Managing Director, factory export
             desk, Karachi.
