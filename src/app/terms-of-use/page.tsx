@@ -12,7 +12,7 @@ import { LegalDocument, type LegalSection } from "@/components/legal-document";
 export const metadata: Metadata = {
   title: "Terms of Use | DryGelWorld",
   description:
-    "Terms for using www.drygelworld.com: what the published prices, calculators, documents, and chat assistant are - and are not - and how quotations and orders are agreed.",
+    "Terms for using www.drygelworld.com: what the published prices, calculators, documents and chat assistant are, and how quotations and orders are agreed.",
   alternates: { canonical: "/terms-of-use" },
 };
 
@@ -88,7 +88,6 @@ export default function TermsOfUsePage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LegalDocument
-        kicker="Terms"
         title="Terms of Use"
         intro="What the information on this site is and is not, and how an enquiry becomes an order."
         effective={EFFECTIVE}

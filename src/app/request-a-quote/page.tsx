@@ -3,7 +3,10 @@ import { Suspense } from "react";
 import { RfqForm } from "@/components/rfq-form";
 import { RfqFormFromQuery } from "@/components/rfq-form-prefill";
 import { absoluteUrl, brandName, breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
-import styles from "../strategy-pages.module.css";
+import kit from "@/components/site/kit.module.css";
+import { PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { PageShell, Points, Section } from "@/components/site/sections";
 
 const pageTitle = "Request a Quote | Silica Gel & Desiccant Pricing";
 const pageDescription =
@@ -27,7 +30,7 @@ const faqs = [
   },
   {
     q: "Which trade terms do you quote?",
-    a: "EXW, FOB Karachi, CIF, and DAP. Every shipment includes SDS, COA, and a DMF-free statement on request, backed by an ISO 9001:2015 quality system for silica desiccant.",
+    a: "FOB Karachi for every international order. We deliver the goods to Karachi Port cleared for export, and your forwarder arranges the freight and insurance. Every shipment includes SDS, COA, and a DMF-free statement on request, backed by an ISO 9001:2015 quality system for silica desiccant.",
   },
 ];
 
@@ -61,75 +64,58 @@ export default function RequestQuotePage() {
   };
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <section className={styles.hero}>
-        <h1>Request a quotation.</h1>
-        <p>
-          Product, quantity and destination are enough to start. Most requests are answered
-          within 1 hour in Karachi business hours (PKT), same day otherwise.
-        </p>
-      </section>
+      <PageHero
+        size="slim"
+        scene="post-silica-gel-export-documentation-coo-coa-packing-list"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Request a Quote", href: "/request-a-quote" },
+        ]}
+        title="Request a quotation."
+        lead="Product, quantity and destination are enough to start. Most requests are answered within 1 hour in Karachi business hours (PKT), same day otherwise."
+      />
 
-      <section className={styles.section}>
-        <p style={{ display: "flex", alignItems: "center", gap: 12, margin: "0 0 14px", fontSize: 14.5, color: "var(--ds-text-muted, #5b6572)" }}>
+      <Section>
+        <p className={kit.person}>
           {/* A face beside a form measurably lifts B2B submissions. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/authors/noor-ahmed-khan.jpg"
-            alt=""
-            width={40}
-            height={40}
-            style={{ borderRadius: "50%", objectFit: "cover" }}
-          />
+          <img src="/images/authors/noor-ahmed-khan.jpg" alt="" width={52} height={52} />
           <span>
-            Your quote is prepared by <strong>Noor Ahmed Khan</strong>, Owner &amp; Managing
-            Director, factory export desk, Karachi.
+            Your quote is prepared by <strong>Noor Ahmed Khan</strong>, Owner &amp; Managing Director, factory export
+            desk, Karachi.
           </span>
         </p>
         <Suspense fallback={<RfqForm />}>
           <RfqFormFromQuery />
         </Suspense>
-      </section>
+      </Section>
 
-      <section className={styles.section}>
-        {/* Below the form since Nov 2026: above it, these cards and the hero
-            pushed the first field ~1,150px down on a phone (audit, 25 Oct).
-            The section carried this as an aria-label, which names the landmark
-            but leaves the outline jumping h1 -> h3 at the first card. A real
-            heading, hidden visually, closes the gap without changing the design. */}
-        <h2 className={styles.srOnly}>Why buyers quote with DryGelWorld</h2>
-        <div className={styles.grid}>
-          {[
-            { label: "Response", title: "Usually within 1 hour", text: "Karachi business hours (PKT), same day otherwise. Pricing, lead time, and shipping options in the first reply." },
-            { label: "Factory-direct", title: "Manufacturer since 1983", text: "ISO 9001:2015 production in Karachi with SDS, COA, and DMF-free documentation." },
-            { label: "Worldwide", title: "190+ export markets (company figure)", text: "EXW, FOB Karachi, CIF, and DAP terms with route-based dosage guidance." },
-          ].map((item) => (
-            <article className={styles.card} key={item.title}>
-              <span>{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Section tone="white" title="Why buyers quote with DryGelWorld">
+        <Points
+          wide
+          points={[
+            {
+              title: "Usually within 1 hour",
+              text: "Karachi business hours (PKT), same day otherwise. Pricing, lead time, and shipping options in the first reply.",
+            },
+            {
+              title: "Manufacturer since 1983",
+              text: "ISO 9001:2015 production in Karachi with SDS, COA, and DMF-free documentation.",
+            },
+            {
+              title: "190+ export markets (company figure)",
+              text: "FOB Karachi terms with route-based dosage guidance.",
+            },
+          ]}
+        />
+      </Section>
 
-      <section className={styles.section} aria-labelledby="rfq-faq">
-        <div className={styles.sectionHead}>
-          <h2 id="rfq-faq">Quotation FAQs.</h2>
-        </div>
-        <div className={styles.grid}>
-          {faqs.map((f) => (
-            <article className={styles.card} key={f.q}>
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-    </main>
+      <Questions title="Quotation FAQs." faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+    </PageShell>
   );
 }

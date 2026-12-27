@@ -23,10 +23,8 @@
  *     /silica-gel-exporter; regions without a published figure state none.
  */
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { FaqBlock, type Faq } from "@/components/faq-block";
+import type { Faq } from "@/components/faq-block";
 import { FobQuoteForm } from "@/components/fob-quote-form";
 import {
   displayPhone,
@@ -40,7 +38,11 @@ import {
 } from "@/lib/product-data";
 import { absoluteUrl, brandName, breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
 import { seoImages } from "@/lib/seo-images";
-import styles from "./page.module.css";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { FaqLd, Questions } from "@/components/site/questions";
+import { Cards, Heading, LinkCards, PageShell, PhotoSplit, PictureCards, Points, Section } from "@/components/site/sections";
 
 const PATH = "/worldwide-supply";
 const pageTitle = "Silica Gel Worldwide Supply from Pakistan | FOB Karachi";
@@ -159,7 +161,7 @@ const gradeProducts = [
     name: "White silica gel",
     option: "White silica gel",
     tag: "Non-indicating",
-    swatch: styles.swatchWhite,
+    swatch: "radial-gradient(circle at 35% 30%, #fff, #d5ddea)",
     text: "The standard grade, with no colour indicator, in sachets or as 2-4 mm beads. Buyers shipping to the EU or the UK usually choose it.",
     href: "/white-silica-gel",
     linkLabel: "White silica gel",
@@ -168,7 +170,7 @@ const gradeProducts = [
     name: "Blue indicating silica gel",
     option: "Blue indicating silica gel",
     tag: "Indicating, blue to pink",
-    swatch: styles.swatchBlue,
+    swatch: "radial-gradient(circle at 35% 30%, #7f9bff, #1e3fcc)",
     text: "2-4 mm beads that turn from blue to pink as they take up moisture. The colour comes from cobalt(II) chloride, which is restricted in the EU.",
     href: "/blue-silica-gel-manufacturer",
     linkLabel: "Blue indicating gel",
@@ -177,7 +179,7 @@ const gradeProducts = [
     name: "Orange indicating silica gel",
     option: "Orange indicating silica gel (on request)",
     tag: "Indicating, on request",
-    swatch: styles.swatchOrange,
+    swatch: "radial-gradient(circle at 35% 30%, #ffc27a, #d9730d)",
     text: "Not a stock item. It is arranged on request for larger orders, and availability is confirmed order by order before a quotation is issued.",
     href: "/orange-silica-gel-supplier",
     linkLabel: "Orange indicating gel",
@@ -186,7 +188,7 @@ const gradeProducts = [
     name: "Clay desiccants",
     option: "Clay desiccants",
     tag: "Activated clay",
-    swatch: styles.swatchClay,
+    swatch: "radial-gradient(circle at 35% 30%, #cfc6ba, #8a7d6d)",
     text: "Activated clay desiccant in packs and bags for industrial cargo and durable goods, often ordered alongside silica gel. Quoted per order.",
     href: "/clay-desiccant-supplier",
     linkLabel: "Clay desiccant supply",
@@ -307,7 +309,7 @@ const faqs: Faq[] = [
   {
     question: "What are your standard export shipping terms?",
     answer:
-      "FOB Karachi Port, quoted in US dollars. We prepare and pack the order, move it to Karachi Port and handle the export side. The buyer arranges the international freight, insurance if wanted, and everything at the destination. CIF, DDP and door-to-door delivery are not part of the standard offer; any other terms are discussed separately.",
+      "FOB Karachi Port, quoted in US dollars. We prepare and pack the order, move it to Karachi Port and handle the export side. The buyer arranges the international freight, insurance if wanted, and everything at the destination.",
   },
   {
     question: "What does FOB Karachi mean?",
@@ -387,252 +389,162 @@ export default function WorldwideSupplyPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      {/* ── Hero ── */}
-      <section className={styles.hero}>
-        <div className={styles.heroInner}>
-          <div className={styles.heroCopy}>
-            <Breadcrumbs items={crumbs} />
-            <h1>Silica gel and desiccants: worldwide supply from Pakistan</h1>
-            <p className={styles.tagline}>
-              Your global desiccant supply partner, supplying worldwide from Karachi.
-            </p>
-            <p className={styles.lead}>
-              Silica gel and desiccant products supplied to international buyers. We prepare your
-              order and deliver it to Karachi Port under FOB terms. You arrange the international
-              freight to your destination.
-            </p>
-            <div className={styles.ctaRow}>
-              <a className={styles.ctaPrimary} href={QUOTE_ANCHOR}>Request FOB Quote</a>
-              <a className={styles.ctaSecondary} href="#products">Explore Our Products</a>
-            </div>
-            <dl className={styles.facts}>
-              <div>
-                <dt>Shipping terms</dt>
-                <dd>FOB Karachi Port</dd>
-              </div>
-              <div>
-                <dt>Quoted in</dt>
-                <dd>US dollars</dd>
-              </div>
-              <div>
-                <dt>Order size</dt>
-                <dd>{moqShort}</dd>
-              </div>
-              <div>
-                <dt>Quality system</dt>
-                <dd>ISO 9001:2015, cert. 9101225</dd>
-              </div>
-            </dl>
-          </div>
-
-          <aside className={styles.route} aria-labelledby="route-title">
-            <h2 className={styles.routeTitle} id="route-title">Where the cargo changes hands</h2>
-            <ol className={styles.routeList}>
-              {routeStops.map((stop) => (
-                <li className={styles.routeStop} data-party={stop.party} key={stop.place}>
-                  <span className={styles.routeMarker} aria-hidden="true" />
-                  <div className={styles.routeText}>
-                    <strong>{stop.place}</strong>
-                    <span>{stop.detail}</span>
-                  </div>
-                  <span className={styles.routeParty}>{partyLabel[stop.party]}</span>
-                </li>
-              ))}
-            </ol>
-            <p className={styles.routeNote}>
-              FOB Karachi is our standard offer. Freight beyond the port is not included in the
-              price.
-            </p>
-          </aside>
+      <PageHero
+        scene="to-world"
+        crumbs={crumbs}
+        title="Silica gel and desiccants: worldwide supply from Pakistan"
+        lead="We prepare your order and deliver it to Karachi Port under FOB terms. You arrange the international freight to your destination."
+      >
+        <div className={heroStyles.actions}>
+          <a className={`${base.button} ${base.primary}`} href={QUOTE_ANCHOR}>
+            Request FOB Quote
+          </a>
+          <a className={`${base.button} ${base.ghost}`} href="#products">
+            Explore Our Products
+          </a>
         </div>
-      </section>
+      </PageHero>
 
-      {/* ── Who does what ── */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHead}>
-            <h2>Who does what under FOB Karachi</h2>
-            <p>
-              One line divides the work. Everything up to Karachi Port is ours, and everything
-              after the handover is arranged by you and your freight forwarder.
-            </p>
-          </div>
-          <div className={styles.split}>
-            <article className={styles.splitCard}>
-              <span className={styles.splitLabel}>Up to Karachi Port</span>
-              <h3>DryGelWorld handles</h3>
-              <ul className={styles.checkList}>
-                {ourResponsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-            <article className={`${styles.splitCard} ${styles.splitCardBuyer}`}>
-              <span className={styles.splitLabel}>After the FOB handover</span>
-              <h3>The buyer arranges</h3>
-              <ul className={styles.checkList}>
-                {buyerResponsibilities.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className={styles.termsNote}>
-                CIF, DDP and door-to-door delivery are not part of our standard offer. If your
-                order needs other terms, say so in the enquiry and they are discussed separately.
-              </p>
-            </article>
-          </div>
-          <figure className={styles.photo}>
-            <Image
-              src="/facility/warehouse-aisle-rolls-bags.webp"
-              alt="Bagged silica gel stock and rolls of sachet fabric in the DryGelWorld warehouse, Karachi"
-              width={1600}
-              height={720}
-              sizes="(max-width: 1320px) 100vw, 1320px"
-              className={styles.photoImage}
-            />
-            <figcaption>Bead stock and rolls of sachet fabric in the Karachi warehouse.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      {/* ── Process ── */}
-      <section className={`${styles.section} ${styles.sectionTint}`}>
-        <div className={styles.container}>
-          <div className={styles.sectionHead}>
-            <h2>How an FOB order runs</h2>
-            <p>Four steps from your first message to the handover at Karachi Port.</p>
-          </div>
-          <ol className={styles.steps}>
-            {processSteps.map((step, index) => (
-              <li className={styles.step} key={step.title}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <div className={styles.centerRow}>
-            <a className={styles.ctaPrimary} href={QUOTE_ANCHOR}>Request FOB Quote</a>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Products ── */}
-      <section className={styles.section} id="products">
-        <div className={styles.container}>
-          <div className={styles.sectionHead}>
-            <h2>Products available for international supply</h2>
-            <p>
-              Four formats and four materials, all quoted FOB Karachi. Each links to its own page
-              for sizes, specifications and documents.
-            </p>
-          </div>
-          <div className={styles.formatGrid}>
-            {formatProducts.map((product) => (
-              <article className={styles.productCard} key={product.href}>
-                <div className={styles.productMedia}>
-                  <Image
-                    src={product.image}
-                    alt={product.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 25vw"
-                    className={styles.productImage}
-                  />
-                </div>
-                <div className={styles.productBody}>
-                  <h3>{product.name}</h3>
-                  <p>{product.text}</p>
-                  <Link className={styles.cardLink} href={product.href}>{product.linkLabel}</Link>
-                </div>
-              </article>
-            ))}
-          </div>
-          <div className={styles.gradeGrid}>
-            {gradeProducts.map((product) => (
-              <article className={styles.gradeCard} key={product.href}>
-                <span className={styles.gradeTag}>
-                  <span className={`${styles.swatch} ${product.swatch}`} aria-hidden="true" />
-                  {product.tag}
-                </span>
-                <h3>{product.name}</h3>
-                <p>{product.text}</p>
-                <Link className={styles.cardLink} href={product.href}>{product.linkLabel}</Link>
-              </article>
-            ))}
-          </div>
-          <p className={styles.afterGrid}>
-            Looking for something else? See the <Link href="/products">full product catalogue</Link>{" "}
-            or the <Link href="/private-label">private-label sachet service</Link>.
-          </p>
-        </div>
-      </section>
-
-      {/* ── Coverage ── */}
-      <section className={styles.coverage}>
-        <div className={styles.container}>
-          <div className={`${styles.sectionHead} ${styles.sectionHeadDark}`}>
-            <h2>Orders welcome from every region</h2>
-            <p>
-              International orders are welcome, subject to product availability, the import
-              requirements of your destination and export feasibility. Every order ships from
-              Karachi: we have no offices, warehouses or distributors abroad. Sailing times are
-              approximate and your forwarder confirms the actual voyage.
-            </p>
-          </div>
-          <ul className={styles.regionGrid}>
-            {regions.map((region) => (
-              <li className={styles.region} key={region.name}>
-                <h3>{region.name}</h3>
-                <p>{region.note}</p>
-                <ul className={styles.regionLinks} aria-label={`${region.name} export pages`}>
-                  {region.links.map((link) => (
-                    <li key={link.href}>
-                      <Link href={link.href}>{link.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-            <li className={`${styles.region} ${styles.regionCta}`}>
-              <h3>Your country not listed?</h3>
-              <p>Send the destination port with your enquiry and we will confirm whether we can supply it.</p>
-              <a className={styles.ctaPrimary} href={QUOTE_ANCHOR}>Request FOB Quote</a>
+      <Section
+        title="Where the cargo changes hands"
+        intro="FOB Karachi is our standard offer. Freight beyond the port is not included in the price."
+      >
+        <ol className={kit.route}>
+          {routeStops.map((stop) => (
+            <li data-party={stop.party} key={stop.place}>
+              <b>{stop.place}</b>
+              <p>{stop.detail}</p>
+              <small>{partyLabel[stop.party]}</small>
             </li>
-          </ul>
-        </div>
-      </section>
+          ))}
+        </ol>
+        <dl className={kit.figures}>
+          {[
+            ["Shipping terms", "FOB Karachi Port"],
+            ["Quoted in", "US dollars"],
+            ["Order size", moqShort],
+            ["Quality system", "ISO 9001:2015, cert. 9101225"],
+          ].map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
-      {/* ── RFQ ── */}
-      <section className={`${styles.section} ${styles.sectionTint}`} id="fob-quote">
-        <div className={`${styles.container} ${styles.quote}`}>
-          <div className={styles.quoteIntro}>
-            <h2>Request an FOB Karachi quotation</h2>
+      <PhotoSplit
+        tone="white"
+        image={{
+          src: "/facility/warehouse-aisle-rolls-bags.webp",
+          alt: "Bagged silica gel stock and rolls of sachet fabric in the DryGelWorld warehouse, Karachi",
+          caption: "Bead stock and rolls of sachet fabric in the Karachi warehouse.",
+        }}
+        title="Who does what under FOB Karachi"
+        intro="One line divides the work. Everything up to Karachi Port is ours, and everything after the handover is arranged by you and your freight forwarder."
+      >
+        <Points
+          points={[
+            { title: "DryGelWorld handles", items: ourResponsibilities },
+            {
+              title: "The buyer arranges",
+              items: buyerResponsibilities,
+              text: "Every international order is quoted FOB Karachi. Freight beyond the port, insurance and destination costs are booked and paid by the buyer.",
+            },
+          ]}
+        />
+      </PhotoSplit>
+
+      <Section
+        id="products"
+        title="Products available for international supply"
+        intro="Four formats and four materials, all quoted FOB Karachi. Each links to its own page for sizes, specifications and documents."
+      >
+        <PictureCards
+          items={formatProducts.map((product) => ({
+            href: product.href,
+            title: product.name,
+            text: product.text,
+            image: { src: product.image, alt: product.alt },
+          }))}
+        />
+        <div className={kit.after}>
+          <Cards
+            points={gradeProducts.map((product) => ({
+              title: product.name,
+              text: (
+                <>
+                  <span className={kit.swatch} style={{ background: product.swatch }} aria-hidden="true" />
+                  {product.text} <Link href={product.href}>{product.linkLabel}</Link>
+                </>
+              ),
+            }))}
+          />
+        </div>
+        <p className={kit.tableNote}>
+          Looking for something else? See the <Link href="/products">full product catalogue</Link> or the{" "}
+          <Link href="/private-label">private-label sachet service</Link>.
+        </p>
+      </Section>
+
+      <Section tone="tint" title="How an FOB order runs" intro="Four steps from your first message to the handover at Karachi Port.">
+        <Points wide points={processSteps} />
+      </Section>
+
+      <Section
+        title="Orders welcome from every region"
+        intro="International orders are welcome, subject to product availability, the import requirements of your destination and export feasibility. Every order ships from Karachi: we have no offices, warehouses or distributors abroad. Sailing times are approximate and your forwarder confirms the actual voyage."
+      >
+        <ul className={kit.regions}>
+          {regions.map((region) => (
+            <li key={region.name}>
+              <h3>{region.name}</h3>
+              <p>{region.note}</p>
+              <ul className={kit.links} aria-label={`${region.name} export pages`}>
+                {region.links.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href}>{link.label}</Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+          <li>
+            <h3>Your country not listed?</h3>
+            <p>Send the destination port with your enquiry and we will confirm whether we can supply it.</p>
+            <ul className={kit.links}>
+              <li>
+                <a href={QUOTE_ANCHOR}>Ask about your port</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </Section>
+
+      <section className={kit.quote} id="fob-quote" aria-label="Request an FOB Karachi quotation">
+        <div className={base.wrap}>
+          <div>
+            <Heading text="Request an FOB Karachi quotation" />
             <p>
-              Product, quantity and destination are enough to start. Most requests are answered
-              within 1 hour during Karachi business hours (PKT), and the same day otherwise.
+              Product, quantity and destination are enough to start. Most requests are answered within 1 hour during
+              Karachi business hours (PKT), and the same day otherwise.
             </p>
-          </div>
-          <div className={styles.quoteForm}>
-            <FobQuoteForm products={productOptions} />
-          </div>
-          <div className={styles.quoteAside}>
             <h3>What the quotation states</h3>
-            <ul className={styles.checkList}>
+            <ul className={kit.checklist}>
               <li>The product price in US dollars, FOB Karachi Port.</li>
               <li>Packing details and when the cargo will be ready.</li>
               <li>The documents supplied with the shipment.</li>
             </ul>
-            <p className={styles.quoteContact}>
+            <p>
               Prefer to write or call? Email{" "}
-              <a href={createMailtoHref(exportEmail, "FOB Karachi enquiry")} rel="nofollow">{exportEmail}</a>{" "}
+              <a href={createMailtoHref(exportEmail, "FOB Karachi enquiry")} rel="nofollow">
+                {exportEmail}
+              </a>{" "}
               or message{" "}
               <a
                 href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -646,32 +558,22 @@ export default function WorldwideSupplyPage() {
               .
             </p>
           </div>
-        </div>
-      </section>
-
-      {/* ── Related ── */}
-      <section className={styles.section}>
-        <div className={styles.container}>
-          <div className={styles.sectionHead}>
-            <h2>Export terms, prices and documents</h2>
-            <p>The pages buyers usually open before a first order.</p>
+          <div className={kit.formCard}>
+            <FobQuoteForm products={productOptions} />
           </div>
-          <ul className={styles.relatedGrid}>
-            {relatedLinks.map((link) => (
-              <li className={styles.relatedCard} key={link.href}>
-                <Link className={styles.cardLink} href={link.href}>{link.label}</Link>
-                <p>{link.text}</p>
-              </li>
-            ))}
-          </ul>
         </div>
       </section>
 
-      <FaqBlock
+      <Questions
         title="Worldwide supply and FOB Karachi questions"
         intro="Answers for importers and distributors placing a first order from outside Pakistan."
         faqs={faqs}
       />
-    </main>
+      <FaqLd faqs={faqs} />
+
+      <Section tone="tint" title="Export terms, prices and documents" intro="The pages buyers usually open before a first order.">
+        <LinkCards items={relatedLinks.map((link) => ({ href: link.href, title: link.label, text: link.text }))} />
+      </Section>
+    </PageShell>
   );
 }

@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { FaqBlock } from "@/components/faq-block";
-import { MachineShowcase } from "@/components/machine-showcase";
-import { PackagingPlanner } from "@/components/packaging-planner";
 import { absoluteUrl, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { whatsappNumber } from "@/lib/product-data";
-import styles from "../contract-packaging-services/page.module.css";
+import { MachineShowcase } from "@/components/machine-showcase";
+import { PackagingPlanner } from "@/components/packaging-planner";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { FaqLd, Questions } from "@/components/site/questions";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import { Beside, Cards, LinkPills, PageShell, Points, Section } from "@/components/site/sections";
 
 // HONESTY RULES: ISO 9001:2015 only. PSQCA PS:13 / DRAP obligations are the
 // BRAND's, stated as such. No invented MOQ or per-1000 rates, quote-only
@@ -15,7 +18,7 @@ import styles from "../contract-packaging-services/page.module.css";
 export const metadata: Metadata = {
   title: "Soap Packing Services in Pakistan | Flow Wrap Soap Bars, Karachi",
   description:
-    "Machine flow-wrapping for soap bars in Karachi: pearlized BOPP, printed film, date coding, 40g guest bars to 200g+ bars, in-line 3-bar multipacks. No machine to buy, send your bars, get retail-ready wrapped stock. ISO 9001:2015, since 1983.",
+    "Machine flow-wrapping for soap bars in Karachi: pearlized BOPP, printed film, date coding, 40g to 200g+ bars. Send your bars, get retail-ready wrapped stock.",
   alternates: { canonical: "/soap-packing-services" },
   keywords: [
     "soap packing services in Pakistan",
@@ -140,23 +143,23 @@ export default function SoapPackingPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <header className={styles.hero}>
-        <p className={styles.kicker}>Premium Soap Flow-Wrapping · ISO 9001:2015</p>
-        <h1>Soap packing &amp; flow-wrapping services in Pakistan.</h1>
-        <p className={styles.lead}>
-          Machine-wrapped soap bars in pearlized BOPP, no machine to buy, no wrapping line to
-          staff. Send us your finished bars; we return sealed, retail-ready wrapped stock with your
-          brand printed on the film. Karachi facility, manufacturing since 1983, ISO 9001:2015.
-        </p>
-        <div className={styles.heroActions}>
-          <a href="#packaging-quote" className={styles.primaryCta}>
+      <PageHero
+        scene="soap"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Soap Packing Services", href: "/soap-packing-services" },
+        ]}
+        title={<>Soap packing &amp; flow-wrapping services in Pakistan.</>}
+        lead="Machine-wrapped soap bars in pearlized BOPP, no machine to buy, no wrapping line to staff. Send us your finished bars; we return sealed, retail-ready wrapped stock with your brand printed on the film."
+      >
+        <div className={heroStyles.actions}>
+          <a href="#packaging-quote" className={`${base.button} ${base.primary}`}>
             Request Soap Wrapping Quote
           </a>
           <a
@@ -165,116 +168,85 @@ export default function SoapPackingPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.ghostCta}
+            className={`${base.button} ${base.ghost}`}
           >
             WhatsApp the packing desk
           </a>
         </div>
-        <div className={styles.proofRow}>
-          <span className={styles.proofChip}>ISO 9001:2015 · Cert #9101225</span>
-          <span className={styles.proofChip}>Karachi · Lahore · Faisalabad brands served</span>
-          <span className={styles.proofChip}>Free wrap trial on your sample bars</span>
-        </div>
-      </header>
+      </PageHero>
 
-      <section aria-label="Why flow wrap soap">
-        <div className={styles.sectionHead}>
-          <h2>Why machine flow wrap beats hand-wrapping</h2>
-          <p>
-            A sealed film wrap is not just presentation, it is a barrier that protects the bar and
-            your declared weight.
-          </p>
-        </div>
-        <div className={styles.serviceGrid}>
-          <article className={styles.serviceCard}>
-            <strong>Moisture &amp; fragrance barrier</strong>
-            <p>
-              BOPP film blocks moisture and slows fragrance loss, extending shelf life versus open
-              paper wraps. Toilet soap loses moisture on keeping, a sealed wrap protects the weight
-              printed on your label.
-            </p>
-          </article>
-          <article className={styles.serviceCard}>
-            <strong>Stops glycerin sweating</strong>
-            <p>
-              Glycerin-rich and melt-and-pour bars pull humidity from the air and form surface dew.
-              Airtight wrapping promptly after curing is the standard prevention.
-            </p>
-          </article>
-          <article className={styles.serviceCard}>
-            <strong>Hygiene &amp; tamper evidence</strong>
-            <p>
-              Bars are wrapped by machine, untouched by hand, in a sealed envelope the customer
-              opens first, with uniform, retail-grade presentation on every bar.
-            </p>
-          </article>
-          <article className={styles.serviceCard}>
-            <strong>Machine speed vs hand labour</strong>
-            <p>
-              Consistent per-bar cost at machine speed, instead of paying hand-wrapping labour that
-              varies bar to bar and batch to batch.
-            </p>
-          </article>
-        </div>
-      </section>
+      <Section
+        title="Why machine flow wrap beats hand-wrapping"
+        intro="A sealed film wrap is not just presentation, it is a barrier that protects the bar and your declared weight."
+      >
+        <Points
+          wide
+          points={[
+            {
+              title: "Moisture & fragrance barrier",
+              text: "BOPP film blocks moisture and slows fragrance loss, extending shelf life versus open paper wraps. Toilet soap loses moisture on keeping, a sealed wrap protects the weight printed on your label.",
+            },
+            {
+              title: "Stops glycerin sweating",
+              text: "Glycerin-rich and melt-and-pour bars pull humidity from the air and form surface dew. Airtight wrapping promptly after curing is the standard prevention.",
+            },
+            {
+              title: "Hygiene & tamper evidence",
+              text: "Bars are wrapped by machine, untouched by hand, in a sealed envelope the customer opens first, with uniform, retail-grade presentation on every bar.",
+            },
+            {
+              title: "Machine speed vs hand labour",
+              text: "Consistent per-bar cost at machine speed, instead of paying hand-wrapping labour that varies bar to bar and batch to batch.",
+            },
+          ]}
+        />
+      </Section>
 
-      <section aria-label="Films we run">
-        <div className={styles.sectionHead}>
-          <h2>Films we run</h2>
-        </div>
-        <div className={styles.serviceGrid}>
-          {films.map((f) => (
-            <article className={styles.serviceCard} key={f.title}>
-              <strong>{f.title}</strong>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Section tone="tint" title="Films we run">
+        <Cards points={films} />
+      </Section>
 
-      <section className={styles.facility} aria-label="Bar size fit check">
-        <h2>Fit check: your bar sizes</h2>
-        <p>
-          A standard 100&nbsp;g toilet bar (≈85–90 × 50–55 × 20–30&nbsp;mm) and a 125&nbsp;g bar
+      <Beside
+        title="Free wrap trial"
+        text="Send sample bars and get wrapped samples and a film recommendation back."
+        primary={{ href: "#packaging-quote", label: "Request a quote" }}
+        secondary={{ href: "/contact", label: "Contact the desk" }}
+      >
+        <DetailRows>
+          <DetailRow title="Fit check: your bar sizes" answer="40 g guest bars to 200 g+ family bars">
+            <p>
+          A standard 100&nbsp;g toilet bar (≈85-90 × 50-55 × 20-30&nbsp;mm) and a 125&nbsp;g bar
           (≈89 × 57 × 25&nbsp;mm) sit comfortably inside our line&apos;s envelope, pack length
-          60–200&nbsp;mm, width up to 100&nbsp;mm, height up to ~45&nbsp;mm. That covers 40&nbsp;g
+          60-200&nbsp;mm, width up to 100&nbsp;mm, height up to ~45&nbsp;mm. That covers 40&nbsp;g
           hotel guest bars through 200&nbsp;g+ family bars, rectangular, oval, or round (round bars
           flow-wrap with fin-sealed ends).
         </p>
-        <ul className={styles.facilityList}>
+            <ul className={kit.bullets}>
           <li>Single bars: 40&nbsp;g to 200&nbsp;g+, any regular shape</li>
           <li>In-line 3-bar multipacks (bars end-to-end, up to ~180&nbsp;mm total) within the pack length</li>
           <li>Side-by-side bundles exceed the former, we band individually wrapped bars instead</li>
           <li>Free wrap trial: send sample bars, get wrapped samples and a film recommendation back</li>
         </ul>
-        <p className={styles.honesty}>
+            <p>
           We tell you at the trial, not after the invoice, if a format won&apos;t run well. Exact
           per-1,000 rates depend on film choice, print, and run size, and are stated line by line in
           the quotation.
         </p>
-      </section>
-
-      <section aria-label="Who this is for">
-        <div className={styles.sectionHead}>
-          <h2>Who this service is for</h2>
-          <p>
+          </DetailRow>
+          <DetailRow title="Who this service is for" answer="Soap makers without their own wrapping line">
+            <p>
             Pakistan&apos;s soap industry is thousands of mostly small and medium factories across
             Karachi, Lahore, Faisalabad, Gujranwala, and Peshawar, most without an in-house
             wrapping line.
           </p>
-        </div>
-        <div className={styles.serviceGrid}>
-          {segments.map((s) => (
-            <article className={styles.serviceCard} key={s}>
-              <p>{s}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.facility} aria-label="Compliance">
-        <h2>Compliance, stated honestly</h2>
-        <p>
+            <ul className={kit.bullets}>
+              {segments.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </DetailRow>
+          <DetailRow title="Compliance, stated honestly" answer="What we hold, and what stays with your brand">
+            <p>
           Plain toilet soap is governed by PSQCA&apos;s PS:13 standard, the conformity (CM) licence
           is the brand&apos;s obligation. DRAP enlistment applies only to medicated/antibacterial
           claims, again on the brand&apos;s side. As your packing partner, we wrap under our ISO
@@ -282,26 +254,26 @@ export default function SoapPackingPage() {
           and do not claim, food-safety or pharma certifications. If your product needs those, we
           will say so before quoting.
         </p>
-      </section>
-
-      <section className={styles.facility} aria-label="Buying a machine instead">
-        <h2>Thinking of buying a wrapping machine instead?</h2>
-        <p>
+          </DetailRow>
+          <DetailRow title="Thinking of buying a wrapping machine instead?" answer="Below a few hundred thousand bars a month, outsourcing usually costs less">
+            <p>
           A soap flow-wrapping machine costs thousands of dollars up front, then an operator, film
           wastage, changeover downtime, spares from China, and floor space. If you wrap under a few
           hundred thousand bars a month, outsourced wrapping usually costs less than owning the
           line. Send your volume and we&apos;ll quote both honestly: our per-1,000 rate vs what a
           machine would really cost you to run.
         </p>
-      </section>
+          </DetailRow>
+        </DetailRows>
+      </Beside>
 
       <MachineShowcase
         heading="Your soap, wrapped on our line"
-        intro="The flow-wrap machine on our Karachi floor, running soap bars in sealed film. Real photos and footage, send sample bars for a free wrap trial."
+        intro="How soap bars run through a flow-wrap machine in sealed film. Send sample bars for a free wrap trial."
         video="/videos/packaging-line.mp4"
         feature={{
           src: "/images/packaging/soap-packing-machine-hero.webp",
-          alt: "Soap bar flow-wrapping machine at DryGelWorld",
+          alt: "Soap bar flow-wrapping machine",
           caption: "Soap-bar flow wrapping in sealed film",
         }}
         gallery={[
@@ -317,24 +289,29 @@ export default function SoapPackingPage() {
           },
         ]}
         stats={[
-          { label: "Bar range", value: "40 g – 200 g+" },
+          { label: "Bar range", value: "40 g - 200 g+" },
           { label: "Films", value: "Pearlized / clear / printed BOPP" },
           { label: "Coding", value: "In-line date & batch" },
           { label: "Quality system", value: "ISO 9001:2015" },
         ]}
       />
 
-      <PackagingPlanner />
+      <Section tone="tint" title="Plan your run, then send it">
+        <PackagingPlanner />
+      </Section>
 
-      <FaqBlock title="Soap wrapping FAQs" faqs={faqs} />
+      <Questions title="Soap wrapping FAQs" faqs={faqs} />
+      <FaqLd faqs={faqs} />
 
-      <section className={styles.sectionHead} aria-label="Related services">
-        <p>
-          Also see <Link href="/contract-packaging-services">all contract packaging services</Link>,{" "}
-          <Link href="/private-label">private-label desiccant packets</Link>, or{" "}
-          <Link href="/products">our own product range</Link>.
-        </p>
-      </section>
-    </main>
+      <Section title="Related services">
+        <LinkPills
+          items={[
+            { href: "/contract-packaging-services", label: "All contract packaging services" },
+            { href: "/private-label", label: "Private-label desiccant packets" },
+            { href: "/products", label: "Our own product range" },
+          ]}
+        />
+      </Section>
+    </PageShell>
   );
 }

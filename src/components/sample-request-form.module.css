@@ -65,3 +65,30 @@
   color: var(--muted, #4d5b78);
   margin: 0;
 }
+
+/* On its own white card the form fills the card. */
+.form {
+  max-width: none;
+  gap: 20px;
+}
+
+.field {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ds-text);
+}
+
+.field input {
+  min-height: 54px;
+  border-radius: 14px;
+  background: var(--ds-surface-tint);
+}
+
+.submit {
+  min-height: 54px;
+  background: var(--ds-grad-cta);
+}
+
+.note {
+  font-size: 0.95rem;
+}

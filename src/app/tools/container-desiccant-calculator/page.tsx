@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ContainerDosageCalculator } from "@/components/container-dosage-calculator";
 import {
   AIR_EXCHANGE_PER_DAY,
@@ -11,8 +10,11 @@ import {
   WORKING_CAPACITY_G_PER_KG,
 } from "@/components/container-dosage-model";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
-import styles from "../../strategy-pages.module.css";
-import st from "../../stickers.module.css";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import { DataTable } from "@/components/site/data-table";
+import { PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Beside, LinkCards, PageShell, Points, Section } from "@/components/site/sections";
 
 const metaTitle = "Container Desiccant Calculator | kg per 20ft & 40ft";
 const pageDescription =
@@ -175,167 +177,125 @@ export default function ContainerDosageCalculatorPage() {
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Buyer Tool</span>
-        <h1>Container desiccant calculator.</h1>
-        <p>
-          Container rain is condensation: the air and cargo inside a loaded container carry
-          water, and when the steel cools past the dew point at sea, that water films on the
-          ceiling and drips back onto the top tiers. A container desiccant calculator sizes
-          the kilograms of desiccant needed to absorb that moisture load before it condenses.
-        </p>
-        <p>
-          Adjust for container size, cargo type, packaging, pallets, transit days, and route
-          humidity - and see the full moisture-load math behind every number.
-        </p>
-        <div className={st.row} aria-hidden="true">
-          <span className={`${st.sticker} ${st.brand} ${st.tiltL}`}>No signup</span>
-          <span className={`${st.sticker} ${st.tiltR}`}>Shows the math</span>
-          <span className={`${st.sticker} ${st.accent} ${st.tiltL}`}>Print the plan</span>
-        </div>
-      </section>
+    <PageShell>
+      <PageHero
+        size="slim"
+        scene="inside"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Tools", href: "/tools" },
+          { name: "Container Desiccant Calculator", href: "/tools/container-desiccant-calculator" },
+        ]}
+        title="Container desiccant calculator."
+        lead="Adjust for container size, cargo type, packaging, pallets, transit days, and route humidity, and see the full moisture-load math behind every number."
+      />
 
-      <section className={styles.section}>
+      <Section>
         <ContainerDosageCalculator />
-      </section>
+      </Section>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>How this calculator works.</h2>
-          <p>
-            The calculator estimates the grams of water your container must control, then sizes the
-            desiccant against silica gel&apos;s working capacity. Three moisture sources are added
-            together: the water vapor sealed into the container&apos;s free air at loading (container
-            volume × packaging air factor × absolute humidity), humid air leaking through the door
-            seals over the voyage (about 0.6% of the container volume per day), and moisture released
-            by hygroscopic cargo and wooden pallets or dunnage (multipliers of up to 1.2× and 1.15×
-            respectively). The total is divided by 300 g of water
-            per kg of silica gel - a working capacity below the &quot;one-third of its own
-            weight&quot; maximum, so the recommendation keeps a safety margin - and rounded up to the
-            next half kilogram.
-          </p>
-          <p>
-            The output is calibrated to DryGelWorld&apos;s published loading guidance: roughly 1.5-3
-            kg per 20ft container and 3-6 kg per 40ft container depending on route length, humidity,
-            and cargo risk, delivered as 1 kg or 2 kg strips hung at the ceiling line.
-          </p>
-        </div>
-        <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-          <table className={styles.dataTable} aria-label="Assumptions used by the container desiccant calculator">
-            <thead>
-              <tr>
-                <th scope="col">Parameter</th>
-                <th scope="col">Value used</th>
-                <th scope="col">Basis</th>
-              </tr>
-            </thead>
-            <tbody>
-              {assumptions.map((row) => (
-                <tr key={row.parameter}>
-                  <th scope="row">{row.parameter}</th>
-                  <td>{row.value}</td>
-                  <td>{row.basis}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      <Section
+        tone="white"
+        title="What moves the dosage."
+        intro="The same factors our export desk uses to right-size a container desiccant program."
+      >
+        <Points
+          wide
+          points={[
+            {
+              title: "Air volume sets the baseline",
+              text: "20ft, 40ft, and 40ft high-cube hold different air volumes, and cartons, shrink wrap, or loose stow change how much of that air the desiccant must dry.",
+            },
+            {
+              title: "Humidity and days at sea",
+              text: "Longer, tropical, cross-equator routes cycle through more condensation events and admit more humid air through the door seals. Both scale the load.",
+            },
+            {
+              title: "Hygroscopic cargo adds moisture",
+              text: "Textiles, leather, paper, wood, and food carry their own moisture and release it as temperature cycles, so they need a higher allocation than metal or plastic goods.",
+            },
+          ]}
+        />
+      </Section>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>What moves the dosage.</h2>
-          <p>
-            The same factors our export desk uses to right-size a container desiccant program.
-          </p>
-        </div>
-        <div className={styles.grid}>
-          <article className={styles.card}>
-            <span>Container &amp; packaging</span>
-            <h3>Air volume sets the baseline</h3>
+      <Beside
+        title="Request an export quote"
+        text="Send your container size, route, and cargo for a confirmed dosage and price."
+        primary={{
+          href: "/request-a-quote?product=Silica%20Gel%20Container%20Desiccant%20Strips",
+          label: "Request an export quote",
+        }}
+        secondary={{ href: "/pricing", label: "Desiccant pricing" }}
+      >
+        <DetailRows>
+          <DetailRow title="What is container rain?" answer="Condensation that forms on the steel and drips back onto the cargo">
             <p>
-              20ft, 40ft, and 40ft high-cube hold different air volumes, and cartons, shrink wrap, or
-              loose stow change how much of that air the desiccant must dry.
+              Container rain is condensation: the air and cargo inside a loaded container carry water, and when the steel
+              cools past the dew point at sea, that water films on the ceiling and drips back onto the top tiers. A
+              container desiccant calculator sizes the kilograms of desiccant needed to absorb that moisture load before
+              it condenses.
             </p>
-          </article>
-          <article className={styles.card}>
-            <span>Route &amp; duration</span>
-            <h3>Humidity and days at sea</h3>
+          </DetailRow>
+          <DetailRow title="How this calculator works." answer="Trapped air, door leakage and cargo moisture, divided by 300 g of water per kg">
             <p>
-              Longer, tropical, cross-equator routes cycle through more condensation events and admit
-              more humid air through the door seals - both scale the load.
+              The calculator estimates the grams of water your container must control, then sizes the desiccant against
+              silica gel&apos;s working capacity. Three moisture sources are added together: the water vapor sealed into
+              the container&apos;s free air at loading (container volume × packaging air factor × absolute humidity),
+              humid air leaking through the door seals over the voyage (about 0.6% of the container volume per day), and
+              moisture released by hygroscopic cargo and wooden pallets or dunnage (multipliers of up to 1.2× and 1.15×
+              respectively). The total is divided by 300 g of water per kg of silica gel, a working capacity below the
+              &quot;one-third of its own weight&quot; maximum, so the recommendation keeps a safety margin, and rounded
+              up to the next half kilogram.
             </p>
-          </article>
-          <article className={styles.card}>
-            <span>Cargo</span>
-            <h3>Hygroscopic cargo adds moisture</h3>
             <p>
-              Textiles, leather, paper, wood, and food carry their own moisture and release it as
-              temperature cycles, so they need a higher allocation than metal or plastic goods.
+              The output is calibrated to DryGelWorld&apos;s published loading guidance: roughly 1.5-3 kg per 20ft
+              container and 3-6 kg per 40ft container depending on route length, humidity, and cargo risk, delivered as
+              1 kg or 2 kg strips hung at the ceiling line.
             </p>
-          </article>
-        </div>
-      </section>
+            <DataTable
+              inRow
+              first="Parameter"
+              columns={["Value used", "Basis"]}
+              rows={assumptions.map((row) => ({ label: row.parameter, values: [row.value, row.basis] }))}
+            />
+          </DetailRow>
+        </DetailRows>
+      </Beside>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Container desiccant FAQ.</h2>
-        </div>
-        <div className={styles.grid}>
-          {faqs.map((f) => (
-            <article className={styles.card} key={f.q}>
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Questions title="Container desiccant FAQ." faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Next steps.</h2>
-          <p>Move from estimate to a confirmed export quote.</p>
-        </div>
-        <div className={styles.grid}>
-          <Link className={styles.card} href="/shipping-container-desiccant-supplier">
-            <span>Supply</span>
-            <h3>Shipping container desiccant supplier</h3>
-            <p>Formats, strip options, and export supply for sealed ocean freight.</p>
-          </Link>
-          <Link className={styles.card} href="/blog/container-rain-prevention">
-            <span>Guide</span>
-            <h3>Container rain prevention</h3>
-            <p>How condensation forms inside containers and how to stop it - with the sizing bands this calculator is anchored to.</p>
-          </Link>
-          <Link className={styles.card} href="/guides/desiccant-quantity-guide">
-            <span>Guide</span>
-            <h3>Desiccant quantity guide</h3>
-            <p>The full buyer walkthrough behind this tool - formats, placement, and what an export quotation needs.</p>
-          </Link>
-          <Link className={styles.card} href="/blog/desiccant-units-explained-din-55473-and-unit-sizing">
-            <span>Guide</span>
-            <h3>DIN 55473 desiccant units</h3>
-            <p>Converting unit-based container specs into silica gel grams and strip counts.</p>
-          </Link>
-          <Link className={styles.card} href="/pricing">
-            <span>Pricing</span>
-            <h3>Desiccant pricing</h3>
-            <p>Format-by-format price guidance for sachets, strips, and bulk supply.</p>
-          </Link>
-          <Link className={styles.card} href="/request-a-quote?product=Silica%20Gel%20Container%20Desiccant%20Strips">
-            <span>RFQ</span>
-            <h3>Request an export quote</h3>
-            <p>Send your container size, route, and cargo for a confirmed dosage and price.</p>
-          </Link>
-        </div>
-      </section>
+      <Section tone="tint" title="Next steps." intro="Move from estimate to a confirmed export quote.">
+        <LinkCards
+          items={[
+            {
+              href: "/shipping-container-desiccant-supplier",
+              title: "Shipping container desiccant supplier",
+              text: "Formats, strip options, and export supply for sealed ocean freight.",
+            },
+            {
+              href: "/blog/container-rain-prevention",
+              title: "Container rain prevention",
+              text: "How condensation forms inside containers and how to stop it, with the sizing bands this calculator is anchored to.",
+            },
+            {
+              href: "/guides/desiccant-quantity-guide",
+              title: "Desiccant quantity guide",
+              text: "The full buyer walkthrough behind this tool: formats, placement, and what an export quotation needs.",
+            },
+            {
+              href: "/blog/desiccant-units-explained-din-55473-and-unit-sizing",
+              title: "DIN 55473 desiccant units",
+              text: "Converting unit-based container specs into silica gel grams and strip counts.",
+            },
+          ]}
+        />
+      </Section>
 
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    </main>
+    </PageShell>
   );
 }

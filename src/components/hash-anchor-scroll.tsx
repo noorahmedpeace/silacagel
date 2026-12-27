@@ -24,6 +24,10 @@ function scrollToHash(hash: string, behavior: ScrollBehavior = "auto", attempt =
     return;
   }
 
+  // On phones the sections above the target are estimates until drawn, and the
+  // jump would land beside it. A jump lays the whole page out (globals.css).
+  document.documentElement.toggleAttribute("data-full-layout", true);
+
   const alignTarget = (scrollBehavior: ScrollBehavior) => {
     const top = target.getBoundingClientRect().top + window.scrollY - getHeaderOffset();
     window.scrollTo({

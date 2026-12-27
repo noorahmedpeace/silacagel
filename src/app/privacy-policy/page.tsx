@@ -109,7 +109,6 @@ export default function PrivacyPolicyPage() {
     <main>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <LegalDocument
-        kicker="Privacy"
         title="Privacy Policy"
         intro="A plain statement of what this site collects and why, written against what the site actually does, not a template."
         effective={EFFECTIVE}

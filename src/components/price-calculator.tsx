@@ -4,8 +4,8 @@ import { useId, useMemo, useState } from "react";
 import { priceGroups, priceOptions, whatsappNumber } from "@/lib/product-data";
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import {
+  buildQuoteMessage,
   computeEstimate,
-  countFormatter,
   currencyOptions,
   findCurrency,
   findOption,
@@ -96,16 +96,7 @@ export function PriceCalculator({
   function handleWhatsAppQuote() {
     if (!estimate.isValid || !selectedOption) return;
 
-    const message = [
-      "Hello, I'm requesting an industrial Dry Gel World procurement quote.",
-      `Technical Spec: ${selectedOption.label}`,
-      `Industrial Category: ${selectedOption.groupTitle}`,
-      `Quantity Requirement: ${countFormatter.format(estimate.quantity)} units`,
-      `Verified Net Weight: ${weightFormatter.format(estimate.grams)}g (${weightFormatter.format(estimate.kilograms)}kg)`,
-      `Reference Estimate: ${symbol}${totalFmt.format(estimate.total)} ${selectedCurrency.code}`,
-      "Please advise export quote, MOQ, lead time, documentation, and suitable shipping terms.",
-    ].join("\n");
-
+    const message = buildQuoteMessage(selectedOption, estimate, selectedCurrency);
     const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
     window.open(url, "_blank", "noopener,noreferrer");
   }

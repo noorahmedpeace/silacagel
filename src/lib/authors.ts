@@ -27,7 +27,7 @@ export const authors: Author[] = [
     name: "Noor Ahmed Khan",
     role: "Owner & Managing Director, DryGelWorld (Kamran Enterprises)",
     shortBio:
-      "Noor Ahmed Khan owns and runs DryGelWorld, the Karachi silica gel and desiccant manufacturer operating as Kamran Enterprises since 1983, and personally leads its B2B export desk.",
+      "Noor Ahmed Khan owns and runs DryGelWorld, the Karachi silica gel manufacturer operating as Kamran Enterprises since 1983, and leads its B2B export desk.",
     bio:
       "Noor Ahmed Khan is the owner and managing director of DryGelWorld (legal entity: Kamran Enterprises), the Karachi-based silica gel and desiccant manufacturer operating since 1983. He personally handles international RFQs, MOQ and pricing decisions, documentation (ISO 9001:2015 references, SDS, COA, DMF-free statements), and dispatch planning for buyers across 190+ markets (company figure) - and reviews the buyer guides published on this site against what actually happens in production and export shipments. Editorial scope is limited to products, packaging, and export logistics the company handles directly; regulatory claims are limited to certifications actually held (ISO 9001:2015 and a DMF-free statement).",
     credentials: [

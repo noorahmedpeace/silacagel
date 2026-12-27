@@ -694,8 +694,8 @@
   border: 1px solid rgba(45, 91, 255, 0.14);
   border-radius: 14px;
   background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     0 28px 54px -30px rgba(15, 23, 42, 0.55);
@@ -714,7 +714,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  max-height: calc(100vh - 180px);
+  max-height: calc(100dvh - 136px);
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
@@ -1782,4 +1782,410 @@
   color: #2d5bff;
   text-decoration: none;
   font-weight: 600;
+}
+
+/* =====================================================================
+   Menu motion. The look of the bar and its menus is the owner's original
+   and stays as it is; this only adds how a menu arrives and answers.
+   ===================================================================== */
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
+  .dropdown {
+    transform: translateY(6px);
+    transition: opacity 0.16s ease, transform 0.24s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0.16s;
+  }
+
+  .dropdownOpen {
+    transform: none;
+  }
+
+  .dropdownOpen .dropdownCard {
+    animation: menuCardIn 0.36s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  }
+
+  .dropdownOpen .dropdownCard:nth-child(n + 3) { animation-delay: 0.03s; }
+  .dropdownOpen .dropdownCard:nth-child(n + 5) { animation-delay: 0.06s; }
+  .dropdownOpen .dropdownCard:nth-child(n + 7) { animation-delay: 0.09s; }
+  .dropdownOpen .dropdownCard:nth-child(n + 9) { animation-delay: 0.12s; }
+  .dropdownOpen .dropdownCard:nth-child(n + 11) { animation-delay: 0.15s; }
+
+  .cardIcon {
+    transition: transform 0.28s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+
+  .dropdownCard:hover :is(.cardIcon, .cardFlag) {
+    transform: scale(1.08) rotate(-4deg);
+  }
+}
+
+@keyframes menuCardIn {
+  /* Opacity only: a card that also moves pushes past the menu's own scroll area,
+     and a scrollbar flashes in and out while the menu opens. */
+  from {
+    opacity: 0;
+  }
+}
+
+/* The tile under the pointer fills with its menu's own colour. The inline tint
+   set in site-header.tsx is why these need !important. */
+.dropdown .cardIcon,
+.dropdown .cardIcon svg {
+  transition-property: transform, background-color, color;
+  transition-duration: 0.2s;
+}
+
+.dropdown .dropdownCard:is(:hover, :focus-visible) .cardIcon {
+  background: var(--accent) !important;
+}
+
+.dropdown .dropdownCard:is(:hover, :focus-visible) .cardIcon svg {
+  color: #fff;
+}
+
+.dropdown .dropdownCard:is(:hover, :focus-visible) .cardTitle {
+  /* A shade darker than the tile: the green alone is too light for small text. */
+  color: color-mix(in srgb, var(--accent) 72%, #06070d);
+}
+
+/* =====================================================================
+   Glass. A web approximation of frosted glass: blurred backdrop, a lit top
+   edge and a soft sheen. The shell is clear; the rounded box is the pane.
+   The blur sits on ::before because a backdrop-filter on the box itself would
+   stop the menus inside it from blurring the page.
+   ===================================================================== */
+.headerWrap {
+  --pane: rgba(255, 255, 255, 0.62);
+  --pane-line: rgba(255, 255, 255, 0.75);
+  --pane-shade: rgba(13, 28, 74, 0.1);
+  --pane-text: var(--ink);
+  --pane-soft: #3b475c;
+  --pane-brand: var(--ds-brand);
+  --pane-lit: rgba(45, 91, 255, 0.12);
+}
+
+.onDark {
+  --pane: rgba(16, 24, 50, 0.44);
+  --pane-line: rgba(255, 255, 255, 0.2);
+  --pane-shade: rgba(0, 0, 0, 0.3);
+  --pane-text: #fff;
+  --pane-soft: #c3cde2;
+  --pane-brand: #8fabff;
+  --pane-lit: rgba(255, 255, 255, 0.16);
+}
+
+.headerWrap .navShell,
+.headerWrapScrolled .navShell {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.headerWrap .header,
+.headerWrapScrolled .header {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--pane-line);
+  border-radius: 18px;
+  background: none;
+  box-shadow:
+    0 0 0 1px var(--pane-shade),
+    0 18px 40px -22px rgba(8, 20, 60, 0.45);
+  color: var(--pane-text);
+  pointer-events: auto;
+  transition: min-height 0.32s ease, border-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+.header::before,
+.header::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 17px;
+  pointer-events: none;
+}
+
+.header::before {
+  background-color: var(--pane);
+  -webkit-backdrop-filter: blur(20px) saturate(1.8);
+  backdrop-filter: blur(20px) saturate(1.8);
+  transition: background-color 0.3s ease;
+}
+
+/* The light on the pane: a bright top edge and a sheen from the left. */
+.header::after {
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0) 26%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, 0.16)),
+    linear-gradient(rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 55%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.onDark .header::after {
+  opacity: 0.42;
+}
+
+/* The mark is a dark sphere; on dark glass it needs a light disc behind it. */
+.onDark .brandMark {
+  border-radius: 50%;
+  background: radial-gradient(circle, #f4f7ff 64%, rgba(244, 247, 255, 0) 68%);
+}
+
+.headerWrap .brandWordmark {
+  color: var(--pane-text);
+  transition: color 0.3s ease;
+}
+
+.headerWrap .brandWordAccent {
+  color: var(--pane-brand);
+  transition: color 0.3s ease;
+}
+
+.headerWrap .brandSubline {
+  color: var(--pane-soft);
+}
+
+.headerWrap .navItem {
+  opacity: 1;
+}
+
+.nav .navItem .triggerIcon {
+  color: var(--pane-soft) !important;
+}
+
+.nav .navItem:hover,
+.nav .navItem[aria-expanded="true"] {
+  background: var(--pane-lit);
+  color: var(--pane-text);
+}
+
+/* The current section: a lit chip. Its accent colour (inline) is too dim to
+   read through dark glass, so there it turns white. */
+.nav .navItemActive {
+  background: var(--pane-lit);
+}
+
+.onDark .nav .navItemActive {
+  color: #fff !important;
+}
+
+.onDark .headerSearchSlot {
+  --search-field: rgba(255, 255, 255, 0.12);
+  --search-line: rgba(255, 255, 255, 0.24);
+  --search-text: #fff;
+  --search-hint: #c3cde2;
+  --search-key: rgba(255, 255, 255, 0.12);
+}
+
+.headerSearchSlot {
+  --search-field: rgba(255, 255, 255, 0.6);
+  --search-line: rgba(20, 34, 74, 0.14);
+  --search-hint: #4d586c;
+  --search-key: rgba(255, 255, 255, 0.7);
+}
+
+/* Menus and the phone drawer are thicker glass: they carry small text. */
+.navShell .dropdown {
+  border-color: rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 40%),
+    rgba(248, 250, 255, 0.84);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 0 0 1px rgba(13, 28, 74, 0.08),
+    0 34px 70px -28px rgba(8, 20, 60, 0.5);
+  color: var(--ink);
+}
+
+.navShell .dropdown .cardDesc,
+.mobileDrawer .cardDesc {
+  color: #465166;
+}
+
+.navShell .dropdownCardMuted {
+  opacity: 1;
+}
+
+.navShell .dropdownTrailingLabel,
+.navShell .mobileUtility a {
+  color: #465166;
+}
+
+.navShell .mobileContactRow a {
+  color: var(--ds-brand-deep);
+}
+
+.navShell .mobileDrawer {
+  border-color: rgba(255, 255, 255, 0.8);
+  border-radius: 18px;
+  background: rgba(248, 250, 255, 0.9);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+  color: var(--ink);
+  pointer-events: auto;
+}
+
+@media (min-width: 1025px) {
+  .headerWrapScrolled .navShell {
+    padding-top: 6px;
+  }
+
+  .headerWrapScrolled .header {
+    min-height: 58px;
+  }
+}
+
+@media (min-width: 761px) and (max-width: 1279px) {
+  .onDark .menuToggle {
+    border-color: rgba(255, 255, 255, 0.24);
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+}
+
+/* Full width: the pane runs from one edge of the screen to the other, and the
+   logo and the quote button sit on the page's outer margins. */
+.headerWrap .navShell,
+.headerWrapScrolled .navShell {
+  padding: 0;
+}
+
+.headerWrap .header,
+.headerWrapScrolled .header {
+  width: 100%;
+  padding-inline: clamp(14px, 2.9vw, 56px);
+  border-width: 0 0 1px;
+  border-radius: 0;
+  box-shadow: 0 10px 30px rgba(8, 20, 60, 0.08);
+}
+
+.header::before,
+.header::after {
+  border-radius: 0;
+}
+
+.headerWrap .utilityInner {
+  width: 100%;
+  padding-inline: clamp(14px, 2.9vw, 56px);
+}
+
+@media (min-width: 1025px) {
+  .headerWrap .header,
+  .headerWrapScrolled .header {
+    min-height: 64px;
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1279px) {
+  .headerWrap .headerActions {
+    width: auto;
+    justify-self: end;
+  }
+
+  .headerWrap .brand {
+    width: auto;
+  }
+
+  /* An older rule hid both here while the full menu only starts at 1280px,
+     which left these widths with no menu at all. */
+  .headerWrap .menuToggle {
+    display: inline-flex;
+  }
+
+  .headerWrap .mobileDrawer {
+    display: block;
+  }
+}
+
+/* The smallest phones: the whole name fits beside the two buttons. */
+@media (max-width: 350px) {
+  .headerWrap .brand {
+    gap: 0;
+    padding-right: 0;
+  }
+
+  .headerWrap .brandMark {
+    margin-right: 6px;
+  }
+
+  .headerWrap .brandWordmark {
+    font-size: 15px;
+  }
+}
+
+/* No blur available, or see-through surfaces not wanted: plain panels. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .headerWrap { --pane: rgba(255, 255, 255, 0.97); }
+  .onDark { --pane: rgba(12, 18, 40, 0.96); }
+  .navShell .dropdown, .navShell .mobileDrawer { background: #fff; }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .headerWrap { --pane: #fff; }
+  .onDark { --pane: #0c1228; }
+  .header::before, .navShell .dropdown, .navShell .mobileDrawer {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .navShell .dropdown, .navShell .mobileDrawer { background: #fff; }
+}
+
+/* Country pictures in the Export menu, same slot as the icons. */
+.cardFlag {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-radius: 50%;
+  object-fit: cover;
+  transition: transform 0.2s ease;
+}
+
+.dropdown,
+.navTrigger {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* A short window: three columns, so the longest menus still fit unscrolled. */
+@media (min-width: 1280px) and (max-height: 760px) {
+  .dropdown {
+    width: 664px;
+  }
+
+  .dropdownGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.mobileDrawer {
+  scrollbar-gutter: stable;
+}
+
+/* How many products are on the buyer's quote list. */
+.ctaSlot {
+  position: relative;
+  display: inline-flex;
+}
+
+.ctaCount {
+  position: absolute;
+  top: -7px;
+  right: -5px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--ds-brand, #2d5bff);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  pointer-events: none;
 }

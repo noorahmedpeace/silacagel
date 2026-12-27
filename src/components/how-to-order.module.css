@@ -1,131 +1,75 @@
-.strip {
-  background: var(--surface-elevated, #f3f6fa);
-  border: 1px solid var(--glass-border, rgba(15, 40, 68, 0.12));
-  border-radius: 16px;
-  padding: clamp(18px, 3vw, 28px);
-  margin: 26px 0;
-}
-
-.title {
-  margin: 0 0 16px;
-  font-size: 1.05rem;
+.section {
+  background: var(--soft);
+  padding-block: clamp(72px, 7vw, 108px);
 }
 
 .steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
+  gap: clamp(28px, 4vw, 64px);
+  margin: clamp(34px, 4vw, 56px) 0 38px;
 }
 
-.step {
-  display: flex;
-  gap: 12px;
-  align-items: flex-start;
+.steps b {
+  display: block;
+  margin-bottom: 14px;
+  font: 800 clamp(3.4rem, 5vw, 5rem) / 1 var(--disp);
+  letter-spacing: -0.05em;
+  color: var(--blue);
 }
 
-.num {
-  flex: 0 0 auto;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-weight: 800;
-  font-size: 0.9rem;
-  color: #fff;
-  background: var(--industrial-blue, #1c4e80);
+.steps p {
+  max-width: 48ch;
+  margin-top: 8px;
+  color: var(--text);
 }
 
-.step h3 {
-  margin: 2px 0 4px;
-  font-size: 0.95rem;
-}
-
-.step p {
-  margin: 0;
-  font-size: 0.85rem;
-  color: var(--muted, #5b6572);
-}
-
-/* The one thing a ready-to-order buyer is reaching for: real buttons, not a
-   text link they scan past. Recordings showed dead clicks on the step text
-   above when the only action was a small inline link. */
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
   align-items: center;
-  margin: 20px 0 0;
-}
-
-.primary,
-.secondary,
-.tertiary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 44px;
-  padding: 0 20px;
-  /* Grouped rules like this one are why a name-based sweep missed three live
-     CTAs - "Request a Quote", "WhatsApp us" and "See indicative prices" all sat
-     at 10px while the rest of the site had moved to the shared shape. */
-  border-radius: var(--ds-cta-radius);
-  font-size: 0.92rem;
-  font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
-}
-
-.primary {
-  background: var(--industrial-blue, #1c4e80);
-  color: #fff;
-  box-shadow: 0 8px 20px -10px rgba(28, 78, 128, 0.7);
-}
-.primary:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 12px 26px -10px rgba(28, 78, 128, 0.85);
-}
-
-.secondary {
-  /* WhatsApp green is a light colour. White text on it measures 1.98:1 - the
-   * worst contrast on the site, on the button a ready buyer taps. Dark text on
-   * the same green is 9.73:1 and keeps the colour everyone recognises, which is
-   * the whole point of using WhatsApp green in the first place. */
-  background: #25d366;
-  color: var(--ds-text);
-}
-.secondary:hover {
-  transform: translateY(-1px);
-  background: #20c15c;
-}
-
-.tertiary {
-  background: transparent;
-  color: var(--industrial-blue, #1c4e80);
-  border: 1px solid var(--glass-border, rgba(15, 40, 68, 0.22));
-  font-weight: 600;
-}
-.tertiary:hover {
-  background: rgba(28, 78, 128, 0.06);
+  gap: 12px 22px;
 }
 
 .note {
-  margin: 12px 0 0;
-  font-size: 0.82rem;
-  color: var(--muted, #5b6572);
+  margin-top: 18px;
+  font-size: 0.98rem;
+  color: var(--mute);
+}
+
+@media (max-width: 1023px) {
+  .steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .steps li {
+    display: grid;
+    grid-template-columns: 72px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .steps b {
+    margin: 0;
+  }
+
+  .steps p {
+    max-width: 62ch;
+  }
 }
 
 @media (max-width: 760px) {
-  .steps {
-    grid-template-columns: 1fr;
+  .steps li {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 10px;
   }
-  .actions {
-    flex-direction: column;
-    align-items: stretch;
+
+  .steps b {
+    font-size: 2.6rem;
   }
-  .primary,
-  .secondary,
-  .tertiary {
-    width: 100%;
+
+  .actions > :not(:last-child) {
+    flex: 1 1 auto;
+    padding-inline: 18px;
   }
 }

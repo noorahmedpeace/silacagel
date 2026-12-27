@@ -29,7 +29,9 @@ export function businessInfo(): string {
     "DryGelWorld facts (always usable): silica gel & desiccant manufacturer/exporter in Karachi, since 1983. " +
     "ISO 9001:2015 certified for packaging and supply of silica desiccant (certificate 9101225); clay desiccant and PPE are sourced products. " +
     `Formats: silica gel sachets ${sachetSizeRange}, packs ${packSizeRange}, container strips ${stripSizeRange}, and loose bulk beads in 25 kg bags. ` +
-    "Delivery to 190+ countries (company figure, not independently audited), no minimum order quantity (printed private label excepted), FOB/CIF/EXW/DAP terms. " +
+    "Delivery to 190+ countries (company figure, not independently audited), no minimum order quantity (printed private label excepted). " +
+    "Delivery terms: every international order is quoted FOB Karachi. We cover the goods, export packing, transport to Karachi Port and export clearance; the buyer's forwarder arranges freight, insurance, import duty and clearance. " +
+    "Never offer CIF, CFR, EXW, DAP, DDP or door-to-door delivery abroad, even if a page in the context mentions them: say we work FOB Karachi. Orders inside Pakistan are quoted in PKR with pickup or road delivery. " +
     "Samples: 200-300 g of material free, courier charged to the buyer. " +
     "No online store, sold by quotation (RFQ); indicative prices at https://www.drygelworld.com/pricing; quotes usually within 1 hour in Karachi business hours, same day otherwise. " +
     `Contact: WhatsApp/phone ${phone}; sales ${email}; export export@drygelworld.com; quote page https://www.drygelworld.com/request-a-quote.`

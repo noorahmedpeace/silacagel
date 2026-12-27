@@ -44,12 +44,12 @@ export const exportMarkets: ExportMarket[] = [
     products: ["0.5g-20g sachets", "25g-500g carton packs", "1kg-5kg container strips", "Private-label cartons"],
     documents: ["ISO 9001:2015", "SDS", "COA", "DMF-free statement"],
     routeNote:
-      "Karachi-to-UAE routing is one of the clearest export stories for Pakistan-based desiccant supply because buyers can compare FOB Karachi, CIF UAE, and DAP UAE options early.",
+      "Karachi-to-UAE routing is one of the clearest export stories for Pakistan-based desiccant supply because the sailing is short and one FOB Karachi price is easy to compare.",
     rfqTip: "Send destination emirate, required format, quantity, and whether you need Arabic/English carton labeling.",
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Jebel Ali ~3-5 days.",
     currency: "Quoted in USD (AED on request)",
-    incoterms: ["FOB Karachi", "CIF Jebel Ali", "DAP UAE"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -81,7 +81,7 @@ export const exportMarkets: ExportMarket[] = [
     ],
     faqs: [
       { question: "What is the MOQ for silica gel to the UAE?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
-      { question: "Which Incoterms do you offer for UAE shipments?", answer: "FOB Karachi, CIF Jebel Ali, and DAP UAE are all available, so buyers can choose factory handover, freight-included delivery to port, or delivered terms based on their logistics setup." },
+      { question: "Which Incoterms do you offer for UAE shipments?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Jebel Ali, plus insurance, import duty and customs clearance." },
       { question: "How long is the lead time to the UAE?", answer: "Production usually takes 7-15 days after artwork and specification sign-off, and Karachi to Jebel Ali sea transit is roughly 3-5 days. Recurring programs can be scheduled in advance." },
       { question: "Do you supply Arabic/English carton labeling for the UAE?", answer: "Yes - private-label and bilingual carton labeling can be arranged. Share your label artwork and destination emirate with the RFQ." },
     ],
@@ -102,7 +102,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Jeddah/Dammam ~6-9 days.",
     currency: "Quoted in USD (SAR on request)",
-    incoterms: ["FOB Karachi", "CIF Jeddah", "CIF Dammam", "DAP Saudi Arabia"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -135,7 +135,7 @@ export const exportMarkets: ExportMarket[] = [
     faqs: [
       { question: "What is the MOQ for silica gel to Saudi Arabia?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "Which ports do you ship to in Saudi Arabia?", answer: "Common destinations are Jeddah Islamic Port and King Abdulaziz Port in Dammam, with onward routing to Riyadh and other cities via dry-port and forwarding partners." },
-      { question: "What Incoterms are available for Saudi orders?", answer: "FOB Karachi, CIF Jeddah, CIF Dammam, and DAP Saudi Arabia, so buyers can match terms to their freight and customs arrangements." },
+      { question: "What Incoterms are available for Saudi orders?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Jeddah Islamic Port, plus insurance, import duty and customs clearance." },
       { question: "Do you support recurring monthly supply to Saudi Arabia?", answer: "Yes - recurring distributor and industrial supply programs can be scheduled with a fixed spec, MOQ, and lead-time baseline so repeat orders only need volume and destination updates." },
     ],
   },
@@ -155,12 +155,12 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Hamad Port ~5-8 days.",
     currency: "Quoted in USD (QAR on request)",
-    incoterms: ["FOB Karachi", "CIF Hamad Port", "DAP Qatar"],
+    incoterms: ["FOB Karachi"],
     faqs: [
       { question: "What is the MOQ for silica gel to Qatar?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "Which port serves Qatar shipments?", answer: "Hamad Port is the main sea-freight destination, with air-cargo available for samples and urgent project requirements." },
       { question: "Can I get samples before ordering for a Qatar project?", answer: "Yes - sample packs can ship ahead of a bulk order so project and packaging teams can validate format and quality before committing." },
-      { question: "What Incoterms do you offer for Qatar?", answer: "FOB Karachi, CIF Hamad Port, and DAP Qatar, depending on whether you want factory handover, freight to port, or delivered terms." },
+      { question: "What Incoterms do you offer for Qatar?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Hamad Port, plus insurance, import duty and customs clearance." },
     ],
   },
   {
@@ -180,7 +180,7 @@ export const exportMarkets: ExportMarket[] = [
     leadTime:
       "Production 7-15 days after sign-off; typical sea transit Karachi → US East Coast ~30-40 days and West Coast ~28-38 days depending on carrier routing and transshipment.",
     currency: "Quoted in USD",
-    incoterms: ["FOB Karachi", "CIF US port", "DAP with buyer's forwarder"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode:
         "HTS 2811.22 (silicon dioxide); silica gel is commonly entered under 2811.22.10, confirm the statistical suffix with your customs broker",
@@ -222,7 +222,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Ho Chi Minh (Cat Lai / Cai Mep) or Hai Phong roughly 14-20 days (confirm the sailing with your forwarder).",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Ho Chi Minh", "CIF Hai Phong", "DAP Vietnam"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -244,7 +244,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "What is the MOQ for silica gel to Vietnam?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Vietnam?", answer: "Production is usually 7-15 days after artwork and specification sign-off. Sea transit from Karachi to Ho Chi Minh (Cat Lai or Cai Mep) or Hai Phong is roughly 14-20 days depending on the service and transhipment; confirm the sailing with your forwarder." },
       { question: "Which sachet sizes do Vietnamese footwear and garment exporters use?", answer: "Shoe boxes usually take 1g-5g sachets, garment polybags 0.5g-2g, and master cartons 10g-50g packs. Electronics packers often pair small sachets inside the retail box with 1kg-5kg container strips for the sea leg. Share carton volume and storage time and we will size the format." },
-      { question: "Which Incoterms do you offer for Vietnam orders?", answer: "EXW Karachi, FOB Karachi, CIF Ho Chi Minh or Hai Phong, and DAP Vietnam. Most Vietnamese importers with their own forwarder take FOB Karachi; CIF is available where you want freight included to port." },
+      { question: "Which Incoterms do you offer for Vietnam orders?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Cat Lai, plus insurance, import duty and customs clearance." },
       { question: "Do you supply SDS and COA for Vietnam customs and factory audits?", answer: "Yes. Every shipment ships with an SDS, batch COA, ISO 9001:2015 reference, and a DMF-free statement on request. Food-contact, FDA, and pharma GMP certifications are not currently held, so state the end use in the RFQ." },
     ],
   },
@@ -265,12 +265,12 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Novorossiysk or Saint Petersburg roughly 30-40 days (routing and sailing confirmed with your forwarder case by case).",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Novorossiysk", "CIF Saint Petersburg", "DAP Russia"],
+    incoterms: ["FOB Karachi"],
     faqs: [
       { question: "What is the MOQ for silica gel to Russia?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Russia?", answer: "Production is usually 7-15 days after sign-off. Sea transit from Karachi to Novorossiysk or Saint Petersburg is roughly 30-40 days depending on the service and transhipment. Routing is confirmed with the buyer's forwarder case by case." },
       { question: "Can you ship to Russia under current conditions?", answer: "Routing, carrier availability, and banking arrangements are confirmed case by case with the buyer's forwarder and bank before any order is accepted. Share the destination port, forwarder, and settlement method in the RFQ so feasibility can be checked early." },
-      { question: "Which Incoterms do you offer for Russia?", answer: "EXW Karachi, FOB Karachi, CIF Novorossiysk or Saint Petersburg, and DAP Russia are quoted in principle; the workable term depends on the route and forwarder confirmed for the specific shipment." },
+      { question: "Which Incoterms do you offer for Russia?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Saint Petersburg, plus insurance, import duty and customs clearance." },
       { question: "Which documents accompany Russian shipments?", answer: "Commercial invoice, packing list, bill of lading, and Certificate of Origin, plus SDS, batch COA, ISO 9001:2015 reference, and a DMF-free statement on request. State the required document language in the RFQ." },
     ],
   },
@@ -291,7 +291,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Chittagong roughly 7-12 days (confirm the sailing with your forwarder). Air samples reach Dhaka faster.",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Chittagong", "DAP Bangladesh"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -314,7 +314,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "How long does shipping take from Karachi to Chittagong?", answer: "Production is usually 7-15 days after sign-off, and sea transit from Karachi to Chittagong is roughly 7-12 days depending on the sailing; confirm with your forwarder. Samples can go by air to Dhaka before the bulk order." },
       { question: "Which sachet sizes do Bangladesh garment and leather exporters use?", answer: "Garment polybags usually take 0.5g-2g sachets, shoe boxes 2g-5g, and master cartons 10g-50g packs. Long-haul sea freight to Europe or North America is often paired with 1kg-5kg container strips. Share carton volume and route and we will size the format." },
       { question: "Do you supply a DMF-free statement for leather and footwear exports?", answer: "Yes. A DMF-free statement on manufacturer letterhead ships with the order on request, alongside SDS, batch COA, and the ISO 9001:2015 reference. Specify cobalt-free orange indicating gel for goods re-exported to the EU or UK." },
-      { question: "Which Incoterms do you offer for Bangladesh?", answer: "EXW Karachi, FOB Karachi, CIF Chittagong, and DAP Bangladesh. Most Bangladesh importers take CIF Chittagong and clear with their own C&F agent." },
+      { question: "Which Incoterms do you offer for Bangladesh?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Chittagong, plus insurance, import duty and customs clearance." },
     ],
   },
   {
@@ -334,7 +334,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Jakarta (Tanjung Priok) or Surabaya (Tanjung Perak) roughly 14-20 days (confirm the sailing with your forwarder).",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Jakarta", "CIF Surabaya", "DAP Indonesia"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -356,7 +356,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "What is the MOQ for silica gel to Indonesia?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Indonesia?", answer: "Production is usually 7-15 days after sign-off. Sea transit from Karachi to Tanjung Priok (Jakarta) or Tanjung Perak (Surabaya) is roughly 14-20 days depending on the service and transhipment; confirm with your forwarder." },
       { question: "Which format works best for humid Indonesian warehouses and sea legs?", answer: "Carton-level sachets (2g-50g) protect the goods inside each box, while 1kg-5kg container strips manage headspace humidity on the sea leg. Many Indonesian footwear and electronics packers use both. Share storage time and packaging material and we will recommend a combination." },
-      { question: "Which Incoterms do you offer for Indonesia?", answer: "EXW Karachi, FOB Karachi, CIF Jakarta or Surabaya, and DAP Indonesia. Buyers with their own forwarder usually take FOB Karachi; CIF is available where you want freight included to port." },
+      { question: "Which Incoterms do you offer for Indonesia?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Tanjung Priok, plus insurance, import duty and customs clearance." },
       { question: "Do you supply SDS and COA for Indonesian import clearance?", answer: "Yes. Every shipment ships with SDS, batch COA, ISO 9001:2015 reference, and a DMF-free statement on request. Food-contact, Halal, FDA, and pharma GMP certifications are not currently held, so state the end use in the RFQ." },
     ],
   },
@@ -378,7 +378,7 @@ export const exportMarkets: ExportMarket[] = [
     leadTime:
       "Production is normally planned 7-15 days after specification and artwork approval. Ocean transit and inland delivery are quoted against the selected Mexico port and current carrier schedule.",
     currency: "Export quotations issued in USD",
-    incoterms: ["FOB Karachi", "CIF Manzanillo", "CIF Veracruz", "DAP Mexico by quotation"],
+    incoterms: ["FOB Karachi"],
     procurementNotes: [
       {
         label: "Industrial demand",
@@ -432,7 +432,7 @@ export const exportMarkets: ExportMarket[] = [
       {
         question: "Which Mexico ports can be quoted?",
         answer:
-          "CIF planning can be prepared for Manzanillo, Lazaro Cardenas, Veracruz, or Altamira. The best route depends on the final state or inland delivery point, shipment volume, and current carrier schedule.",
+          "Orders are quoted FOB Karachi, and your forwarder books the sailing to Manzanillo, Lazaro Cardenas, Veracruz, or Altamira. The best route depends on the final state or inland delivery point, shipment volume, and current carrier schedule.",
       },
       {
         question: "Which documents are supplied with a Mexico shipment?",
@@ -463,7 +463,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Mersin or Istanbul (Ambarli) roughly 18-25 days (confirm the sailing with your forwarder).",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Mersin", "CIF Istanbul (Ambarli)", "DAP Turkey"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -485,7 +485,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "What is the MOQ for silica gel to Turkey?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Turkey?", answer: "Production is usually 7-15 days after sign-off. Sea transit from Karachi to Mersin or Istanbul (Ambarli) is roughly 18-25 days depending on the service and transhipment; confirm with your forwarder. Mersin usually suits southern and Anatolian textile hubs, Ambarli the Istanbul region." },
       { question: "Which sachet sizes do Turkish textile and leather exporters use?", answer: "Garment polybags usually take 0.5g-2g sachets, leather goods and shoe boxes 2g-5g, and master cartons 10g-50g packs. Machinery packers use 50g-500g industrial packs and 1kg-5kg container strips. Share carton volume and route and we will size the format." },
-      { question: "Which Incoterms do you offer for Turkey?", answer: "EXW Karachi, FOB Karachi, CIF Mersin or Istanbul (Ambarli), and DAP Turkey. Most Turkish importers take CIF and clear with their own customs broker." },
+      { question: "Which Incoterms do you offer for Turkey?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Istanbul, plus insurance, import duty and customs clearance." },
       { question: "Do you supply a DMF-free statement and cobalt-free gel for EU re-export?", answer: "Yes. A DMF-free statement on manufacturer letterhead ships with the order on request, and cobalt-free orange indicating gel is standard for EU-bound programs. REACH registration is not currently held, so raise that with the first RFQ if your customer requires it." },
     ],
   },
@@ -506,11 +506,11 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off. Transit is confirmed case by case because Pakistan-India cargo usually routes through a third-country hub; allow several weeks and confirm the practical route with your forwarder.",
     currency: "Quoted in USD",
-    incoterms: ["FOB Karachi", "CIF (subject to routing)", "DAP (subject to routing)"],
+    incoterms: ["FOB Karachi"],
     faqs: [
       { question: "Can DryGelWorld ship silica gel to India?", answer: "Yes, subject to the routing and documentation that apply to Pakistan-India trade at the time of order. Shipments usually move through a third-country hub, so the forwarder should confirm the practical route and paperwork before scheduling." },
       { question: "What is the MOQ for silica gel to India?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
-      { question: "How is silica gel from Pakistan priced for Indian buyers?", answer: "Quotes are in USD on FOB Karachi terms by default; CIF or DAP can be quoted once the routing is confirmed. Indian buyers typically compare against domestic supply, so send format, monthly volume, and documents for a like-for-like comparison." },
+      { question: "How is silica gel from Pakistan priced for Indian buyers?", answer: "Quotes are in USD on FOB Karachi terms. Indian buyers typically compare against domestic supply, so send format, monthly volume, and documents for a like-for-like comparison." },
       { question: "What documents ship with silica gel to India?", answer: "Commercial invoice, packing list, bill of lading, Certificate of Origin, and SDS on request, plus a batch COA and DMF-free statement where the application needs them. Check the live duty and IGST on ICEGATE before costing." },
     ],
     customs: {
@@ -547,7 +547,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Santos roughly 35-45 days (confirm the sailing and transhipment with your forwarder).",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Santos", "DAP Brazil"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "NCM 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -569,7 +569,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "What is the MOQ for silica gel to Brazil?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Santos?", answer: "Production is usually 7-15 days after sign-off, and sea transit from Karachi to Santos is roughly 35-45 days depending on the service and transhipment; confirm with your forwarder. Samples can go by air ahead of the bulk order." },
       { question: "Can you supply the SDS in Portuguese?", answer: "Yes. A Portuguese-language SDS can be supplied on request alongside the English SDS, together with batch COA, ISO 9001:2015 reference, and a DMF-free statement. State the language requirement and any Portuguese carton-label wording in the RFQ." },
-      { question: "Which Incoterms do you offer for Brazil?", answer: "EXW Karachi, FOB Karachi, CIF Santos, and DAP Brazil. Most Brazilian importers take FOB or CIF and clear with their own customs broker; confirm your RADAR registration and broker before ordering." },
+      { question: "Which Incoterms do you offer for Brazil?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Santos, plus insurance, import duty and customs clearance." },
       { question: "Which format suits long sea transit to Brazil?", answer: "For a 35-45 day voyage, pair carton-level sachets (5g-50g) with 1kg-5kg container strips to manage headspace humidity. Industrial packers protecting machinery or spare parts usually use 50g-500g packs and 25kg loose bulk." },
     ],
   },
@@ -590,7 +590,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Port Klang or Penang roughly 10-14 days (confirm the sailing with your forwarder).",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Port Klang", "CIF Penang", "DAP Malaysia"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -612,7 +612,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "What is the MOQ for silica gel to Malaysia?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Port Klang?", answer: "Production is usually 7-15 days after sign-off, and sea transit from Karachi to Port Klang or Penang is roughly 10-14 days depending on the sailing; confirm with your forwarder. Samples can go by air first." },
       { question: "Which sachet sizes do Malaysian electronics packagers use?", answer: "Component and PCB packaging usually takes 0.5g-2g sachets inside the moisture-barrier bag, 5g-10g in the retail box, and 25g-50g packs in master cartons. Port Klang importers protecting sea freight often add 1kg-5kg container strips." },
-      { question: "Which Incoterms do you offer for Malaysia?", answer: "EXW Karachi, FOB Karachi, CIF Port Klang or Penang, and DAP Malaysia. Most Malaysian importers with a forwarder take FOB Karachi; CIF is available where you want freight included to port." },
+      { question: "Which Incoterms do you offer for Malaysia?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Port Klang, plus insurance, import duty and customs clearance." },
       { question: "Do you send SDS and COA before sample dispatch?", answer: "Yes. SDS, a representative batch COA, and the ISO 9001:2015 reference can be shared before samples ship so your QA team can review them. A DMF-free statement is issued with the order on request." },
     ],
   },
@@ -633,12 +633,12 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off (stock formats often sooner); road delivery within Pakistan roughly 1-5 days depending on city.",
     currency: "Quoted in PKR",
-    incoterms: ["EXW Karachi", "Delivered within Pakistan"],
+    incoterms: ["Pickup in Karachi", "Delivered within Pakistan"],
     faqs: [
       { question: "What is the minimum order for silica gel in Pakistan?", answer: "Domestic orders are quoted by carton or by monthly volume rather than a fixed export MOQ. Trial cartons are available so you can test the gram size on your line before committing to repeat supply." },
       { question: "How quickly can you deliver within Pakistan?", answer: "Stock formats can often ship within days; custom or printed sachets take 7-15 days after artwork and specification sign-off. Road delivery from Karachi to Lahore, Faisalabad, Sialkot, or Islamabad is roughly 1-5 days, and factory pickup in Karachi is available." },
       { question: "Do you supply Pakistan exporters with documents for their own shipments?", answer: "Yes. Exporters packing garments, leather, surgical goods, rice, or textiles receive SDS, batch COA, ISO 9001:2015 reference, and a DMF-free statement on request so the desiccant is covered in their buyer file. Cobalt-free orange indicating gel is standard for EU and UK-bound cartons." },
-      { question: "Are prices quoted in PKR?", answer: "Yes, domestic supply is quoted in PKR on EXW Karachi or delivered-within-Pakistan terms. Exporters who prefer USD pricing for FOB Karachi programs can use the FOB Karachi page." },
+      { question: "Are prices quoted in PKR?", answer: "Yes, domestic supply is quoted in PKR, with factory pickup in Karachi or road delivery within Pakistan. Exporters who prefer USD pricing for FOB Karachi programs can use the FOB Karachi page." },
       { question: "Which sachet sizes do Pakistan garment and leather exporters use?", answer: "Garment polybags usually take 0.5g-2g sachets, shoe and leather-goods boxes 2g-5g, and master cartons 10g-50g packs. Textile and rice exporters shipping long sea legs often add 1kg-5kg container strips." },
     ],
   },
@@ -650,7 +650,7 @@ export const exportMarkets: ExportMarket[] = [
     description:
       "A focused buying page for importers who already manage freight and need clear FOB Karachi pricing inputs for silica gel sachets, bulk beads, and cargo strips.",
     buyerTypes: ["Buyer-nominated freight forwarders", "Bulk importers", "Trading companies", "Recurring distributor programs"],
-    ports: ["FOB Karachi", "Buyer forwarder handover", "CIF on request", "EXW on request"],
+    ports: ["FOB Karachi", "Buyer forwarder handover", "Karachi Port", "Port Qasim"],
     products: ["Sachets by gram size", "Bulk 25kg bags", "1kg-5kg container strips", "Custom cartons and pallet plans"],
     documents: ["ISO 9001:2015", "SDS", "COA", "DMF-free statement"],
     routeNote:
@@ -659,12 +659,12 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Cargo ready 7-15 days after artwork/spec sign-off; the buyer's forwarder collects at Karachi Port or Port Qasim on the agreed cargo-ready date.",
     currency: "Quoted in USD (local currency on request)",
-    incoterms: ["FOB Karachi", "FOB Port Qasim", "EXW Karachi factory"],
+    incoterms: ["FOB Karachi"],
     faqs: [
       { question: "What does an FOB Karachi price include?", answer: "FOB Karachi covers the product, export packing, inland transport to Karachi Port or Port Qasim, export clearance, and loading on board the vessel nominated by your forwarder. Ocean freight, insurance, and destination charges are for the buyer." },
       { question: "What is the MOQ on FOB Karachi terms?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "When is cargo ready for my forwarder?", answer: "Cargo is usually ready 7-15 days after artwork and specification sign-off. Share your forwarder's details and the target vessel cut-off in the RFQ so the cargo-ready date and booking align." },
-      { question: "Can you quote EXW or CIF instead of FOB?", answer: "Yes. EXW Karachi factory is available where the forwarder collects at the plant, and CIF to a named port can be quoted on request if you would rather have freight included." },
+      { question: "Do you quote terms other than FOB?", answer: "International orders are quoted FOB Karachi. We hand the goods over at Karachi Port or Port Qasim, cleared for export, and your forwarder arranges the freight and insurance from there." },
       { question: "Which documents come with an FOB Karachi shipment?", answer: "Commercial invoice, packing list, bill of lading, and Certificate of Origin, plus SDS, batch COA, ISO 9001:2015 reference, and a DMF-free statement on request. State any destination-specific document needs in the RFQ." },
     ],
   },
@@ -685,11 +685,11 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Felixstowe/Southampton roughly 25-30 days (confirm the sailing with your forwarder).",
     currency: "Quoted in USD (GBP on request)",
-    incoterms: ["FOB Karachi", "CIF Felixstowe", "CIF Southampton", "DAP UK"],
+    incoterms: ["FOB Karachi"],
     faqs: [
       { question: "What is the MOQ for silica gel to the UK?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to the UK?", answer: "Production is usually 7-15 days after sign-off, and sea transit from Karachi to Felixstowe or Southampton is roughly 25-30 days depending on the sailing and transhipment. Air freight is possible for trial quantities." },
-      { question: "Which Incoterms do you offer for UK orders?", answer: "FOB Karachi, CIF Felixstowe or Southampton, and DAP UK. Most UK distributors take CIF and clear with their own broker; DAP is available where the buyer wants delivered pricing." },
+      { question: "Which Incoterms do you offer for UK orders?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Felixstowe, plus insurance, import duty and customs clearance." },
       { question: "Is DryGelWorld silica gel REACH registered for the UK?", answer: "REACH registration is not currently held by DryGelWorld and is confirmed against the buyer's compliance program before commercial terms. SDS, COA, ISO 9001:2015 reference, and a DMF-free statement are supplied. Specify cobalt-free orange indicating gel for UK-bound orders." },
       { question: "Can UK importers claim a reduced duty on silica gel from Pakistan?", answer: "Pakistan is covered by the UK Developing Countries Trading Scheme, which may reduce the rate on commodity code 2811 22 00. Check the live rate on the UK Integrated Online Tariff and ask for a Certificate of Origin with the shipment." },
     ],
@@ -737,7 +737,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Hamburg/Bremerhaven roughly 24-30 days (confirm with your forwarder).",
     currency: "Quoted in USD (EUR on request)",
-    incoterms: ["FOB Karachi", "CIF Hamburg", "CIF Bremerhaven", "DAP Germany"],
+    incoterms: ["FOB Karachi"],
     faqs: [
       { question: "What is the MOQ for silica gel to Germany?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Hamburg?", answer: "Production is usually 7-15 days after artwork and specification sign-off; Karachi to Hamburg or Bremerhaven sea transit is roughly 24-30 days depending on the service and transhipment." },
@@ -783,7 +783,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after artwork/spec sign-off; sea transit Karachi → Vancouver roughly 30-40 days and → Montreal (serving Toronto by rail/road) roughly 30-38 days (confirm the sailing with your forwarder).",
     currency: "Quoted in USD (CAD on request)",
-    incoterms: ["EXW Karachi", "FOB Karachi", "CIF Vancouver", "CIF Montreal", "DAP Canada"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -806,7 +806,7 @@ export const exportMarkets: ExportMarket[] = [
       { question: "How long does shipping take from Karachi to Canada?", answer: "Production is usually 7-15 days after sign-off. Sea transit from Karachi to Vancouver is roughly 30-40 days and to Montreal roughly 30-38 days, with Toronto served onward by rail or road; confirm the sailing with your forwarder." },
       { question: "Does CUSMA apply to silica gel from Pakistan?", answer: "No. CUSMA/USMCA covers goods originating in Canada, the US, and Mexico, so it does not apply to Pakistan-origin desiccant. Check the CBSA Customs Tariff for the treatment that applies to Pakistan and request a Certificate of Origin with the shipment." },
       { question: "Can you supply bilingual English/French labels for Canada?", answer: "Yes. Bilingual EN/FR carton and pack labeling can be arranged for retail-facing or Quebec-bound programs. Share your label artwork and province with the RFQ." },
-      { question: "Which Incoterms do you offer for Canadian orders?", answer: "EXW Karachi, FOB Karachi, CIF Vancouver or Montreal, and DAP Canada. Most Canadian distributors take CIF and clear with their own broker; DAP is available where you want delivered pricing." },
+      { question: "Which Incoterms do you offer for Canadian orders?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Vancouver, plus insurance, import duty and customs clearance." },
     ],
   },
   {
@@ -826,7 +826,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Sydney/Melbourne roughly 28-35 days and to Fremantle roughly 20-25 days (confirm with your forwarder).",
     currency: "Quoted in USD (AUD on request)",
-    incoterms: ["FOB Karachi", "CIF Sydney", "CIF Melbourne", "CIF Fremantle", "DAP Australia"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "HS 2811.22 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -846,7 +846,7 @@ export const exportMarkets: ExportMarket[] = [
     faqs: [
       { question: "What is the MOQ for silica gel to Australia?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Australia?", answer: "Production is usually 7-15 days after sign-off. Sea transit is roughly 28-35 days to Sydney or Melbourne and about 20-25 days to Fremantle, depending on the service and transhipment." },
-      { question: "Which Incoterms do you offer for Australian orders?", answer: "FOB Karachi, CIF Sydney, Melbourne, or Fremantle, and DAP Australia. Most importers take CIF and clear with their own broker." },
+      { question: "Which Incoterms do you offer for Australian orders?", answer: "FOB Karachi. The price covers the goods, export packing, transport to Karachi Port and Pakistan export clearance. Your forwarder arranges the sea freight to Sydney, plus insurance, import duty and customs clearance." },
       { question: "What biosecurity requirements apply to silica gel packaging?", answer: "Silica gel itself is inert, but Australian biosecurity inspects the packaging: pallets must be ISPM 15 treated and cartons clean and dry. Clean documentation, SDS, and COA reduce the chance of a hold at port." },
     ],
   },
@@ -867,7 +867,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Le Havre roughly 24-30 days and → Marseille-Fos roughly 18-24 days (confirm with your forwarder).",
     currency: "Quoted in USD (EUR on request)",
-    incoterms: ["FOB Karachi", "CIF Le Havre", "CIF Marseille-Fos", "DAP France"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "CN 2811 22 00 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -913,9 +913,9 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Mombasa / Dar es Salaam roughly 10-16 days, → Durban roughly 16-24 days, → Lagos / Tema roughly 30-40 days, → Port Said roughly 12-18 days (confirm with your forwarder).",
     currency: "Quoted in USD",
-    incoterms: ["FOB Karachi", "CIF Mombasa", "CIF Durban", "CIF Lagos", "CIF Port Said", "DAP (selected destinations)"],
+    incoterms: ["FOB Karachi"],
     faqs: [
-      { question: "Which African countries does DryGelWorld ship silica gel to?", answer: "Any country reachable by sea from Karachi. The most common destinations are Kenya, Tanzania, South Africa, Nigeria, Ghana, and Egypt, routed through Mombasa, Dar es Salaam, Durban, Lagos, Tema, and Port Said. Inland delivery on DAP terms is quoted case by case." },
+      { question: "Which African countries does DryGelWorld ship silica gel to?", answer: "Any country reachable by sea from Karachi. The most common destinations are Kenya, Tanzania, South Africa, Nigeria, Ghana, and Egypt, routed through Mombasa, Dar es Salaam, Durban, Lagos, Tema, and Port Said. Orders are quoted FOB Karachi, and your forwarder arranges the sea freight and inland delivery." },
       { question: "What is the MOQ for silica gel to Africa?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to East Africa?", answer: "Production is usually 7-15 days after sign-off. Sea transit from Karachi to Mombasa or Dar es Salaam is roughly 10-16 days, making East Africa one of the shortest export routes DryGelWorld serves. Durban is roughly 16-24 days and West Africa 30-40 days." },
       { question: "Do you handle SONCAP, PVoC, or other conformity programs?", answer: "DryGelWorld supplies the SDS, COA, ISO 9001:2015 reference, Certificate of Origin, and product specifications that inspection agencies request. Registration with the program itself is done by the importer of record; confirm whether HS 2811.22 desiccant falls under your country's program before dispatch." },
@@ -939,7 +939,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit Karachi → Rotterdam/Antwerp/Hamburg/Le Havre roughly 24-32 days depending on port and service.",
     currency: "Quoted in USD (EUR on request)",
-    incoterms: ["FOB Karachi", "CIF Rotterdam", "CIF Antwerp", "CIF Hamburg", "CIF Le Havre", "DAP EU"],
+    incoterms: ["FOB Karachi"],
     customs: {
       hsCode: "CN 2811 22 00 (silicon dioxide), silica gel desiccant",
       dutyNote:
@@ -961,7 +961,7 @@ export const exportMarkets: ExportMarket[] = [
       ],
     },
     faqs: [
-      { question: "Which European ports do you ship silica gel to?", answer: "Rotterdam, Antwerp, Hamburg, Bremerhaven, Le Havre, Marseille-Fos, and Felixstowe are the usual discharge ports; inland delivery on DAP terms can be quoted to any EU destination." },
+      { question: "Which European ports do you ship silica gel to?", answer: "Rotterdam, Antwerp, Hamburg, Bremerhaven, Le Havre, Marseille-Fos, and Felixstowe are the usual discharge ports. Orders are quoted FOB Karachi, and your forwarder arranges the freight and inland delivery." },
       { question: "What is the MOQ for silica gel to Europe?", answer: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
       { question: "How long does shipping take from Karachi to Europe?", answer: "Production is usually 7-15 days after sign-off; sea transit from Karachi to the main North Sea and Channel ports is roughly 24-32 days depending on port and service." },
       { question: "Is silica gel from Pakistan duty-free in the EU?", answer: "Pakistan holds EU GSP+ status, which zero-rates many chemical lines including CN 2811 22 00 subject to origin rules. Verify in TARIC and request a REX statement of origin with the shipment." },
@@ -994,7 +994,7 @@ export const exportMarkets: ExportMarket[] = [
     moq: "No minimum order quantity. Trial and sample quantities are supplied in every format, and the rate improves with volume.",
     leadTime: "Production 7-15 days after sign-off; sea transit via Singapore/Malaysia transshipment, confirmed per booking.",
     currency: "Quoted in USD (PHP guidance on request)",
-    incoterms: ["FOB Karachi", "CIF Manila", "CIF Cebu", "DAP Philippines"],
+    incoterms: ["FOB Karachi"],
     procurementNotes: [
       {
         label: "Climate",

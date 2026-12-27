@@ -21,6 +21,10 @@ const ROUTE_FACTORS = [
   { label: "1.4 - Tropical Oceanic Maritime Route", value: 1.4 },
 ];
 
+function plural(count: number, word: string) {
+  return `${count} ${word}${count === 1 ? "" : "s"}`;
+}
+
 export function DinUnitCalculator() {
   const surfaceId = useId();
   const volumeId = useId();
@@ -109,12 +113,12 @@ export function DinUnitCalculator() {
     return [
       {
         name: "500g Desiccant Bag",
-        count: `${Math.ceil(calculation.totalDesiccantGrams / 500)} bags`,
+        count: plural(Math.ceil(calculation.totalDesiccantGrams / 500), "bag"),
         desc: "Heavy industrial export crate protection",
       },
       {
         name: "1kg Master Desiccant Strip",
-        count: `${Math.ceil(calculation.totalDesiccantGrams / 1000)} units`,
+        count: plural(Math.ceil(calculation.totalDesiccantGrams / 1000), "unit"),
         desc: "High-absorption pallet / barrier enclosure pack",
       },
     ];
@@ -130,7 +134,7 @@ export function DinUnitCalculator() {
 
   const waMessage = calculation
     ? encodeURIComponent(
-        `Hello DryGelWorld, I sized my export packaging using the DIN 55473 Calculator:\n• Required Units: ${calculation.roundedUnits} DIN Units (exact: ${calculation.dinUnits} U)\n• Total Desiccant Weight: ${calculation.totalDesiccantGrams}g (${desiccantType})\n• Transit Duration: ${transitDays} days\n• Barrier Area: ${surfaceArea} m²\nPlease provide a formal FOB Karachi / CIF quotation.`,
+        `Hello DryGelWorld, I sized my export packaging using the DIN 55473 Calculator:\n• Required Units: ${calculation.roundedUnits} DIN Units (exact: ${calculation.dinUnits} U)\n• Total Desiccant Weight: ${calculation.totalDesiccantGrams}g (${desiccantType})\n• Transit Duration: ${transitDays} days\n• Barrier Area: ${surfaceArea} m²\nPlease provide a formal FOB Karachi quotation.`,
       )
     : "";
 

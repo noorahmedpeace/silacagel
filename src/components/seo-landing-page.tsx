@@ -1,17 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { Check } from "lucide-react";
+import base from "@/components/catalog/base.module.css";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
 import { EvidencePack } from "@/components/evidence-pack";
+import { productSpecJsonLd } from "@/components/product-spec-table";
 import { QuoteForm } from "@/components/quote-form";
-import { ProductSpecTable } from "@/components/product-spec-table";
+import { DataTable } from "@/components/site/data-table";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
 import { StickyQuoteBar } from "@/components/sticky-quote-bar";
-import { getLandingSpec } from "@/lib/product-spec";
+import { RevealRoot } from "@/components/ui/reveal-root";
+import { SplitWords } from "@/components/ui/split-words";
+import { hasSizeStage, SizeStage } from "@/components/site/size-stage";
+import { sceneFor } from "@/lib/page-scenes";
+import { formatPkr } from "@/lib/pakistan-price-table";
+import { displayPhone, phoneHref, priceGroups, whatsappNumber } from "@/lib/product-data";
+import { getLandingSpec, SPEC_BRAND, SPEC_LABELS } from "@/lib/product-spec";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
 import { getLandingSeoImage } from "@/lib/seo-images";
-import { displayPhone, phoneHref, whatsappNumber } from "@/lib/product-data";
-import { MobileQuoteBand } from "./mobile-quote-band";
 import { landingPageJsonLd, type SeoLandingPage as SeoLandingPageData } from "@/lib/seo-landing-pages";
-import styles from "./seo-landing-page.module.css";
+
+// Read from the published price list, never typed by hand.
+const lowestPacketRate = Math.min(...priceGroups.flatMap((group) => group.items.map((item) => item.unitPrice)));
 
 type SeoLandingPageProps = {
   page: SeoLandingPageData;
@@ -42,11 +54,30 @@ function buyerFacingIntent(intent: string | undefined) {
   return INTERNAL_NOTE.test(intent.trim()) ? null : intent;
 }
 
+/** Long openings keep their first sentences in the hero; the rest leads the
+ *  next section, so the first screen says one thing. */
+function splitLead(lead: string): [string, string] {
+  if (lead.split(/\s+/).length <= 40) return [lead, ""];
+  const sentences = lead.match(/\S[\s\S]*?(?:[.?!]+(?=\s|$)\s*|$)/g) ?? [lead];
+  let hero = "";
+  while (sentences.length > 1 && (!hero || (hero + sentences[0]).split(/\s+/).length <= 40)) {
+    hero += sentences.shift();
+  }
+  return hero ? [hero.trim(), sentences.join("").trim()] : [lead, ""];
+}
+
+/** A closed row's one-line answer, and what is left to say once it is open. */
+function splitIntro(intro: string): [string, string] {
+  const at = intro.search(/[.?!]\s+[A-Z]/);
+  return at > 40 ? [intro.slice(0, at + 1), intro.slice(at + 1).trim()] : [intro, ""];
+}
+
 export function SeoLandingPage({ page }: SeoLandingPageProps) {
   const heroImage = getLandingSeoImage(page);
   // A page that declares its photo's aspect ratio is asking for the picture to
   // be shown whole rather than cropped into the shared 16:11 frame.
   const photoIsWhole = Boolean(page.heroImage?.aspect);
+  const [lead, leadRest] = splitLead(page.lead);
   const landingSpec = getLandingSpec(page.slug);
   const breadcrumbItems = [
     { name: "Home", href: "/" },
@@ -71,394 +102,309 @@ export function SeoLandingPage({ page }: SeoLandingPageProps) {
     ? "#quote-form"
     : `/request-a-quote?product=${encodeURIComponent(page.kicker || page.title)}`;
 
+  // The buy page had two links on the whole site, so Google never chose it for
+  // "where to buy silica gel". Every silica gel page now names it once.
+  const relatedLinks =
+    page.slug === "buy-silica-gel" ||
+    !page.slug.includes("silica-gel") ||
+    page.relatedLinks.some((link) => link.href === "/buy-silica-gel")
+      ? page.relatedLinks
+      : [...page.relatedLinks, { label: "Where to buy silica gel", href: "/buy-silica-gel" }];
+
+  const specs = splitIntro(page.specsIntro);
+  const buying = splitIntro(page.buyingIntro);
+  const guide = page.buyerGuide ? splitIntro(page.buyerGuide.intro) : null;
+  const sizes = page.sizeGuide ? splitIntro(page.sizeGuide.intro) : null;
+  const versus = page.comparison ? splitIntro(page.comparison.intro) : null;
+  const specSheet: [string, string][] = landingSpec
+    ? [
+        ["Brand", SPEC_BRAND],
+        ["Product name", landingSpec.name],
+        ...SPEC_LABELS.map(({ key, label }): [string, string] => [label, landingSpec.spec[key]]),
+      ]
+    : [];
+
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <div className={styles.heroCopy}>
-          <Breadcrumbs items={breadcrumbItems} />
-          <span className={styles.kicker}>{page.kicker}</span>
-          <h1>{page.h1}</h1>
-          <p className={styles.lead}>{page.lead}</p>
-          {intent ? <p className={styles.intent}>{intent}</p> : null}
-        {/* Mobile only, and INSIDE the hero on purpose. Clarity: phones scroll
-            an average of 26% of the page - and the hero alone is ~1400px tall
-            on a 375px screen, so a band placed after it would have landed at
-            y=1406, twice below the fold. Sitting between the hero copy and the
-            proof panel puts the price and the WhatsApp channel in the first
-            screen, which was the whole point. Desktop never renders it. */}
-        <MobileQuoteBand
-          showPkrFrom={isLocalBuyerPage}
-          showUsdBands={
-            /silica|sachet|packet|desiccant-bag|bulk|container-desiccant|cargo|moisture-absorber/i.test(page.slug) &&
-            !/clay|calcium|indicator|hair|glove|beard|ppe|nitrile/i.test(page.slug)
-          }
-          quoteHref={rfqHref}
-          subject={page.h1}
-        />
-          <div className={styles.actions}>
-            {/* Paid traffic lands here and bounces if the CTA sends it off-page.
-                When this page carries its own quote form, keep the buyer on it. */}
-            <Link className={styles.primaryCta} href={rfqHref}>
+    <RevealRoot className={base.shell} blocks>
+      <main>
+        <PageHero
+          crumbs={breadcrumbItems}
+          title={page.h1}
+          lead={lead}
+          scene={sceneFor(page.slug)}
+          stage={hasSizeStage(page.slug) ? <SizeStage slug={page.slug} /> : undefined}
+        >
+          <div className={heroStyles.actions}>
+            {/* Paid traffic lands here and bounces if the button sends it off
+                the page, so it goes to the page's own form when it has one. */}
+            <Link className={`${base.button} ${base.primary}`} href={rfqHref}>
               {page.primaryCta}
             </Link>
-            <Link className={styles.secondaryCta} href={page.secondaryHref}>
-              {page.secondaryCta}
-            </Link>
+            <a
+              className={`${base.button} ${base.ghost}`}
+              href={isLocalBuyerPage ? localWhatsAppHref : whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics="whatsapp_click"
+            >
+              {isLocalBuyerPage ? "WhatsApp PKR Quote" : "WhatsApp quote"}
+            </a>
+          </div>
+          <p className={heroStyles.note}>
             {isLocalBuyerPage ? (
               <>
-                <a className={styles.secondaryCta} href={`tel:${phoneHref}`}>
-                  Call {displayPhone}
-                </a>
-                {/* Hidden on phones: the mobile band above already carries
-                    WhatsApp, and six CTAs in one hero is decision fatigue, not
-                    conversion. Desktop keeps it - there is no band there. */}
-                <a
-                  className={`${styles.secondaryCta} ${styles.hideOnMobile}`}
-                  href={localWhatsAppHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  WhatsApp PKR Quote
-                </a>
+                Packets from {formatPkr(lowestPacketRate)} a piece. Call <a href={`tel:${phoneHref}`}>{displayPhone}</a> or{" "}
+                <Link href="/products">see all products</Link>
               </>
-            ) : null}
-          </div>
-        </div>
-
-
-        <aside className={styles.proofPanel} aria-label="Procurement proof points">
-          {/* Two treatments, chosen by whether the page declared its photo's
-              shape. Pages that did (the Pakistan city pages) get the picture
-              whole, at its own ratio, with the caption reading underneath:
-              their photos put the product and the sign in the lower half,
-              exactly where a caption band would fall. Every other landing page
-              keeps the original 16:11 frame with the caption over the image. */}
-          <div
-            className={styles.visualCard}
-            style={photoIsWhole ? { aspectRatio: page.heroImage?.aspect } : undefined}
-          >
-            <Image
-              src={heroImage.src}
-              alt={heroImage.alt}
-              title={heroImage.title}
-              fill
-              className={styles.visualImage}
-              sizes="(max-width: 1080px) 100vw, 38vw"
-              priority
-            />
-            {photoIsWhole ? null : (
+            ) : (
               <>
-                <div className={styles.visualScrim} />
-                <div className={styles.visualCaption}>
-                  <p>{heroImage.caption}</p>
-                  <div>
-                    {(page.heroImage?.chips ?? []).map((chip) => (
-                      <span key={chip}>{chip}</span>
-                    ))}
-                  </div>
-                </div>
+                <Link href={page.secondaryHref}>{page.secondaryCta}</Link> or{" "}
+                <Link href="/pricing">see the price list</Link>
               </>
             )}
-          </div>
-          {photoIsWhole ? (
-            <div className={styles.visualCaptionBelow}>
-              <p>{heroImage.caption}</p>
-              <div>
-                {(page.heroImage?.chips ?? []).map((chip) => (
-                  <span key={chip}>{chip}</span>
-                ))}
-              </div>
-            </div>
-          ) : null}
-          <div>
-            <span className={styles.kicker}>Buyer proof</span>
-            <h2>Quote-ready details buyers check before contacting a supplier.</h2>
-          </div>
-          <div className={styles.proofGrid}>
+          </p>
+        </PageHero>
+
+        <section className={kit.white}>
+          <h2 className={base.srOnly}>Quote-ready details buyers check before contacting a supplier.</h2>
+          <ul className={`${base.wrap} ${kit.facts}`}>
             {page.proofPoints.map((point) => (
-              <div className={styles.proofItem} key={point}>{point}</div>
+              <li key={point}>
+                <Check aria-hidden="true" strokeWidth={2.6} />
+                {point}
+              </li>
             ))}
-          </div>
-        </aside>
-      </section>
+          </ul>
+        </section>
 
-      {/* Price table first: these pages are what Google shows for "price"
-          searches, and the figures used to sit only on /pricing. */}
-      {page.priceTable ? (
-        <section className={styles.section} id="price-list" aria-labelledby="price-list-title">
-          <div className={styles.sectionHead}>
-            <h2 id="price-list-title">{page.priceTable.title}</h2>
-            <p>{page.priceTable.intro}</p>
-          </div>
-          <div className={styles.comparisonTable}>
-            <div className={styles.comparisonHeader}>
-              <strong>Size and format</strong>
-              {page.priceTable.columns.map((column) => (
-                <strong key={column}>{column}</strong>
-              ))}
-            </div>
-            {page.priceTable.rows.map((row) => (
-              <div className={styles.comparisonRow} key={row.label}>
-                <strong>{row.label}</strong>
-                {row.values.map((value, index) => (
-                  <span key={`${row.label}-${index}`} data-label={page.priceTable?.columns[index]}>
-                    {value}
-                  </span>
-                ))}
+        {/* Price table first: these pages are what Google shows for "price"
+            searches, and the figures used to sit only on /pricing. */}
+        {page.priceTable ? (
+          <section className={kit.section} id="price-list" aria-labelledby="price-list-title">
+            <div className={base.wrap}>
+              <div className={kit.head}>
+                <h2 id="price-list-title" data-reveal>
+                  <SplitWords text={page.priceTable.title} styles={base} />
+                </h2>
+                <p className={base.lead}>{page.priceTable.intro}</p>
               </div>
-            ))}
-          </div>
-          <p className={styles.priceBasis}>
-            {page.priceTable.basis}{" "}
-            <Link href="/pricing">Full price list with USD export rates</Link>
-            {" · "}
-            <a href={isLocalBuyerPage ? localWhatsAppHref : whatsappHref} target="_blank" rel="noopener noreferrer">
-              Get today&apos;s rate on WhatsApp
-            </a>
-          </p>
-        </section>
-      ) : null}
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>{page.fitTitle}</h2>
-          {/* Was: "This page is structured for international procurement
-              intent: product fit, quote inputs, documents..." — describing the
-              page's own SEO construction to the buyer reading it. Say what
-              they get instead. */}
-          <p>
-            Product fit, the details we need to quote, the documents that ship with an order, and
-            how to place one.
-          </p>
-        </div>
-        <div className={styles.cardGrid}>
-          {page.fitItems.map((item) => (
-            <article className={styles.card} key={item.title}>
-              <span>{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>{page.specsTitle}</h2>
-          <p>{page.specsIntro}</p>
-        </div>
-        <div className={styles.specTable}>
-          {page.specs.map((row) => (
-            <div className={styles.specRow} key={row.label}>
-              <strong>{row.label}</strong>
-              <span>{row.value}</span>
+              <DataTable first="Size and format" columns={page.priceTable.columns} rows={page.priceTable.rows} limit={8} />
+              <p className={kit.tableNote}>
+                {page.priceTable.basis} <Link href="/pricing">Full price list with USD export rates</Link> or{" "}
+                <a href={isLocalBuyerPage ? localWhatsAppHref : whatsappHref} target="_blank" rel="noopener noreferrer">
+                  get today&apos;s rate on WhatsApp
+                </a>
+                .
+              </p>
             </div>
-          ))}
-        </div>
-      </section>
+          </section>
+        ) : null}
 
-      {page.buyerGuide ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{page.buyerGuide.title}</h2>
-            <p>{page.buyerGuide.intro}</p>
-          </div>
-          <div className={styles.buyerGuideGrid}>
-            {page.buyerGuide.sections.map((section) => (
-              <article className={styles.buyerGuideCard} key={section.title}>
-                <span>{section.label}</span>
-                <h3>{section.title}</h3>
-                <p>{section.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {page.contentBlock ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{page.contentBlock.heading}</h2>
-            <p>
-              {page.contentBlock.parts.map((part, index) =>
-                "href" in part ? (
-                  <Link href={part.href} key={`${index}-${part.href}`}>
-                    {part.label}
-                  </Link>
-                ) : (
-                  <span key={`${index}-text`}>{part.text}</span>
-                ),
-              )}
-            </p>
-          </div>
-        </section>
-      ) : null}
-
-      {page.sizeGuide ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{page.sizeGuide.title}</h2>
-            <p>{page.sizeGuide.intro}</p>
-          </div>
-          <div className={styles.sizeGuideGrid}>
-            {page.sizeGuide.rows.map((row) => (
-              <article className={styles.sizeGuideCard} key={row.size}>
-                <span>{row.size}</span>
-                <h3>{row.bestFor}</h3>
-                <p>{row.buyerNote}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      {page.comparison ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{page.comparison.title}</h2>
-            <p>{page.comparison.intro}</p>
-          </div>
-          <div className={styles.comparisonTable}>
-            <div className={styles.comparisonHeader}>
-              <strong>{page.comparison.firstColumnLabel ?? "Buyer question"}</strong>
-              {page.comparison.columns.map((column) => (
-                <strong key={column}>{column}</strong>
-              ))}
+        <section className={kit.section}>
+          <div className={`${base.wrap} ${kit.split}`}>
+            <figure>
+              <div className={kit.photo} style={photoIsWhole ? { aspectRatio: page.heroImage?.aspect } : undefined}>
+                <Image
+                  src={heroImage.src}
+                  alt={heroImage.alt}
+                  title={heroImage.title}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                />
+              </div>
+              <figcaption className={kit.caption}>{heroImage.caption}</figcaption>
+            </figure>
+            <div>
+              <h2 data-reveal>
+                <SplitWords text={page.fitTitle} styles={base} />
+              </h2>
+              {leadRest || intent ? <p className={base.lead}>{leadRest || intent}</p> : null}
+              <ul className={kit.points}>
+                {page.fitItems.map((item) => (
+                  <li key={item.title}>
+                    <h3>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
-            {page.comparison.rows.map((row, rowIndex) => (
-              <div className={styles.comparisonRow} key={`${row.label}-${rowIndex}`}>
-                <strong>{row.label}</strong>
-                {row.values.map((value, index) => (
-                  // data-label prints the column name beside each value on
-                  // phones, where the header row is hidden and cells stack.
-                  <span key={`${rowIndex}-${index}`} data-label={page.comparison?.columns[index]}>
-                    {value.startsWith("/") ? (
-                      <Link href={value}>Open {page.comparison?.columns[index]} page</Link>
-                    ) : (
-                      value
+          </div>
+        </section>
+
+        <section className={kit.section}>
+          <div className={`${base.wrap} ${kit.beside}`}>
+            <aside className={kit.offer}>
+              <h2>Send a cleaner RFQ and get a faster export response.</h2>
+              <p>Include the format, quantity, destination, private-label needs and the documents you want.</p>
+              <div>
+                <Link className={`${base.button} ${base.primary}`} href={rfqHref}>
+                  {page.primaryCta}
+                </Link>
+                <a className={`${base.button} ${base.ghost}`} href={`tel:${phoneHref}`}>
+                  Call {displayPhone}
+                </a>
+              </div>
+            </aside>
+            <DetailRows>
+              <DetailRow title={page.specsTitle} answer={specs[0]}>
+                {specs[1] ? <p>{specs[1]}</p> : null}
+                <dl className={kit.facetList}>
+                  {page.specs.map((row) => (
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </DetailRow>
+
+              {page.sizeGuide && sizes ? (
+                <DetailRow title={page.sizeGuide.title} answer={sizes[0]}>
+                  {sizes[1] ? <p>{sizes[1]}</p> : null}
+                  <div className={kit.blocks}>
+                    {page.sizeGuide.rows.map((row) => (
+                      <div key={row.size}>
+                        <h3>
+                          {row.size}: {row.bestFor}
+                        </h3>
+                        <p>{row.buyerNote}</p>
+                      </div>
+                    ))}
+                  </div>
+                </DetailRow>
+              ) : null}
+
+              {page.buyerGuide && guide ? (
+                <DetailRow title={page.buyerGuide.title} answer={guide[0]}>
+                  {guide[1] ? <p>{guide[1]}</p> : null}
+                  <div className={kit.blocks}>
+                    {page.buyerGuide.sections.map((section) => (
+                      <div key={section.title}>
+                        <h3>{section.title}</h3>
+                        <p>{section.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                </DetailRow>
+              ) : null}
+
+              {page.comparison && versus ? (
+                <DetailRow title={page.comparison.title} answer={versus[0]}>
+                  {versus[1] ? <p>{versus[1]}</p> : null}
+                  <DataTable
+                    inRow
+                    first={page.comparison.firstColumnLabel ?? "Buyer question"}
+                    columns={page.comparison.columns}
+                    rows={page.comparison.rows.map((row) => ({
+                      label: row.label,
+                      values: row.values.map((value, index) =>
+                        value.startsWith("/") ? (
+                          <Link href={value} key={value}>
+                            Open {page.comparison?.columns[index]} page
+                          </Link>
+                        ) : (
+                          value
+                        ),
+                      ),
+                    }))}
+                  />
+                </DetailRow>
+              ) : null}
+
+              {page.contentBlock ? (
+                <DetailRow title={page.contentBlock.heading} answer="What to know before you choose">
+                  <p>
+                    {page.contentBlock.parts.map((part, index) =>
+                      "href" in part ? (
+                        <Link href={part.href} key={index}>
+                          {part.label}
+                        </Link>
+                      ) : (
+                        <span key={index}>{part.text}</span>
+                      ),
                     )}
-                  </span>
-                ))}
-              </div>
-            ))}
+                  </p>
+                </DetailRow>
+              ) : null}
+
+              <DetailRow title={page.buyingTitle} answer={buying[0]}>
+                {buying[1] ? <p>{buying[1]}</p> : null}
+                <div className={kit.blocks}>
+                  {page.buyingSteps.map((step) => (
+                    <div key={step.title}>
+                      <h3>{step.title}</h3>
+                      <p>{step.text}</p>
+                    </div>
+                  ))}
+                </div>
+              </DetailRow>
+
+              {landingSpec ? (
+                <DetailRow
+                  title={`${landingSpec.name}: full spec sheet`}
+                  answer="No minimum order quantity. Stock dispatches within 24 hours."
+                >
+                  <dl className={kit.facetList}>
+                    {specSheet.map(([label, value]) => (
+                      <div key={label}>
+                        <dt>{label}</dt>
+                        <dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </DetailRow>
+              ) : null}
+            </DetailRows>
           </div>
         </section>
-      ) : null}
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>{page.buyingTitle}</h2>
-          <p>{page.buyingIntro}</p>
-        </div>
-        <div className={styles.stepGrid}>
-          {page.buyingSteps.map((step, index) => (
-            <article className={styles.step} key={step.title}>
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <h3>{step.title}</h3>
-              <p>{step.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {page.quoteChecklist ? (
-        <section id="quote-form" className={`${styles.section} ${styles.quoteSection}`}>
-          <div className={styles.quoteChecklist}>
-            <div className={styles.sectionHead}>
-              <h2>{page.quoteChecklist.title}</h2>
-              <p>{page.quoteChecklist.intro}</p>
+        {page.quoteChecklist ? (
+          <section id="quote-form" className={kit.quote}>
+            <div className={base.wrap}>
+              <div>
+                <h2 data-reveal>
+                  <SplitWords text={page.quoteChecklist.title} styles={base} />
+                </h2>
+                <p>{page.quoteChecklist.intro}</p>
+                <ul className={kit.checklist}>
+                  {page.quoteChecklist.items.map((item) => (
+                    <li key={item}>
+                      <Check aria-hidden="true" strokeWidth={2.6} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                {/* The documents sit beside the form, not behind its submit
+                    button: QA screens a supplier on paperwork before price. */}
+                <EvidencePack className={kit.docs} />
+              </div>
+              <QuoteForm
+                title={page.quoteChecklist.formTitle}
+                compact
+                defaultProduct={page.quoteChecklist.defaultProduct}
+              />
             </div>
-            <ul>
-              {page.quoteChecklist.items.map((item) => (
-                <li key={item}>{item}</li>
+          </section>
+        ) : null}
+
+        <Questions title="Buyer FAQs" faqs={page.faqs} />
+
+        <section className={`${kit.section} ${kit.tint}`}>
+          <div className={base.wrap}>
+            <div className={kit.head}>
+              <h2 data-reveal>
+                <SplitWords text="Related procurement paths" styles={base} />
+              </h2>
+            </div>
+            <ul className={kit.links}>
+              {relatedLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href}>{link.label}</Link>
+                </li>
               ))}
             </ul>
-
-            {/* The document pack sits BESIDE the checklist, not behind the
-                submit button. EvidencePack already existed but rendered only in
-                QuoteForm's success state, so a buyer got the SDS, COA, TDS, ISO
-                certificate and DMF-free statement only after converting. These
-                pages name those documents 28-52 times each and carried zero
-                download links; QA screens a supplier on the paperwork before it
-                engages on price, which is the order this now follows.
-                EvidencePack filters on `available`, so nothing renders as a
-                dead link, and it makes no food-grade or pharma claim. */}
-            <EvidencePack className={styles.checklistDocs} />
-          </div>
-          <div className={styles.quoteFormShell}>
-            <QuoteForm
-              title={page.quoteChecklist.formTitle}
-              compact
-              defaultProduct={page.quoteChecklist.defaultProduct}
-            />
           </div>
         </section>
-      ) : null}
-
-      {landingSpec ? (
-        <ProductSpecTable
-          productName={landingSpec.name}
-          spec={landingSpec.spec}
-          productUrl={absoluteUrl(`/${page.slug}`)}
-        />
-      ) : null}
-
-      <section className={styles.ctaBand}>
-        <div>
-          <h2>Send a cleaner RFQ and get a faster export response.</h2>
-          <p>
-            Include product format, quantity, destination, Incoterms, private-label needs, and document
-            requirements so the buying conversation starts with useful data.
-          </p>
-        </div>
-        <div className={styles.actions}>
-          <Link className={styles.primaryCta} href={rfqHref}>
-            {page.primaryCta}
-          </Link>
-          <a className={styles.secondaryCta} href={`tel:${phoneHref}`}>
-            Call {displayPhone}
-          </a>
-          <a
-            className={styles.secondaryCta}
-            href={whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp quote
-          </a>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Related procurement paths</h2>
-          <p>Move from search intent into the product, export, document, or quote page that matches the buyer need.</p>
-        </div>
-        <div className={styles.relatedGrid}>
-          {page.relatedLinks.map((link) => (
-            <Link className={styles.related} href={link.href} key={link.href}>
-              <span>Open</span>
-              {link.label}
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Buyer FAQs</h2>
-          <p>Short answers for search snippets and procurement teams comparing suppliers.</p>
-        </div>
-        <div className={styles.faqGrid}>
-          {page.faqs.map((faq, index) => (
-            <article className={styles.faq} key={faq.question}>
-              <span>FAQ {String(index + 1).padStart(2, "0")}</span>
-              <h3>{faq.question}</h3>
-              <p>{faq.answer}</p>
-            </article>
-          ))}
-        </div>
-      </section>
 
       <script
         type="application/ld+json"
@@ -473,10 +419,19 @@ export function SeoLandingPage({ page }: SeoLandingPageProps) {
           }),
         }}
       />
-      <StickyQuoteBar
-        href={rfqHref}
-        productName={page.kicker}
-      />
-    </main>
+        {landingSpec ? (
+          <script
+            type="application/ld+json"
+            suppressHydrationWarning
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(
+                productSpecJsonLd(landingSpec.name, landingSpec.spec, absoluteUrl(`/${page.slug}`)),
+              ).replace(/</g, "\\u003c"),
+            }}
+          />
+        ) : null}
+        <StickyQuoteBar href={rfqHref} productName={page.kicker} />
+      </main>
+    </RevealRoot>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import {
   absoluteUrl,
   brandDomain,
@@ -16,7 +15,9 @@ import {
   phoneHref,
 } from "@/lib/product-data";
 import { seoImages } from "@/lib/seo-images";
-import styles from "./media-kit.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Cards, Closing, LinkCards, PageShell, Section } from "@/components/site/sections";
 
 export const metadata: Metadata = {
   title: `Press & Media Kit | ${siteName}`,
@@ -135,140 +136,106 @@ const leadership = [
 
 export default function MediaKitPage() {
   return (
-    <main className={styles.page}>
-      <header className={styles.hero}>
-        <span className={styles.kicker}>Press &amp; Media Kit</span>
-        <h1>Editorial resources for {siteName}</h1>
-        <p className={styles.subtitle}>
-          Boilerplate text, fact sheet, brand assets, leadership, and direct press
-          contact for journalists, editors, and trade publications covering the silica
-          gel desiccant industry or Pakistani export manufacturing.
+    <PageShell>
+      <PageHero
+        scene="route"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Media Kit", href: "/media-kit" },
+        ]}
+        title={`Editorial resources for ${siteName}`}
+        lead="Boilerplate text, fact sheet, brand assets, leadership, and direct press contact for journalists, editors, and trade publications covering the silica gel desiccant industry or Pakistani export manufacturing."
+      >
+        <p className={heroStyles.note}>
+          Press contact:{" "}
+          <a href={`mailto:${mainEmail}?subject=Press%20inquiry%20-%20${encodeURIComponent(siteName)}`}>{mainEmail}</a>
+          <br />
+          Direct line: <a href={`tel:${phoneHref}`}>{displayPhone}</a>
         </p>
-        <div className={styles.heroActions}>
-          <a href={`mailto:${mainEmail}?subject=Press%20inquiry%20-%20${encodeURIComponent(siteName)}`} className={styles.primaryAction}>
-            Press contact: {mainEmail}
-          </a>
-          <a href={`tel:${phoneHref}`} className={styles.secondaryAction}>
-            Direct line: {displayPhone}
-          </a>
+      </PageHero>
+
+      <Section
+        title="Fact sheet"
+        intro="The documented record: every claim below is verifiable directly with the company. Use these facts as the source layer for editorial coverage."
+      >
+        <div className={kit.formCard}>
+          <dl className={kit.facetList}>
+            {factSheet.map((row) => (
+              <div key={row.label}>
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </header>
+      </Section>
 
-      <section className={styles.section}>
-        <h2>Fact sheet</h2>
-        <p className={styles.lead}>
-          The documented record - every claim below is verifiable directly with the
-          company. Use these facts as the source layer for editorial coverage.
-        </p>
-        <div className={styles.factGrid}>
-          {factSheet.map((row) => (
-            <article key={row.label} className={styles.factCard}>
-              <span className={styles.factLabel}>{row.label}</span>
-              <strong className={styles.factValue}>{row.value}</strong>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Section
+        tone="white"
+        title="Boilerplate text"
+        intro="Pre-cleared text suitable for direct use in editorial copy. Both versions are accurate as of the page update date and use only verifiable claims."
+      >
+        <Cards
+          points={[
+            { title: "Short", text: boilerplate100 },
+            { title: "Standard", text: boilerplate250 },
+          ]}
+        />
+      </Section>
 
-      <section className={styles.section}>
-        <h2>Boilerplate text</h2>
-        <p className={styles.lead}>
-          Pre-cleared text suitable for direct use in editorial copy. Both versions
-          are accurate as of the page update date and use only verifiable claims.
-        </p>
-
-        <div className={styles.boilerplate}>
-          <h3>Short (~100 words)</h3>
-          <p>{boilerplate100}</p>
-          <p className={styles.charCount}>Approximate word count: 35</p>
-        </div>
-
-        <div className={styles.boilerplate}>
-          <h3>Standard (~250 words)</h3>
-          <p>{boilerplate250}</p>
-          <p className={styles.charCount}>Approximate word count: 100</p>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <h2>Honest scope disclosure</h2>
-        <p className={styles.lead}>
-          Editorial accuracy on certifications matters in this industry. The following
-          certifications are not currently held by {siteName} and should not be claimed
-          in any coverage of the company.
-        </p>
-        <ul className={styles.scopeList}>
+      <Section
+        title="Honest scope disclosure"
+        intro={`Editorial accuracy on certifications matters in this industry. The following certifications are not currently held by ${siteName} and should not be claimed in any coverage of the company.`}
+      >
+        <ul className={kit.bullets}>
           {honestScope.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p className={styles.lead}>
-          Coverage focused on industrial-grade silica gel manufacturing, container
-          desiccants for ocean freight, Pakistani export manufacturing, or
-          {" "}{siteName}&apos;s buyer-side procurement guidance is accurate and welcome.
-          Coverage that frames the company as FDA-certified, food-grade-certified, or
-          pharma DMF-certified would be inaccurate.
+        <p className={kit.prose}>
+          Coverage focused on industrial-grade silica gel manufacturing, container desiccants for ocean freight, Pakistani
+          export manufacturing, or {siteName}&apos;s buyer-side procurement guidance is accurate and welcome. Coverage that
+          frames the company as FDA-certified, food-grade-certified, or pharma DMF-certified would be inaccurate.
         </p>
-      </section>
+      </Section>
 
-      <section className={styles.section}>
-        <h2>Brand assets</h2>
-        <p className={styles.lead}>
-          Right-click and save, or contact the press desk for higher-resolution
-          versions where available. All assets are licensed for editorial use; no
-          modification of the logo wordmark is permitted.
-        </p>
-        <div className={styles.assetGrid}>
-          {brandAssets.map((asset) => (
-            <article key={asset.file} className={styles.assetCard}>
-              <h3>{asset.title}</h3>
-              <p>{asset.note}</p>
-              <a
-                className={styles.assetLink}
-                href={asset.file}
-                download
-              >
-                Download {asset.file}
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Section
+        tone="tint"
+        title="Brand assets"
+        intro="Right-click and save, or contact the press desk for higher-resolution versions where available. All assets are licensed for editorial use; no modification of the logo wordmark is permitted."
+      >
+        <Cards
+          points={brandAssets.map((asset) => ({
+            title: asset.title,
+            text: (
+              <>
+                {asset.note}
+                <br />
+                <a href={asset.file} download>
+                  Download the file
+                </a>
+              </>
+            ),
+          }))}
+        />
+      </Section>
 
-      <section className={styles.section}>
-        <h2>Leadership and editorial contacts</h2>
-        <div className={styles.leadershipGrid}>
-          {leadership.map((person) => (
-            <article key={person.role} className={styles.leaderCard}>
-              <span className={styles.leaderRole}>{person.role}</span>
-              <strong className={styles.leaderName}>{person.name}</strong>
-              <p>{person.description}</p>
-              <Link href={person.href} className={styles.leaderLink}>
-                Author profile →
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Section title="Leadership and editorial contacts">
+        <LinkCards
+          items={leadership.map((person) => ({
+            href: person.href,
+            title: person.name,
+            text: `${person.role}. ${person.description}`,
+          }))}
+        />
+      </Section>
 
-      <section className={styles.ctaSection}>
-        <h2>Press inquiries</h2>
-        <p>
-          Trade press, packaging publications, and supply-chain editorial - the {siteName}{" "}
-          Export Desk responds to verified press inquiries within 24 hours. For
-          interviews, source verification, or expert quotes on industrial silica gel,
-          container desiccant, or Pakistani export manufacturing, please use the
-          contacts below.
-        </p>
-        <div className={styles.ctaRow}>
-          <a href={`mailto:${mainEmail}?subject=Press%20inquiry`} className={styles.primaryAction}>
-            Email press desk
-          </a>
-          <a href={`tel:${phoneHref}`} className={styles.secondaryAction}>
-            Phone the desk
-          </a>
-        </div>
-      </section>
+      <Closing
+        title="Press inquiries"
+        text={`Trade press, packaging publications, and supply-chain editorial: the ${siteName} Export Desk responds to verified press inquiries within 24 hours. For interviews, source verification, or expert quotes on industrial silica gel, container desiccant, or Pakistani export manufacturing, please use the contacts below.`}
+        primary={{ href: `mailto:${mainEmail}?subject=Press%20inquiry`, label: "Email press desk" }}
+        secondary={{ href: `tel:${phoneHref}`, label: "Phone the desk" }}
+      />
 
       <script
         type="application/ld+json"
@@ -302,6 +269,6 @@ export default function MediaKitPage() {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

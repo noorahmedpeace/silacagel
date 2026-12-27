@@ -1,0 +1,57 @@
+/**
+ * Posts whose share picture carries printed words, or is used by several posts,
+ * show a clean photo on the page instead (public/blog-covers). The share
+ * picture itself stays in the metadata and structured data.
+ */
+const COVERS = new Set([
+  "top-10-silica-gel-suppliers-world-pakistan",
+  "top-10-silica-gel-suppliers-2027",
+  "silica-gel-for-rice-grain-spice-export",
+  "how-to-choose-silica-gel-packet-size",
+  "silica-gel-vs-clay-desiccant",
+  "container-rain-prevention",
+  "desiccant-for-electronics-packaging",
+  "can-you-reuse-silica-gel",
+  "silica-gel-vs-molecular-sieve-vs-activated-alumina",
+  "how-to-prevent-moisture-in-export-cartons",
+  "silica-gel-sds-coa-requirements-for-buyers",
+  "private-label-silica-gel-packets-guide",
+  "bulk-silica-gel-supplier-checklist",
+  "why-hair-nets-matter-in-food-export",
+  "best-desiccant-for-shipping-containers",
+  "ppe-products-for-factories",
+  "importance-of-beard-covers-in-manufacturing",
+  "moisture-protection-for-international-shipping",
+  "industrial-packaging-protection-solutions",
+  "container-desiccant-vs-silica-gel",
+  "reusable-vs-disposable-desiccants",
+  "how-long-does-silica-gel-last",
+  "how-exporters-protect-cargo-from-humidity",
+  "silica-gel-for-pharma-packaging-buyer-guide",
+  "indicating-silica-gel-orange-blue-color-change-guide",
+  "oxygen-absorber-vs-silica-gel-when-to-use-each",
+  "food-grade-silica-gel-procurement-guide",
+  "silica-gel-bulk-pricing-factors-for-exporters",
+  "silica-gel-for-leather-and-footwear-export",
+  "is-silica-gel-toxic-safety-guide",
+  "silica-gel-colors-white-blue-orange-explained",
+  "silica-gel-shelf-life-and-storage-guide",
+  "silica-gel-import-customs-hs-code-guide",
+  "how-silica-gel-is-made-manufacturing-process",
+  "relative-humidity-and-adsorption-isotherms-explained",
+  "how-many-desiccant-packets-per-box-calculation-guide",
+  "desiccant-placement-best-practices-in-packaging",
+  "how-to-regenerate-silica-gel-oven-temperature-guide",
+  "cobalt-free-orange-vs-blue-indicating-silica-gel-safety",
+  "paper-vs-tyvek-vs-film-desiccant-sachet-materials",
+  "calcium-chloride-vs-silica-gel-desiccant",
+  "silica-gel-sachet-manufacturers-how-to-evaluate",
+  "when-not-to-use-silica-gel",
+  "air-freight-vs-sea-freight-desiccant",
+  "desiccant-units-explained-din-55473-and-unit-sizing",
+  "silica-gel-export-documentation-coo-coa-packing-list",
+]);
+
+export function blogCover<T extends { src: string }>(slug: string, image: T): T {
+  return COVERS.has(slug) ? { ...image, src: `/blog-covers/${slug}.webp` } : image;
+}

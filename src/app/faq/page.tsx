@@ -1,7 +1,10 @@
+import Link from "next/link";
+import base from "@/components/catalog/base.module.css";
 import type { Metadata } from "next";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
-import { FAQContent, type FaqItem } from "./faq-content";
-import styles from "./faq.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Closing, PageShell } from "@/components/site/sections";
 
 export const metadata: Metadata = {
   title: "Silica Gel FAQ | Desiccant Buying & Technical Questions",
@@ -12,7 +15,7 @@ export const metadata: Metadata = {
   },
 };
 
-const faqs: FaqItem[] = [
+const faqs: { q: string; a: string }[] = [
   {
     q: "How does Dry Gel World compare to standard desiccants?",
     a: "Our silica gel is prepared for higher adsorption performance and packed in low-dust, high-porosity materials. Unlike clay desiccants, silica gel does not swell, cake, or change physical state when saturated.",
@@ -61,7 +64,7 @@ const faqs: FaqItem[] = [
 
 export default function FAQPage() {
   return (
-    <main className={styles.page}>
+    <PageShell>
       {/* Hub pages carried no BreadcrumbList while every leaf page under them
           did - the site told Google the tree everywhere except at the branch. */}
       <script
@@ -75,15 +78,37 @@ export default function FAQPage() {
           ),
         }}
       />
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Technical FAQ</span>
-        <h1>Answers to every procurement question.</h1>
-        <p>
-          Straight answers on chemistry, sizing, documents, and ordering.
-        </p>
-      </section>
+      <PageHero
+        size="slim"
+        scene="printed"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "FAQ", href: "/faq" },
+        ]}
+        title="Answers to every procurement question."
+        lead="Straight answers on chemistry, sizing, documents, and ordering."
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/request-a-quote" className={`${base.button} ${base.primary}`}>
+            Request a quote
+          </Link>
+          <Link href="/samples" className={`${base.button} ${base.ghost}`}>
+            Get free samples
+          </Link>
+        </div>
+      </PageHero>
 
-      <FAQContent faqs={faqs} />
+      <Questions
+        title="What buyers ask most"
+        faqs={faqs.map((faq) => ({ question: faq.q, answer: faq.a }))}
+      />
+
+      <Closing
+        title="Still Have a Technical Question?"
+        text="Most RFQs are answered within 1 hour during Karachi business hours (PKT), and same day otherwise."
+        primary={{ href: "/contact", label: "Ask Our Experts" }}
+        secondary={{ href: "/guides", label: "Read the guides" }}
+      />
 
       <script
         type="application/ld+json"
@@ -104,6 +129,6 @@ export default function FAQPage() {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

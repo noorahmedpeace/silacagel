@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import base from "@/components/catalog/base.module.css";
+import type { Metadata } from "next";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
 import { seoImages } from "@/lib/seo-images";
-import styles from "../strategy-pages.module.css";
+import { Closing, LinkCards, PageShell, Section } from "@/components/site/sections";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
 
 // Pillar hub aggregating existing content - no new writing, just a single
 // canonical entry point for guides, glossary, comparisons, and tools so
@@ -106,37 +108,42 @@ export default function GuidesHubPage() {
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Resources</span>
-        <h1>Everything needed to specify a desiccant program before an RFQ.</h1>
-        <p>
-          Buyer guides, defined terms, side-by-side comparisons, and sizing calculators in one
-          place - written for procurement, packaging, and QA teams evaluating desiccant options.
-        </p>
-        <Link className={styles.cta} href="/request-a-quote">Request Export Quote</Link>
-      </section>
+    <PageShell>
+      <PageHero
+        scene="post-relative-humidity-and-adsorption-isotherms-explained"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Guides", href: "/guides" },
+        ]}
+        title="Everything needed to specify a desiccant program before an RFQ."
+        lead="Buyer guides, defined terms, side-by-side comparisons, and sizing calculators in one place, written for procurement, packaging, and QA teams evaluating desiccant options."
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/guides/silica-gel-buyer-guide" className={`${base.button} ${base.primary}`}>
+            Read the buyer guide
+          </Link>
+          <Link href="/tools" className={`${base.button} ${base.ghost}`}>
+            Open the calculators
+          </Link>
+        </div>
+      </PageHero>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Choose a resource.</h2>
-        </div>
-        <div className={styles.grid}>
-          {resources.map((item) => (
-            <Link className={styles.articleCard} href={item.href} key={item.href}>
-              <span>{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.blurb}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Section title="Choose a resource.">
+        <LinkCards items={resources.map((item) => ({ href: item.href, title: item.title, text: item.blurb }))} />
+      </Section>
+
+      <Closing
+        title="Not sure what to specify?"
+        text="Send the product, the pack size and the destination. The factory desk replies with a format, a quantity and a price."
+        primary={{ href: "/request-a-quote", label: "Request a Quote" }}
+        secondary={{ href: "/samples", label: "Order free samples" }}
+      />
 
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
-    </main>
+    </PageShell>
   );
 }

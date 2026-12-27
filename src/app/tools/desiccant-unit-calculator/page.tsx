@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { absoluteUrl, brandName, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { DinUnitCalculator } from "@/components/din-unit-calculator";
-import styles from "../../strategy-pages.module.css";
+import { PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Cards, Closing, PageShell, Section } from "@/components/site/sections";
+import kit from "@/components/site/kit.module.css";
 
 const pageTitle = "DIN 55473 & MIL-D-3464E Desiccant Unit Calculator | DryGelWorld";
 const pageDescription =
@@ -62,92 +65,63 @@ export default function DesiccantUnitCalculatorPage() {
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Technical Sizing Tool</span>
-        <h1>DIN 55473 Desiccant Unit Sizing Calculator</h1>
-        {/* Quotable definition first: DIN 55473 has no Wikipedia article, so a
-            clean one-sentence definition here is the retrievable one. Note the
-            two standards genuinely disagree - stating that plainly is the
-            value; sources conflict silently everywhere else. */}
-        <p>
-          One desiccant unit (DU) under DIN 55473 is the quantity of desiccant that adsorbs
-          at least 6 g of water vapour at 23&deg;C and 40% relative humidity. The older US
-          Mil-Spec convention (MIL-D-3464) defines a unit at 20% RH instead, which is why
-          &quot;units&quot; from different suppliers are not interchangeable numbers - this
-          calculator works in DIN units and says so.
-        </p>
-        <p>
-          Enter your enclosure surface area, barrier film transmission rate (WVTR), and ocean
-          transit duration to determine the pouch quantity you need.
-        </p>
-      </section>
+    <PageShell>
+      <PageHero
+        size="slim"
+        scene="electronics"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Tools", href: "/tools" },
+          { name: "DIN 55473 Desiccant Unit Calculator", href: "/tools/desiccant-unit-calculator" },
+        ]}
+        title="DIN 55473 Desiccant Unit Sizing Calculator"
+        lead="Enter your enclosure surface area, barrier film transmission rate (WVTR), and ocean transit duration to determine the pouch quantity you need."
+      />
 
-      <section className={styles.section}>
+      <Section>
         <DinUnitCalculator />
-      </section>
+      </Section>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Understanding DIN 55473 & DIN 55474 Sizing Standards</h2>
-          <p>
-            When exporting sensitive industrial machinery, pharmaceuticals, or electronics in sealed moisture-barrier bags (MIL-PRF-131 or heavy PE foil), calculating desiccant by guesswork leads to either cargo corrosion or unnecessary packaging cost.
-          </p>
-        </div>
+      {/* Quotable definition: DIN 55473 has no Wikipedia article, so a clean
+          one-sentence definition here is the retrievable one. The two standards
+          genuinely disagree, and stating that plainly is the value. */}
+      <Section
+        tone="white"
+        title="Understanding DIN 55473 & DIN 55474 Sizing Standards"
+        intro={
+          <>
+            One desiccant unit (DU) under DIN 55473 is the quantity of desiccant that adsorbs at least 6 g of water
+            vapour at 23&deg;C and 40% relative humidity. The older US Mil-Spec convention (MIL-D-3464) defines a unit at
+            20% RH instead, which is why &quot;units&quot; from different suppliers are not interchangeable numbers. This
+            calculator works in DIN units and says so.
+          </>
+        }
+      >
+        <Cards
+          points={[
+            { title: "1. Air Enclosure Moisture (V · b)", text: <>The moisture initially trapped inside the ambient air of the barrier envelope at the time of sealing. Standard warehouse air at 25°C and 60% RH holds approximately 14 to 18 g/m³ of water vapor.</> },
+            { title: "2. Transmitted Moisture (A · e · W · t)", text: <>The moisture that permeates through the barrier film over time. Aluminum composite foil transmits &lt;0.05 g/m²·d, while standard PE film allows 0.5 to 1.5 g/m²·d depending on thickness and oceanic temperature. Note: The route severity multiplier (e) applied in this calculator is our practical export logistics adjustment for high-temperature maritime transit, distinct from the standard DIN 55474 material ageing coefficient.</> },
+            { title: "3. Unit Capacity Standard (a = 6.0g)", text: <>DIN 55473 defines 1 Desiccant Unit (1 U) as the quantity of desiccant that adsorbs at least 6.0 g of water vapour at 40% RH. DryGelWorld packs Type A silica gel sachets and supplies sourced bentonite clay pouches sized against that benchmark. This tool applies the arithmetic set out in that standard; it is not a certification, and DryGelWorld does not hold a DIN 55473 certification.</> },
+          ]}
+        />
+        <p className={kit.prose}>
+          When exporting sensitive industrial machinery, pharmaceuticals, or electronics in sealed moisture-barrier bags (MIL-PRF-131 or heavy PE foil), calculating desiccant by guesswork leads to either cargo corrosion or unnecessary packaging cost.
+        </p>
+      </Section>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "24px", marginTop: "24px" }}>
-          <div style={{ padding: "24px", background: "var(--ds-surface)", border: "1px solid var(--ds-hairline)", borderRadius: "14px" }}>
-            <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: "0 0 10px" }}>1. Air Enclosure Moisture (V · b)</h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--muted)", margin: 0 }}>
-              The moisture initially trapped inside the ambient air of the barrier envelope at the time of sealing. Standard warehouse air at 25°C and 60% RH holds approximately 14 to 18 g/m³ of water vapor.
-            </p>
-          </div>
+      <Questions
+        title="Frequently Asked Questions: DIN 55473 Sizing"
+        intro="Key standards, unit definitions, and engineering specifications for barrier export packaging."
+        faqs={faqSchema.mainEntity.map((item) => ({ question: item.name, answer: item.acceptedAnswer.text }))}
+      />
 
-          <div style={{ padding: "24px", background: "var(--ds-surface)", border: "1px solid var(--ds-hairline)", borderRadius: "14px" }}>
-            <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: "0 0 10px" }}>2. Transmitted Moisture (A · e · W · t)</h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--muted)", margin: 0 }}>
-              The moisture that permeates through the barrier film over time. Aluminum composite foil transmits &lt;0.05 g/m²·d, while standard PE film allows 0.5 to 1.5 g/m²·d depending on thickness and oceanic temperature. Note: The route severity multiplier (e) applied in this calculator is our practical export logistics adjustment for high-temperature maritime transit, distinct from the standard DIN 55474 material ageing coefficient.
-            </p>
-          </div>
+      <Closing
+        title="Have your unit count?"
+        text="Send it with your bag size and destination. The factory desk replies with a price per pouch."
+        primary={{ href: "/request-a-quote", label: "Request a Quote" }}
+        secondary={{ href: "/tools", label: "Other calculators" }}
+      />
 
-          <div style={{ padding: "24px", background: "var(--ds-surface)", border: "1px solid var(--ds-hairline)", borderRadius: "14px" }}>
-            <h3 style={{ fontSize: "1.1rem", fontWeight: 700, margin: "0 0 10px" }}>3. Unit Capacity Standard (a = 6.0g)</h3>
-            <p style={{ fontSize: "0.9rem", color: "var(--muted)", margin: 0 }}>
-              DIN 55473 defines 1 Desiccant Unit (1 U) as the quantity of desiccant that adsorbs at least 6.0 g of water vapour at 40% RH. DryGelWorld packs Type A silica gel sachets and supplies sourced bentonite clay pouches sized against that benchmark. This tool applies the arithmetic set out in that standard; it is not a certification, and DryGelWorld does not hold a DIN 55473 certification.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Frequently Asked Questions: DIN 55473 Sizing</h2>
-          <p>Key standards, unit definitions, and engineering specifications for barrier export packaging.</p>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px", marginTop: "24px" }}>
-          {faqSchema.mainEntity.map((item) => (
-            <div
-              key={item.name}
-              style={{
-                padding: "20px 24px",
-                background: "var(--ds-surface)",
-                border: "1px solid var(--ds-hairline)",
-                borderRadius: "14px",
-              }}
-            >
-              <h3 style={{ fontSize: "1.05rem", fontWeight: 700, margin: "0 0 8px", color: "var(--ds-text)" }}>
-                {item.name}
-              </h3>
-              <p style={{ fontSize: "0.92rem", color: "var(--muted)", margin: 0, lineHeight: 1.5 }}>
-                {item.acceptedAnswer.text}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Structured data */}
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -175,6 +149,6 @@ export default function DesiccantUnitCalculatorPage() {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

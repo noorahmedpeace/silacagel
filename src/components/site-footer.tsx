@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Factory, Globe2, ShieldCheck } from "lucide-react";
+import { ArrowRight, ChevronDown, Factory, FileCheck2, Globe2, ShieldCheck } from "lucide-react";
 import {
   companyAddressFull,
   contactEmailChannels,
@@ -11,6 +11,7 @@ import {
 } from "@/lib/product-data";
 import { supplierComparisons } from "@/lib/supplier-compare-data";
 import styles from "./site-footer.module.css";
+import { FooterPour } from "./footer-pour";
 import { SocialLinks } from "./social-links";
 
 type FooterLink = { label: string; href: string };
@@ -28,10 +29,8 @@ function supplierShortName(name: string): string {
   return name.split(" / ")[0].trim();
 }
 
-// The supplier matchups render as a full-width strip under the link grid,
-// not as a seventh column - "DryGelWorld vs Name" needs a horizontal line to
-// breathe. Built from the same data as /compare/suppliers, so a supplier
-// added there appears here without a second edit.
+// Built from the same data as /compare/suppliers, so a supplier added there
+// appears here without a second edit.
 const supplierMatchups = supplierComparisons.map((comparison) => ({
   label: supplierShortName(comparison.name),
   href: `/compare/suppliers/${comparison.slug}`,
@@ -41,6 +40,7 @@ const footerColumns: FooterColumn[] = [
   {
     title: "Products",
     links: [
+      { label: "Where to buy silica gel", href: "/buy-silica-gel" },
       { label: "Silica gel (overview)", href: "/silica-gel" },
       { label: "Silica gel packets", href: "/silica-gel-packets" },
       // The all-sizes page replaces the 1g link here; 1g and the other size
@@ -94,9 +94,6 @@ const footerColumns: FooterColumn[] = [
       { label: "Desiccant comparisons", href: "/compare" },
       { label: "Documents (SDS, COA)", href: "/documentation" },
       { label: "Technical FAQ", href: "/faq" },
-      // Three individual blog posts used to sit here. They are one click away
-      // through the blog link below, and dropping them keeps this column the
-      // same height as the three beside it - see .linkGrid.
     ],
     viewAll: { label: "Visit the buyer blog", href: "/blog" },
   },
@@ -233,8 +230,7 @@ const footerColumns: FooterColumn[] = [
   {
     // Split out of "Company" (Sep 2026). Two different intents were sharing one
     // column: a buyer checking who we are, and a buyer asking what we can make
-    // for them. Separating them also makes the grid eight columns, which fills
-    // 4 x 2 exactly - see .linkGrid for why that matters.
+    // for them.
     title: "Manufacturing",
     links: [
       { label: "Silica gel manufacturer", href: "/silica-gel-manufacturer" },
@@ -264,16 +260,73 @@ const footerColumns: FooterColumn[] = [
       { label: "Certifications", href: "/certifications" },
       { label: "Contact", href: "/contact" },
       { label: "Media kit", href: "/media-kit" },
-      { label: "Factory videos", href: "/videos" },
+      { label: "Videos", href: "/videos" },
     ],
   },
 ];
 
+// Two closed folders instead of a hundred open links. <details> keeps every
+// link in the HTML, so crawlers and find-in-page still reach them.
+const COMPARE = "Compare Suppliers";
+const folders: { title: string; groups: string[] }[] = [
+  {
+    title: "Products, industries and company",
+    groups: ["Products", "Desiccant Range", "Industries", "Manufacturing", "Company"],
+  },
+  {
+    title: "Export, tools and comparisons",
+    groups: ["Export Markets", "Supply in Pakistan", "Resources", COMPARE],
+  },
+];
+
 const trustBadges = [
-  { icon: ShieldCheck, label: "ISO 9001:2015 certified" },
+  { icon: ShieldCheck, label: "ISO 9001:2015 certified", href: "/documentation" },
+  { icon: FileCheck2, label: "COA with every batch on request" },
   { icon: Factory, label: "Manufacturing since 1983" },
   { icon: Globe2, label: "190+ countries shipped (company figure)" },
 ];
+
+function LinkGroup({ column }: { column: FooterColumn }) {
+  return (
+    <nav aria-label={`${column.title} footer links`} className={styles.column}>
+      <h3>{column.title}</h3>
+      <ul className={styles.linkList}>
+        {column.links.map((link) => (
+          <li key={link.href}>
+            <Link href={link.href}>{link.label}</Link>
+          </li>
+        ))}
+        {column.viewAll ? (
+          <li>
+            <Link className={styles.viewAll} href={column.viewAll.href}>
+              {column.viewAll.label} <span aria-hidden="true">→</span>
+            </Link>
+          </li>
+        ) : null}
+      </ul>
+    </nav>
+  );
+}
+
+function SupplierLinks() {
+  return (
+    <nav aria-label="Supplier comparison links" className={styles.column}>
+      <h3>{COMPARE}</h3>
+      <ul className={styles.linkList}>
+        {supplierMatchups.map((matchup) => (
+          <li key={matchup.href}>
+            <Link href={matchup.href}>DryGelWorld vs {matchup.label}</Link>
+          </li>
+        ))}
+        <li>
+          <Link className={styles.viewAll} href="/compare/suppliers">
+            All supplier comparisons <span aria-hidden="true">→</span>
+          </Link>
+        </li>
+      </ul>
+    </nav>
+  );
+}
 
 export function SiteFooter() {
   const whatsappMessage = encodeURIComponent(
@@ -283,123 +336,88 @@ export function SiteFooter() {
   return (
     <footer
       className={styles.footer}
+      data-nav="dark"
       aria-label="Dry Gel World footer navigation"
     >
-      <div className={styles.top}>
-        <div className={styles.brandBlock}>
-          <span className={styles.kicker}>Global buyer navigation</span>
-          <h2>Find the right silica gel supply path.</h2>
-          <p>
-            Compare product formats, export support, private-label options, and
-            technical documentation, or go straight to the industry guide that
-            matches your business.
-          </p>
-          <div className={styles.actions}>
-            <Link className={styles.primary} href="/request-a-quote">
-              Request Export Quote
-            </Link>
-            <Link className={styles.secondary} href="/products">
-              View Products
-            </Link>
-            <a
-              className={styles.whatsapp}
-              href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp
-            </a>
-          </div>
-          <SocialLinks label="Follow DryGelWorld" />
-        </div>
+      <FooterPour />
 
-        <div className={styles.emailDesk}>
-          <span className={styles.emailDeskLabel}>Email us directly</span>
+      <div className={styles.top} data-floor="narrow">
+        <h2>Find the right silica gel supply path.</h2>
+        <p>
+          Compare product formats, export support, and private label, or go
+          straight to your industry guide.
+        </p>
+        <div className={styles.actions}>
+          <Link className={styles.primary} href="/request-a-quote">
+            Request Export Quote
+          </Link>
           <a
-            className={styles.mainEmailRoute}
-            href={createMailtoHref(mainEmail, "DryGelWorld primary inquiry")}
-            rel="nofollow"
+            className={styles.whatsapp}
+            href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noopener noreferrer"
           >
-            <span>Main email</span>
-            <strong>{mainEmail}</strong>
-            <small>
-              Primary owner inbox for important business, partnerships, and
-              direct follow-up.
-            </small>
+            WhatsApp
           </a>
-          <div
-            className={styles.emailDirectory}
-            aria-label="Department email directory"
-          >
-            {contactEmailChannels.map((channel) => (
-              <a
-                className={styles.emailRoute}
-                href={createMailtoHref(channel.email, channel.defaultSubject)}
-                key={channel.id}
-                rel="nofollow"
-              >
-                <span>{channel.shortLabel}</span>
-                <strong>{channel.email}</strong>
-                <small>{channel.purpose}</small>
-              </a>
-            ))}
-          </div>
+          <Link className={styles.textLink} href="/products">
+            View Products
+            <ArrowRight aria-hidden="true" size={18} strokeWidth={2} />
+          </Link>
         </div>
       </div>
 
-      <div className={styles.linkGrid}>
-        {footerColumns.map((column) => (
-          <nav
-            aria-label={`${column.title} footer links`}
-            className={styles.column}
-            key={column.title}
+      <div className={styles.emails} data-floor="wide" aria-label="Email directory" role="group">
+        <a
+          className={styles.mainEmail}
+          href={createMailtoHref(mainEmail, "DryGelWorld primary inquiry")}
+          rel="nofollow"
+        >
+          <span>Email us directly</span>
+          <strong>{mainEmail}</strong>
+        </a>
+        {contactEmailChannels.map((channel) => (
+          <a
+            className={styles.email}
+            href={createMailtoHref(channel.email, channel.defaultSubject)}
+            key={channel.id}
+            rel="nofollow"
           >
-            <h3>{column.title}</h3>
-            <ul className={styles.linkList}>
-              {column.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href}>{link.label}</Link>
-                </li>
-              ))}
-              {column.viewAll ? (
-                <li>
-                  <Link className={styles.viewAll} href={column.viewAll.href}>
-                    {column.viewAll.label} <span aria-hidden="true">→</span>
-                  </Link>
-                </li>
-              ) : null}
-            </ul>
-          </nav>
+            <span>{channel.shortLabel}</span>
+            <strong>{channel.email}</strong>
+          </a>
         ))}
       </div>
 
-      <nav className={styles.vsStrip} aria-label="Supplier comparison links">
-        <h3 className={styles.vsStripHead}>Compare Suppliers</h3>
-        <ul className={styles.vsList}>
-          {supplierMatchups.map((matchup) => (
-            <li key={matchup.href}>
-              <Link href={matchup.href}>
-                <span className={styles.brandMark}>DryGelWorld</span>
-                <span className={styles.vsMark}>vs</span>
-                {matchup.label}
-              </Link>
-            </li>
-          ))}
-          <li>
-            <Link className={styles.viewAll} href="/compare/suppliers">
-              All supplier comparisons <span aria-hidden="true">→</span>
-            </Link>
-          </li>
-        </ul>
-      </nav>
+      <div className={styles.folders}>
+        {folders.map((folder) => (
+          <details className={styles.folder} key={folder.title}>
+            <summary>
+              {folder.title}
+              <ChevronDown aria-hidden="true" size={18} strokeWidth={2} />
+            </summary>
+            <div className={styles.groups}>
+              {folder.groups.map((title) =>
+                title === COMPARE ? (
+                  <SupplierLinks key={title} />
+                ) : (
+                  footerColumns
+                    .filter((column) => column.title === title)
+                    .map((column) => <LinkGroup column={column} key={title} />)
+                ),
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
 
       <div className={styles.trustRow}>
         {trustBadges.map((badge) => (
           <span className={styles.trustBadge} key={badge.label}>
-            <badge.icon aria-hidden="true" size={15} strokeWidth={1.8} />
-            {badge.label}
+            <badge.icon aria-hidden="true" size={18} strokeWidth={1.8} />
+            {badge.href ? <Link href={badge.href}>{badge.label}</Link> : badge.label}
           </span>
         ))}
+        <SocialLinks className={styles.social} />
       </div>
 
       <div className={styles.bottomBar}>

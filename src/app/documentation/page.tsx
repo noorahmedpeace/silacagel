@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Download, FileText, ShieldCheck, Lock } from "lucide-react";
+import { Download } from "lucide-react";
 import {
   documentGroups,
   documents,
@@ -8,10 +7,13 @@ import {
   isoCertificate,
 } from "@/lib/document-registry";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
-import { FaqBlock } from "@/components/faq-block";
 import { AdsorptionIsotherm } from "@/components/adsorption-isotherm";
 import { whatsappNumber } from "@/lib/product-data";
-import styles from "./documentation.module.css";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { FaqLd, Questions } from "@/components/site/questions";
+import { Closing, LinkCards, PageShell, Section } from "@/components/site/sections";
 
 export const metadata: Metadata = {
   title: "Documentation Center | ISO 9001, SDS & COA | DryGelWorld",
@@ -42,39 +44,21 @@ function formatDate(iso: string) {
  * anchor's ::after is stretched over it), so this second link has to sit above
  * that overlay or it would be unclickable.
  */
-function DocAction({
-  href,
-  available,
-  title,
-}: {
-  href: string;
-  available: boolean;
-  title: string;
-}) {
+function DocAction({ href, available, title }: { href: string; available: boolean; title: string }) {
   const askHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-    `Hello DryGelWorld, I have a question about the ${title}.`,
+    `Hello, I have a question about this document: ${title}.`,
   )}`;
-
   return (
-    <div className={styles.docActions}>
+    <div className={kit.fileActions}>
       {available ? (
-        <a href={href} className={styles.download} target="_blank" rel="noopener noreferrer">
-          <Download size={16} strokeWidth={2.2} aria-hidden="true" />
+        <a href={href} className={`${base.button} ${base.primary}`} target="_blank" rel="noopener noreferrer">
+          <Download size={18} strokeWidth={2.2} aria-hidden="true" />
           Download PDF
         </a>
       ) : (
-        <span className={styles.awaiting}>
-          <Lock size={14} strokeWidth={2.2} aria-hidden="true" />
-          PDF on request
-        </span>
+        <span>PDF on request</span>
       )}
-      <a
-        className={styles.docAsk}
-        href={askHref}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-analytics="whatsapp_click"
-      >
+      <a href={askHref} target="_blank" rel="noopener noreferrer" data-analytics="whatsapp_click">
         Ask about this document
       </a>
     </div>
@@ -131,198 +115,145 @@ const documentationJsonLd = {
   ],
 };
 
+const docFaqs = [
+  {
+    question: "Is the ISO 9001:2015 certificate genuine and verifiable?",
+    answer:
+      "Yes. The certificate number, scope, NACE code, and validity dates are published above so a buyer's compliance team can verify them against the issuing registrar before requesting the file.",
+  },
+  {
+    question: "Can I get a batch-specific COA?",
+    answer:
+      "Yes. A material COA is shown here; a batch-level Certificate of Analysis matched to your exact order and destination is prepared on request at the RFQ stage.",
+  },
+  {
+    question: "Which compliance claims do you not make?",
+    answer:
+      "Silica gel is supplied DMF-free with SDS and COA. FDA, food-contact (FSSC 22000), pharma (USP/DMF), REACH-specific, and JEDEC certifications are not held as blanket credentials and are never claimed without valid proof for the exact product and market.",
+  },
+];
+
 export default function DocumentationPage() {
   return (
-    <main className={styles.page}>
+    <PageShell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(documentationJsonLd) }}
       />
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Documentation Center</span>
-        <h1>Verifiable proof, ready to open.</h1>
-        <p>
-          The certification and technical documents international buyers ask for,
-          in one place. Certificate details are shown in full so your compliance
-          team can verify before requesting the file.
-        </p>
-      </section>
+      <PageHero
+        scene="documents"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Documentation", href: "/documentation" },
+        ]}
+        title="Verifiable proof, ready to open."
+        lead="The certification and technical documents international buyers ask for, in one place. Certificate details are shown in full so your compliance team can verify before requesting the file."
+      >
+        <div className={heroStyles.actions}>
+          <a className={`${base.button} ${base.primary}`} href="#files">
+            Open the documents
+          </a>
+        </div>
+      </PageHero>
 
-      {/* ── ISO 9001:2015 certificate, the headline proof ── */}
-      <section className={styles.certSection} aria-label="ISO 9001:2015 certificate">
-        <article className={styles.certCard}>
-          <div className={styles.certBadge} aria-hidden="true">
-            <ShieldCheck size={30} strokeWidth={1.9} />
-            <span>ISO 9001:2015</span>
-          </div>
-          <div className={styles.certBody}>
-            <span className={styles.certEyebrow}>Quality Management Certification</span>
-            <h2>{isoCertificate.standard}</h2>
-            <p className={styles.certScope}>{isoCertificate.scope}</p>
-            <p className={styles.certBrandNote}>{isoCertificate.tradingBrandNote}</p>
-            <dl className={styles.certGrid}>
-              <div>
-                <dt>Awarded to</dt>
-                <dd>{isoCertificate.awardedTo}</dd>
+      <Section
+        title={isoCertificate.standard}
+        intro={
+          <>
+            {isoCertificate.scope} {isoCertificate.tradingBrandNote}
+          </>
+        }
+      >
+        <div className={`${kit.formCard} ${kit.certificate}`}>
+          <dl className={kit.facetList}>
+            {[
+              ["Awarded to", isoCertificate.awardedTo],
+              ["Registered address", isoCertificate.registeredAddress],
+              ["Certificate no.", isoCertificate.certificateNumber],
+              ["NACE code", isoCertificate.naceCode],
+              ["Approved", formatDate(isoCertificate.approvalDate)],
+              ["Valid to", formatDate(isoCertificate.expiryDate)],
+              ["Registrar", isoCertificate.registrar],
+              ["Accreditation", `${isoCertificate.accreditationBody}, Acc. no. ${isoCertificate.verificationAccountNo}`],
+              ["Verify at", isoCertificate.verificationUrl],
+            ].map(([label, value]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
               </div>
-              <div>
-                <dt>Registered address</dt>
-                <dd>{isoCertificate.registeredAddress}</dd>
-              </div>
-              <div>
-                <dt>Certificate no.</dt>
-                <dd>{isoCertificate.certificateNumber}</dd>
-              </div>
-              <div>
-                <dt>NACE code</dt>
-                <dd>{isoCertificate.naceCode}</dd>
-              </div>
-              <div>
-                <dt>Approved</dt>
-                <dd>{formatDate(isoCertificate.approvalDate)}</dd>
-              </div>
-              <div>
-                <dt>Valid to</dt>
-                <dd>{formatDate(isoCertificate.expiryDate)}</dd>
-              </div>
-              <div>
-                <dt>Registrar</dt>
-                <dd>{isoCertificate.registrar}</dd>
-              </div>
-              <div>
-                <dt>Accreditation</dt>
-                <dd>{isoCertificate.accreditationBody}, Acc. no. {isoCertificate.verificationAccountNo}</dd>
-              </div>
-              <div>
-                <dt>Verify at</dt>
-                <dd>{isoCertificate.verificationUrl}</dd>
-              </div>
-            </dl>
-            <div className={styles.certActions}>
-              <DocAction
-                href={isoCertificate.fileHref}
-                available={isoCertificate.fileAvailable}
-                title={`${isoCertificate.standard} certificate`}
-              />
-              <Link href="/request-a-quote" className={styles.certSecondary}>
-                Request a signed copy
-              </Link>
-            </div>
-          </div>
-        </article>
-      </section>
+            ))}
+          </dl>
+          <DocAction
+            href={isoCertificate.fileHref}
+            available={isoCertificate.fileAvailable}
+            title={`${isoCertificate.standard} certificate`}
+          />
+        </div>
+      </Section>
 
-      {/* ── Grouped document library ── */}
-      {documentGroups.map((group) => {
-        const items = documentsByType(group.key).filter((d) => d.id !== "iso-9001");
-        if (!items.length) return null;
-        return (
-          <section className={styles.docSection} key={group.key} aria-label={group.label}>
-            <div className={styles.docHead}>
-              <h2>{group.label}</h2>
-              <p>{group.blurb}</p>
-            </div>
-            <div className={styles.docGrid}>
-              {items.map((doc) => (
-                <article className={styles.docCard} key={doc.id}>
-                  <span className={styles.docIcon} aria-hidden="true">
-                    <FileText size={20} strokeWidth={1.9} />
-                  </span>
-                  <div className={styles.docMain}>
-                    <h3>{doc.title}</h3>
-                    <p>{doc.description}</p>
-                    {doc.meta?.length ? (
-                      <div className={styles.docMeta}>
-                        {doc.meta.map((m) => (
-                          <span key={m.label}>
-                            <em>{m.label}</em> {m.value}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                    {doc.appliesTo ? (
-                      <span className={styles.docApplies}>Applies to: {doc.appliesTo}</span>
-                    ) : null}
-                  </div>
-                  <DocAction href={doc.fileHref} available={doc.available} title={doc.title} />
-                </article>
-              ))}
-            </div>
-          </section>
-        );
-      })}
+      <div id="files" className={kit.anchor}>
+        {documentGroups.map((group) => {
+          const items = documentsByType(group.key).filter((d) => d.id !== "iso-9001");
+          if (!items.length) return null;
+          return (
+            <Section key={group.key} tone="tint" title={group.label} intro={group.blurb}>
+              <ul className={kit.files}>
+                {items.map((doc) => (
+                  <li key={doc.id}>
+                    <div>
+                      <h3>{doc.title}</h3>
+                      <p>{doc.description}</p>
+                      <small>
+                        {[
+                          ...(doc.meta ?? []).map((m) => `${m.label}: ${m.value}`),
+                          ...(doc.appliesTo ? [`Applies to: ${doc.appliesTo}`] : []),
+                        ].join(". ")}
+                      </small>
+                    </div>
+                    <DocAction href={doc.fileHref} available={doc.available} title={doc.title} />
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          );
+        })}
+      </div>
 
       {/* Technical figure, the RH-vs-capacity data procurement engineers expect. */}
-      <section className={styles.docSection} aria-label="Adsorption performance">
-        <div className={styles.docHead}>
-          <h2>Adsorption performance</h2>
-          <p>How much moisture silica gel holds across the relative-humidity range.</p>
-        </div>
+      <Section
+        tone="white"
+        title="Adsorption performance"
+        intro="How much moisture silica gel holds across the relative-humidity range."
+      >
         <AdsorptionIsotherm />
-      </section>
+      </Section>
 
-      {/* P2.3, connection to the rest of the web: verifiable external presence. */}
-      <section className={styles.verifySection} aria-label="Verify us elsewhere">
-        <div className={styles.docHead}>
-          <h2>Verify us elsewhere</h2>
-          <p>Independent profiles a buyer can cross-check. Real links only.</p>
-        </div>
-        <div className={styles.verifyRow}>
-          <a href="https://www.tradekey.com/product-free/Silica-Gel-Packets-Desiccant-Sachets-For-Moisture-Protection-12019655.html" target="_blank" rel="noopener noreferrer" className={styles.verifyLink}>
-            <strong>TradeKey</strong>
-            <em>B2B supplier listing</em>
-          </a>
-          <a href="https://www.linkedin.com/company/drygelworld" target="_blank" rel="noopener noreferrer" className={styles.verifyLink}>
-            <strong>LinkedIn</strong>
-            <em>Company profile</em>
-          </a>
-          <a href="https://www.youtube.com/@DryGelWorld" target="_blank" rel="noopener noreferrer" className={styles.verifyLink}>
-            <strong>YouTube</strong>
-            <em>Facility & product footage</em>
-          </a>
-          <a href="https://www.facebook.com/drygelworld" target="_blank" rel="noopener noreferrer" className={styles.verifyLink}>
-            <strong>Facebook</strong>
-            <em>Business page</em>
-          </a>
-          <a href="https://www.instagram.com/drygelworld" target="_blank" rel="noopener noreferrer" className={styles.verifyLink}>
-            <strong>Instagram</strong>
-            <em>Product updates</em>
-          </a>
-        </div>
-      </section>
+      <Section title="Verify us elsewhere" intro="Independent profiles a buyer can cross-check. Real links only.">
+        <LinkCards
+          items={[
+            {
+              href: "https://www.tradekey.com/product-free/Silica-Gel-Packets-Desiccant-Sachets-For-Moisture-Protection-12019655.html",
+              title: "TradeKey",
+              text: "B2B supplier listing",
+            },
+            { href: "https://www.linkedin.com/company/drygelworld", title: "LinkedIn", text: "Company profile" },
+            { href: "https://www.youtube.com/@DryGelWorld", title: "YouTube", text: "Facility & product footage" },
+            { href: "https://www.facebook.com/drygelworld", title: "Facebook", text: "Business page" },
+            { href: "https://www.instagram.com/drygelworld", title: "Instagram", text: "Product updates" },
+          ]}
+        />
+      </Section>
 
-      <section className={styles.ctaBanner}>
-        <div>
-          <h2>Need a document that isn&apos;t listed?</h2>
-          <p>
-            Batch-specific COAs, destination-market declarations, and private-label
-            approval packs are prepared per order. Tell us the product and market.
-          </p>
-        </div>
-        <Link href="/request-a-quote" className={styles.ctaBtn}>Request documents</Link>
-      </section>
+      <Questions title="Documentation FAQs" faqs={docFaqs} />
+      <FaqLd faqs={docFaqs} />
 
-      <FaqBlock
-        title="Documentation FAQs"
-        faqs={[
-          {
-            question: "Is the ISO 9001:2015 certificate genuine and verifiable?",
-            answer:
-              "Yes. The certificate number, scope, NACE code, and validity dates are published above so a buyer's compliance team can verify them against the issuing registrar before requesting the file.",
-          },
-          {
-            question: "Can I get a batch-specific COA?",
-            answer:
-              "Yes. A material COA is shown here; a batch-level Certificate of Analysis matched to your exact order and destination is prepared on request at the RFQ stage.",
-          },
-          {
-            question: "Which compliance claims do you not make?",
-            answer:
-              "Silica gel is supplied DMF-free with SDS and COA. FDA, food-contact (FSSC 22000), pharma (USP/DMF), REACH-specific, and JEDEC certifications are not held as blanket credentials and are never claimed without valid proof for the exact product and market.",
-          },
-        ]}
+      <Closing
+        title="Need a document that isn't listed?"
+        text="Batch-specific COAs, destination-market declarations, and private-label approval packs are prepared per order. Tell us the product and market."
+        primary={{ href: "/request-a-quote", label: "Request documents" }}
+        secondary={{ href: "/certifications", label: "What we hold" }}
       />
-    </main>
+    </PageShell>
   );
 }

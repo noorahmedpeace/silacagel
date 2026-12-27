@@ -1,5 +1,6 @@
 import Link from "next/link";
-import styles from "./cobalt-free-band.module.css";
+import kit from "@/components/site/kit.module.css";
+import { Points, Section } from "@/components/site/sections";
 
 // The cobalt-free / REACH wedge, the site's real differentiation against
 // commodity suppliers who still ship cobalt-blue indicating gel.
@@ -14,7 +15,7 @@ import styles from "./cobalt-free-band.module.css";
 //                                request and labelled as such, never hidden.
 // We say "REACH-friendly", never "REACH registered/certified" (REACH is a
 // regulation, not a mark we hold). Keep this wording; do not inflate it.
-const points = [
+export const cobaltPoints = [
   {
     title: "Orange indicating gel, cobalt-free",
     text: "Our indicating desiccant ships in cobalt-free orange: an organic indicator with the same colour-change behaviour, the REACH-friendly alternative to cobalt-blue.",
@@ -31,38 +32,16 @@ const points = [
 
 export function CobaltFreeBand() {
   return (
-    <section className={styles.band} aria-labelledby="cobalt-free-heading">
-      <div className={styles.inner}>
-        <div className={styles.intro}>
-          <p className={styles.eyebrow}>REACH-friendly by default</p>
-          <h2 id="cobalt-free-heading" className={styles.heading}>
-            Cobalt-free desiccants, without the guesswork.
-          </h2>
-          <p className={styles.lead}>
-            EU and cobalt-sensitive buyers should not have to interrogate a supplier
-            about cobalt chloride. Across our range the default is cobalt-free, and
-            where blue cobalt gel is involved, we say so up front.
-          </p>
-        </div>
-
-        <ul className={styles.grid}>
-          {points.map((p) => (
-            <li key={p.title} className={styles.point}>
-              <div>
-                <h3 className={styles.pointTitle}>{p.title}</h3>
-                <p className={styles.pointText}>{p.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        <p className={styles.footnote}>
-          Composition statement, SDS and COA supplied on request.{" "}
-          <Link href="/blog/cobalt-free-orange-vs-blue-indicating-silica-gel-safety" className={styles.link}>
-            Orange vs blue: the REACH question
-          </Link>
-        </p>
-      </div>
-    </section>
+    <Section
+      tone="tint"
+      title="Cobalt-free desiccants, without the guesswork."
+      intro="EU and cobalt-sensitive buyers should not have to interrogate a supplier about cobalt chloride. Across our range the default is cobalt-free, and where blue cobalt gel is involved, we say so up front."
+    >
+      <Points wide points={cobaltPoints} />
+      <p className={kit.tableNote}>
+        Composition statement, SDS and COA supplied on request.{" "}
+        <Link href="/blog/cobalt-free-orange-vs-blue-indicating-silica-gel-safety">Orange vs blue: the REACH question</Link>
+      </p>
+    </Section>
   );
 }

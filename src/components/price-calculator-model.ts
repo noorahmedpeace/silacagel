@@ -180,3 +180,18 @@ export const countFormatter = new Intl.NumberFormat("en-US", {
   maximumFractionDigits: 2,
   minimumFractionDigits: 0,
 });
+
+/** The WhatsApp message both calculators send, so the export desk always
+ *  receives the same fields in the same order. */
+export function buildQuoteMessage(option: PriceOption, estimate: Estimate, currency: Currency): string {
+  const total = totalFormatter(currency.locale, estimate.total).format(estimate.total);
+  return [
+    "Hello, I'm requesting an industrial Dry Gel World procurement quote.",
+    `Technical Spec: ${option.label}`,
+    `Industrial Category: ${option.groupTitle}`,
+    `Quantity Requirement: ${countFormatter.format(estimate.quantity)} units`,
+    `Verified Net Weight: ${weightFormatter.format(estimate.grams)}g (${weightFormatter.format(estimate.kilograms)}kg)`,
+    `Reference Estimate: ${currency.symbol}${total} ${currency.code}`,
+    "Please advise export quote, MOQ, lead time, documentation, and suitable shipping terms.",
+  ].join("\n");
+}

@@ -15,6 +15,11 @@ export const siteName = publicEnv("NEXT_PUBLIC_SITE_NAME", "Dry Gel World");
 export const brandName = publicEnv("NEXT_PUBLIC_BRAND_NAME", "DryGelWorld");
 
 export const brandDomain = publicEnv("NEXT_PUBLIC_BRAND_DOMAIN", "drygelworld.com");
+// "SilacaGEL" was this site's first name, on silacagel.vercel.app. On 26 Dec
+// 2026 a web search still listed that copy and an AI answer called it "a
+// different company", so the old name is declared as this company's own.
+export const formerSiteName = "SilacaGEL";
+export const brandAlternateNames = [siteName, "DryGelWorld.com", brandDomain, formerSiteName];
 
 // Hardcoded (not env-driven) on purpose: the previous NEXT_PUBLIC_DEFAULT_SEO_IMAGE
 // value pointed at the dynamic /opengraph-image route, which has been removed in

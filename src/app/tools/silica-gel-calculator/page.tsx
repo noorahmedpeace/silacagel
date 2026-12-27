@@ -12,8 +12,13 @@ import {
 import { priceGroups } from "@/lib/product-data";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
 import { seoImages } from "@/lib/seo-images";
-import shell from "../../strategy-pages.module.css";
-import styles from "./calculator-page.module.css";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import { DataTable } from "@/components/site/data-table";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Beside, Heading, PageShell, Section } from "@/components/site/sections";
 
 /**
  * The canonical silica gel calculator.
@@ -283,107 +288,102 @@ export default function SilicaGelCalculatorPage() {
   };
 
   return (
-    <main className={shell.page}>
-      <section className={shell.hero}>
-        <span className={shell.kicker}>Calculator</span>
-        <h1>Silica gel &amp; desiccant calculator: how much do you need?</h1>
-        <p className={styles.heroLead}>
-          A desiccant calculator works out how much drying agent a sealed space needs: enter
-          a piece count, a carton size, or a kilogram target, and it returns sachet quantity,
-          total desiccant weight, and an indicative order value. Built by a silica gel
-          manufacturer, using the same formats and rates we quote from.
+    <PageShell>
+      <PageHero
+        size="slim"
+        scene="jar"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Tools", href: "/tools" },
+          { name: "Silica Gel Calculator", href: pagePath },
+        ]}
+        title={<>Silica gel &amp; desiccant calculator: how much do you need?</>}
+        lead="A desiccant calculator works out how much drying agent a sealed space needs: enter a piece count, a carton size, or a kilogram target, and it returns sachet quantity, total desiccant weight, and an indicative order value."
+      >
+        <p className={heroStyles.note}>
+          Built by a silica gel manufacturer, using the same formats and rates we quote from.
         </p>
-        <div className={styles.heroActions}>
-          <a className={styles.heroPrimary} href="#calculator">
-            Use the calculator
-          </a>
-          <Link className={styles.heroSecondary} href="/request-a-quote">
-            Request a quotation
-          </Link>
-        </div>
-      </section>
+      </PageHero>
 
-      <section className={styles.toolSection} aria-label="Silica gel calculator">
-        <SilicaGelCalculator />
-        <p className={styles.toolFootnote}>
-          Sizing a full shipping container instead? The{" "}
-          <Link href="/tools/container-desiccant-calculator">
-            container desiccant calculator
-          </Link>{" "}
-          models air exchange, cargo moisture, and route climate, which a per-carton rule
-          cannot do.
-        </p>
+      <section className={kit.section} aria-label="Silica gel calculator">
+        <div className={base.wrap}>
+          <SilicaGelCalculator />
+          <p className={kit.tableNote}>
+            Sizing a full shipping container instead? The{" "}
+            <Link href="/tools/container-desiccant-calculator">container desiccant calculator</Link> models air exchange,
+            cargo moisture, and route climate, which a per-carton rule cannot do.
+          </p>
+        </div>
       </section>
 
       {/* Clarity, Aug-Sep 2026: this is the most-clicked page in Search Console,
           and not one session in 30 days went from here to /request-a-quote. The
           buyer has just produced a number; asking them to carry it to another
-          page loses them. The form is here, with the calculator's own quantity
-          field beside it. */}
-      <section className={shell.section} id="quote-form" aria-label="Request a quote">
-        <div className={shell.sectionHead}>
-          <h2>Turn that number into a price.</h2>
-          <p>
-            Send the size and quantity the calculator gave you. The Karachi factory desk
-            replies with a firm rate, MOQ, and lead time, usually within 1 hour in
-            business hours (PKT) and same day otherwise.
-          </p>
+          page loses them, so the form is here. */}
+      <section className={kit.quote} id="quote-form" aria-label="Request a quote">
+        <div className={base.wrap}>
+          <div>
+            <Heading text="Turn that number into a price." />
+            <p>
+              Send the size and quantity the calculator gave you. The Karachi factory desk replies with a firm rate, MOQ,
+              and lead time, usually within 1 hour in business hours (PKT) and same day otherwise.
+            </p>
+          </div>
+          <QuoteForm
+            title="Quote for silica gel sachets"
+            headingLevel={3}
+            compact
+            defaultProduct="Silica Gel Sachets 0.5g-20g (Precision Grade)"
+          />
         </div>
-        <QuoteForm
-          title="Quote for silica gel sachets"
-          headingLevel={3}
-          defaultProduct="Silica Gel Sachets 0.5g-20g (Precision Grade)"
+      </section>
+
+      <Section
+        id="how-much"
+        title="How much silica gel do I need?"
+        intro="There is no single number that is right for every pack, and any supplier who gives you one without asking about your packaging is guessing. Six things move the answer."
+      >
+        <DataTable
+          first="What matters"
+          columns={["Why it changes the amount"]}
+          rows={factors.map((f) => ({ label: f.label, values: [f.text] }))}
         />
-      </section>
-
-      <section className={shell.section} id="how-much">
-        <div className={shell.sectionHead}>
-          <h2>How much silica gel do I need?</h2>
-          <p>
-            There is no single number that is right for every pack, and any supplier who
-            gives you one without asking about your packaging is guessing. Six things move
-            the answer.
-          </p>
-        </div>
-        <div className={shell.grid}>
-          {factors.map((f) => (
-            <article className={shell.card} key={f.label}>
-              <span>{f.label}</span>
-              <p>{f.text}</p>
-            </article>
-          ))}
-        </div>
-        <p className={styles.prose}>
-          The practical approach for most buyers: use the planning rate above to get a
-          defensible starting quantity, then adjust for your route and barrier material. If
-          the cargo is high-value or the voyage is long, ask us to review the specification
-          before you commit to a production run - that review is free and it is faster than
-          a claim.
+        <p className={kit.prose}>
+          The practical approach for most buyers: use the planning rate above to get a defensible starting quantity, then
+          adjust for your route and barrier material. If the cargo is high-value or the voyage is long, ask us to review
+          the specification before you commit to a production run. That review is free and it is faster than a claim.
         </p>
-      </section>
+      </Section>
 
-      <section className={shell.section} id="method">
-        <div className={shell.sectionHead}>
-          <h2>How the calculation works</h2>
-          <p>
-            Nothing here is hidden. These are the exact formulas the tool runs, and the
-            worked examples come from the same code that produces your result.
-          </p>
-        </div>
-
-        <div className={styles.methodGrid}>
-          <article className={styles.method}>
+      <Beside
+        title="Ready to send it?"
+        text="The export quote form asks for exactly what a supplier needs to price your order."
+        primary={{ href: "/request-a-quote", label: "Request a quotation" }}
+        secondary={{ href: "/pricing", label: "See the price list" }}
+      >
+        <DetailRows>
+          <DetailRow
+            id="method"
+            title="How the calculation works"
+            answer={`The exact formulas, including the ${GRAMS_PER_CUBIC_FOOT} g per cubic foot planning rate`}
+          >
+            <p>
+              Nothing here is hidden. These are the exact formulas the tool runs, and the worked examples come from the
+              same code that produces your result.
+            </p>
+            <div className={kit.blocks}>
+              <div>
             <h3>From a piece count</h3>
-            <p className={styles.formula}>pieces x sachet grams = total grams</p>
+            <p className={kit.formula}>pieces x sachet grams = total grams</p>
             <p>
               {n0(EX_PIECES)} x {EX_SACHET_G} gm ={" "}
               <strong>{n0(exQuantityGrams)} g</strong> of silica gel. Multiply the piece
               count by the unit rate for the indicative order value.
             </p>
-          </article>
-          <article className={styles.method}>
+          </div>
+          <div>
             <h3>From a carton size</h3>
-            <p className={styles.formula}>
+            <p className={kit.formula}>
               (L x W x H) / 28,316.85 = ft&sup3; &nbsp;·&nbsp; ft&sup3; x{" "}
               {GRAMS_PER_CUBIC_FOOT} = grams
             </p>
@@ -394,80 +394,61 @@ export default function SilicaGelCalculatorPage() {
               {n0(exCartonSachets)} x {EX_CARTON.sachet} gm sachets once you round up. Use
               1,728 as the divisor when measuring in inches.
             </p>
-          </article>
-          <article className={styles.method}>
+          </div>
+          <div>
             <h3>From a weight target</h3>
-            <p className={styles.formula}>total grams / sachet grams = pieces</p>
+            <p className={kit.formula}>total grams / sachet grams = pieces</p>
             <p>
               {EX_KG} kg of {EX_PAPER_SACHET_G} gm paper sachets is{" "}
               <strong>{n0(exWeightPieces)} pieces</strong>. This one rounds up, so you
               always reach the weight you asked for rather than falling just under it.
             </p>
-          </article>
-        </div>
-
-        <p className={styles.caveat}>
+          </div>
+        
+            </div>
+            <p>
           <strong>What the {GRAMS_PER_CUBIC_FOOT} g/ft&sup3; figure is, honestly.</strong> It
           is a long-standing packing rule of thumb for cartons that are opened and closed
           repeatedly - not a laboratory-derived constant, and not a substitute for a
           moisture-load calculation on a sealed pack. It is a good planning basis and a poor
           specification. Where the difference matters, ask for a technical recommendation.
         </p>
-      </section>
+          </DetailRow>
 
-      <section className={shell.section} id="size-guide">
-        <div className={shell.sectionHead}>
-          <h2>Silica gel sachet and pack size guide</h2>
-          <p>
-            Every format we manufacture, with the total desiccant weight at three common
-            order quantities. These are the same formats the calculator offers. Note that
-            the Bulk &amp; Strip group is not sachets: those are large packs and container
-            strips, sized for master cartons and container loads rather than for dropping
-            inside a retail box.
-          </p>
-        </div>
-
-        <div className={styles.tableWrap} tabIndex={0} role="region" aria-label="Sachet and pack size guide, scrollable">
-          <table className={styles.table}>
-            <caption className={styles.tableCaption}>
-              Total desiccant weight by format and order quantity
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Size</th>
-                <th scope="col">Format type</th>
-                <th scope="col">Typical use</th>
-                {SAMPLE_COUNTS.map((c) => (
-                  <th scope="col" key={c} className={styles.numeric}>
-                    {c.toLocaleString("en-US")} pcs
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {priceGroups.flatMap((group) =>
-                group.items.map((item) => (
-                  <tr key={`${group.title}-${item.label}`}>
-                    <th scope="row">{item.label}</th>
-                    <td>{group.title}</td>
-                    <td className={styles.useCell}>{SIZE_GUIDE_USE[group.title] ?? group.note}</td>
-                    {SAMPLE_COUNTS.map((count) => {
+          <DetailRow
+            id="size-guide"
+            title="Silica gel sachet and pack size guide"
+            answer="Total desiccant weight for every format at three common order quantities"
+          >
+            <p>
+              Every format we manufacture, with the total desiccant weight at three common order quantities. These are
+              the same formats the calculator offers. Note that the Bulk &amp; Strip group is not sachets: those are large
+              packs and container strips, sized for master cartons and container loads rather than for dropping inside a
+              retail box.
+            </p>
+            <DataTable
+              inRow
+              first="Size"
+              columns={["Format and typical use", ...SAMPLE_COUNTS.map((c) => `${c.toLocaleString("en-US")} pcs`)]}
+              rows={priceGroups.flatMap((group) =>
+                group.items.map((item) => ({
+                  label: item.label,
+                  values: [
+                    <span key="use">
+                      {group.title}
+                      <small>{SIZE_GUIDE_USE[group.title] ?? group.note}</small>
+                    </span>,
+                    ...SAMPLE_COUNTS.map((count) => {
                       const grams = item.grams * count;
-                      return (
-                        <td key={count} className={styles.numeric}>
-                          {grams >= 1000
-                            ? `${(grams / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`
-                            : `${grams.toLocaleString("en-US", { maximumFractionDigits: 1 })} g`}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                )),
+                      return grams >= 1000
+                        ? `${(grams / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })} kg`
+                        : `${grams.toLocaleString("en-US", { maximumFractionDigits: 1 })} g`;
+                    }),
+                  ],
+                })),
               )}
-            </tbody>
-          </table>
-        </div>
-        <p className={styles.prose}>
+            />
+            <p>
           Weights are exact arithmetic on the fill size. We publish no moisture-capacity
           figure per sachet, because adsorption depends on temperature and relative humidity
           rather than on the packet alone - the{" "}
@@ -475,43 +456,41 @@ export default function SilicaGelCalculatorPage() {
           <Link href="/documentation">technical documentation</Link> carry the material
           specifications.
         </p>
-      </section>
+          </DetailRow>
 
-      <section className={shell.section} id="applications">
-        <div className={shell.sectionHead}>
-          <h2>Desiccant quantities by application</h2>
-          <p>
-            How buyers in each sector actually approach the question. Silica gel is not the
-            right answer everywhere - for very high moisture loads in containers, calcium
-            chloride absorbs several times its own weight and is usually the better tool.
-          </p>
-        </div>
-        <div className={shell.grid}>
-          {applications.map((a) => (
-            <article className={shell.card} key={a.title}>
-              {/* A real h3, not a styled span. These are the long-tail
-                  questions buyers actually type - "how much silica gel for
-                  electronics" - so they belong in the heading outline where
-                  both a reader scanning and a crawler parsing will find them. */}
-              <h3 className={styles.appHeading}>{a.title}</h3>
-              <p>{a.text}</p>
-              <p className={styles.cardLink}>
-                <Link href={a.href}>{a.anchor}</Link>
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+          <DetailRow
+            id="applications"
+            title="Desiccant quantities by application"
+            answer="Electronics, leather, garments, pharma and more"
+          >
+            <p>
+              How buyers in each sector actually approach the question. Silica gel is not the right answer everywhere: for
+              very high moisture loads in containers, calcium chloride absorbs several times its own weight and is usually
+              the better tool.
+            </p>
+            <div className={kit.blocks}>
+              {applications.map((a) => (
+                // Real h3s: these are the long-tail questions buyers type.
+                <div key={a.title}>
+                  <h3>{a.title}</h3>
+                  <p>
+                    {a.text} <Link href={a.href}>{a.anchor}</Link>
+                  </p>
+                </div>
+              ))}
+            </div>
+          </DetailRow>
 
-      <section className={shell.section} id="containers">
-        <div className={shell.sectionHead}>
-          <h2>How much desiccant does a shipping container need?</h2>
-          <p>
-            A different question with a different answer, and it deserves its own tool rather
-            than a rule of thumb stretched past its limits.
-          </p>
-        </div>
-        <p className={styles.prose}>
+          <DetailRow
+            id="containers"
+            title="How much desiccant does a shipping container need?"
+            answer="A different question, with its own calculator"
+          >
+            <p>
+              A different question with a different answer, and it deserves its own tool rather than a rule of thumb
+              stretched past its limits.
+            </p>
+            <p>
           A 20 ft or 40 ft container is not simply a very large carton. Its requirement is
           driven by the moisture the cargo itself carries (timber, agricultural goods, and
           textiles release a great deal), by daily air exchange through vents and door seals,
@@ -519,7 +498,7 @@ export default function SilicaGelCalculatorPage() {
           voyage. Those variables interact, which is why a per-cubic-foot rate gives the
           wrong answer at container scale.
         </p>
-        <p className={styles.prose}>
+<p>
           The{" "}
           <Link href="/tools/container-desiccant-calculator">
             container desiccant calculator
@@ -533,52 +512,53 @@ export default function SilicaGelCalculatorPage() {
           <Link href="/blog/container-rain-prevention">container rain and how to prevent it</Link>{" "}
           explains the failure this is all guarding against.
         </p>
-      </section>
+          </DetailRow>
 
-      <section className={shell.section} id="procurement">
-        <div className={shell.sectionHead}>
-          <h2>What to send a silica gel supplier</h2>
-          <p>
-            A quotation is only as good as the brief. Sending these eight things with the
-            first email removes a round trip and gets you a firm price rather than a range.
-          </p>
-        </div>
-        <ol className={styles.checklist}>
+          <DetailRow
+            id="procurement"
+            title="What to send a silica gel supplier"
+            answer="Eight things that get you a firm price on the first reply"
+          >
+            <p>
+              A quotation is only as good as the brief. Sending these eight things with the first email removes a round
+              trip and gets you a firm price rather than a range.
+            </p>
+            <ol className={kit.bullets}>
           <li>
-            <strong>Sachet size and format</strong> - the fill weight and whether you need PP,
+            <strong>Sachet size and format</strong>: the fill weight and whether you need PP,
             paper, or non-woven. Your calculator result above answers this.
           </li>
           <li>
-            <strong>Quantity</strong> - in pieces, and the total weight if you know it. Both,
+            <strong>Quantity</strong>: in pieces, and the total weight if you know it. Both,
             ideally: the mismatch between the two is the most common quoting error.
           </li>
           <li>
-            <strong>Application and packaging</strong> - what the desiccant is protecting and
+            <strong>Application and packaging</strong>: what the desiccant is protecting and
             what it sits inside.
           </li>
           <li>
-            <strong>Destination and Incoterm</strong> - EXW Karachi, FOB Karachi, CIF to your
-            port. This changes the price more than most buyers expect.
+            <strong>Destination</strong>: international orders are quoted FOB Karachi, and your
+            forwarder arranges the freight from there.
           </li>
           <li>
-            <strong>Documentation</strong> - whether you need{" "}
+            <strong>Documentation</strong>: whether you need{" "}
             <Link href="/documentation">COA and SDS</Link>, and any customs paperwork your
             destination requires.
           </li>
           <li>
-            <strong>Printing or private label</strong> - stock sachets or{" "}
+            <strong>Printing or private label</strong>: stock sachets or{" "}
             <Link href="/private-label">buyer-branded packets</Link> with your artwork.
           </li>
           <li>
-            <strong>Repeat volume</strong> - a monthly or quarterly programme prices
+            <strong>Repeat volume</strong>: a monthly or quarterly programme prices
             differently from a one-off.
           </li>
           <li>
-            <strong>Timeline</strong> - your required dispatch date, so lead time is quoted
+            <strong>Timeline</strong>: your required dispatch date, so lead time is quoted
             against something real.
           </li>
         </ol>
-        <p className={styles.prose}>
+            <p>
           Ready to send it? The{" "}
           <Link href="/request-a-quote">export quote request form</Link> asks for exactly these
           fields, or compare formats first on the{" "}
@@ -586,35 +566,20 @@ export default function SilicaGelCalculatorPage() {
           <Link href="/bulk-silica-gel-desiccant">bulk silica gel desiccant</Link> page covers
           how repeat supply is structured.
         </p>
-      </section>
+          </DetailRow>
 
-      <section className={shell.section} id="faq">
-        <div className={shell.sectionHead}>
-          <h2>Silica gel calculation FAQs</h2>
-        </div>
-        <div className={styles.faqList}>
-          {faqs.map((f) => (
-            <details className={styles.faq} key={f.q}>
-              <summary>
-                <h3>{f.q}</h3>
-              </summary>
-              <p>{f.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
-
-      <section className={shell.section} id="about-this-tool">
-        <div className={shell.sectionHead}>
-          <h2>Who built this, and what it does not do</h2>
-        </div>
-        <p className={styles.prose}>
+          <DetailRow
+            id="about-this-tool"
+            title="Who built this, and what it does not do"
+            answer="Made by the factory, with its limits stated"
+          >
+            <p>
           DryGelWorld (Kamran Enterprises) has manufactured silica gel in Karachi since 1983
           and is certified to ISO 9001:2015. The formats, fill weights, and reference rates in
           this calculator are the ones we quote from - it is not a generic tool built on
           borrowed numbers, which is why the arithmetic is shown rather than hidden.
         </p>
-        <p className={styles.prose}>
+<p>
           What it does: converts between piece counts, carton volumes, total weights, and
           indicative order values, using published formats and rates. What it does not do: it
           does not perform a moisture-load calculation on a sealed barrier pack, it does not
@@ -626,13 +591,22 @@ export default function SilicaGelCalculatorPage() {
           <Link href="/silica-gel-manufacturer-pakistan">manufacturer</Link> would rather
           size it properly than replace a damaged shipment.
         </p>
-      </section>
+          </DetailRow>
+        </DetailRows>
+      </Beside>
+
+      <div id="faq">
+        <Questions
+          title="Silica gel calculation FAQs"
+          faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))}
+        />
+      </div>
 
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-    </main>
+    </PageShell>
   );
 }

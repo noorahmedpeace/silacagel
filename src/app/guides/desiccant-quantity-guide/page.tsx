@@ -1,11 +1,15 @@
+import base from "@/components/catalog/base.module.css";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { absoluteUrl, authorJsonLd, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { defaultAuthorSlug, getAuthor } from "@/lib/authors";
 import { seoImages } from "@/lib/seo-images";
-import styles from "../../strategy-pages.module.css";
-import st from "../../stickers.module.css";
+import kit from "@/components/site/kit.module.css";
+import { DataTable } from "@/components/site/data-table";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Closing, LinkCards, PageShell, Reading } from "@/components/site/sections";
 
 const GUIDE_PATH = "/guides/desiccant-quantity-guide";
 const GUIDE_TITLE = "Desiccant Quantity Guide: How Much Does Your Shipment Need?";
@@ -245,28 +249,41 @@ export default function DesiccantQuantityGuidePage() {
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Buyer Guide</span>
-        <h1>Desiccant quantity guide: how much does your shipment need?</h1>
-        <p>
-          There is no universal desiccant quantity - the right dose depends on container volume,
-          cargo, wood moisture, route, duration, packaging, and the desiccant&apos;s own capacity.
-          This guide walks through each factor, the format choices, placement, and exactly what an
-          export quotation needs, so the number you order is the number your cargo actually
-          requires.
-        </p>
-        <div className={st.row} aria-hidden="true">
-          <span className={`${st.sticker} ${st.tiltL}`}>No universal dose</span>
-          <span className={`${st.sticker} ${st.brand} ${st.tiltR}`}>7 sizing factors</span>
-          <span className={`${st.sticker} ${st.accent} ${st.tiltL}`}>Free calculator inside</span>
+    <PageShell>
+      <PageHero
+        size="slim"
+        scene="post-how-many-desiccant-packets-per-box-calculation-guide"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Guides", href: "/guides" },
+          { name: "Desiccant Quantity Guide", href: GUIDE_PATH },
+        ]}
+        title="Desiccant quantity guide: how much does your shipment need?"
+        lead="There is no universal desiccant quantity: the right dose depends on container volume, cargo, wood moisture, route, duration, packaging, and the desiccant's own capacity. This guide walks through each factor, the format choices, placement, and exactly what an export quotation needs."
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/tools/container-desiccant-calculator" className={`${base.button} ${base.primary}`}>
+            Container calculator
+          </Link>
+          <Link href="/tools/silica-gel-calculator" className={`${base.button} ${base.ghost}`}>
+            Carton calculator
+          </Link>
         </div>
-      </section>
+      </PageHero>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>What causes container rain.</h2>
-          <p>
+      <Reading
+        label="In this guide"
+        contents={[{ id: "container-rain", label: "What causes container rain." }, { id: "seven-factors", label: "The seven factors that set the quantity." }, { id: "estimate", label: "How to estimate your requirement." }, { id: "formats", label: "Hanging strips vs bags vs sachets." }, { id: "placement", label: "Placement inside the container." }, { id: "validation", label: "When to request technical validation." }, { id: "checklist", label: "The pre-quote checklist." }, { id: "mistakes", label: "Common mistakes." }, { id: "next-steps", label: "Next steps." }, { id: "references", label: "References." }]}
+        offer={{
+          title: "Run your own numbers.",
+          text: "The calculator uses the same math as this guide and shows every step.",
+          primary: { href: "/tools/container-desiccant-calculator", label: "Open the calculator" },
+          secondary: { href: "/request-a-quote", label: "Request a quote" },
+        }}
+      >
+          <section id="container-rain">
+            <h2>What causes container rain.</h2>
+            <p>
             A loaded container seals in warm, humid air - at 30°C and 80% relative humidity, a 40ft
             box holds close to 1.5 kg of water as vapor. At sea the steel shell cools faster than
             the air inside it each night; when the roof drops below the dew point, that vapor
@@ -275,58 +292,38 @@ export default function DesiccantQuantityGuidePage() {
             water comes from three places: the air sealed in at loading, the daily leakage, and the
             cargo itself - including its pallets. Wet cartons, mold, mildew, rust, and label damage
             discovered at destination are the usual result. The{" "}
-            <Link className={styles.textLink} href="/blog/container-rain-prevention">
+            <Link href="/blog/container-rain-prevention">
               container rain prevention guide
             </Link>{" "}
             covers the mechanism in depth.
           </p>
-        </div>
-        <figure className={styles.articleVisual}>
-          <Image
-            src={GUIDE_IMAGE.src}
-            alt={GUIDE_IMAGE.alt}
-            title={GUIDE_IMAGE.title}
-            width={GUIDE_IMAGE.width}
-            height={GUIDE_IMAGE.height}
-            className={styles.articleVisualImage}
-            sizes="(max-width: 900px) 100vw, 1080px"
-          />
-          <figcaption>{GUIDE_IMAGE.caption}</figcaption>
-        </figure>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>The seven factors that set the quantity.</h2>
-          <p>
+            <figure>
+              <div className={kit.photo}>
+                <Image
+                  src="/seo-images/shipping-container-humidity-damage-prevention.webp"
+                  alt={GUIDE_IMAGE.alt}
+                  title={GUIDE_IMAGE.title}
+                  fill
+                  sizes="(max-width: 1023px) 100vw, 760px"
+                />
+              </div>
+            </figure>
+          </section>
+          <section id="seven-factors">
+            <h2>The seven factors that set the quantity.</h2>
+            <p>
             Every serious dosage estimate weighs the same inputs. If a supplier quotes you a
             quantity without asking about most of these, treat the number with suspicion.
           </p>
-        </div>
-        <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Quantity factors table, scrollable">
-          <table className={styles.dataTable} aria-label="Factors that determine desiccant quantity">
-            <thead>
-              <tr>
-                <th scope="col">Factor</th>
-                <th scope="col">Why it changes the dose</th>
-              </tr>
-            </thead>
-            <tbody>
-              {quantityFactors.map((row) => (
-                <tr key={row.factor}>
-                  <th scope="row">{row.factor}</th>
-                  <td>{row.effect}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>How to estimate your requirement.</h2>
-          <p>
+            <DataTable
+              first="Factor"
+              columns={["Why it changes the dose"]}
+              rows={quantityFactors.map((row) => ({ label: row.factor, values: [row.effect] }))}
+            />
+          </section>
+          <section id="estimate">
+            <h2>How to estimate your requirement.</h2>
+            <p>
             The estimation logic is: work out the grams of water the container must control (trapped
             air + daily leakage + cargo and wood moisture), then divide by the desiccant&apos;s
             working capacity (~300 g of water per kg for container-grade silica gel) and round up.
@@ -334,17 +331,17 @@ export default function DesiccantQuantityGuidePage() {
             40ft - low end for short dry routes with inert cargo, high end for long tropical routes
             with hygroscopic cargo, and above the band when undried wood or a near-50-day voyage
             stacks the load. The{" "}
-            <Link className={styles.textLink} href="/tools/container-desiccant-calculator">
+            <Link href="/tools/container-desiccant-calculator">
               container desiccant calculator
             </Link>{" "}
             runs this exact math from your own inputs and shows every step. For carton-level
             sachets, use the{" "}
-            <Link className={styles.textLink} href="/tools/silica-gel-calculator">
+            <Link href="/tools/silica-gel-calculator">
               silica gel calculator
             </Link>{" "}
             and the{" "}
             <Link
-              className={styles.textLink}
+             
               href="/blog/how-many-desiccant-packets-per-box-calculation-guide"
             >
               packets-per-box guide
@@ -352,60 +349,37 @@ export default function DesiccantQuantityGuidePage() {
             . If your buyer&apos;s specification is written in DIN 55473 units, convert at ~33 g of
             silica gel per unit - the{" "}
             <Link
-              className={styles.textLink}
+             
               href="/blog/desiccant-units-explained-din-55473-and-unit-sizing"
             >
               DIN 55473 units guide
             </Link>{" "}
             shows how.
           </p>
-          <span className={st.stamp}>Planning bands, not guarantees</span>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Hanging strips vs bags vs sachets.</h2>
-          <p>Three formats, three different jobs - most protected shipments combine two of them.</p>
-        </div>
-        <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Format comparison table, scrollable">
-          <table className={styles.dataTable} aria-label="Desiccant format comparison">
-            <thead>
-              <tr>
-                <th scope="col">Format</th>
-                <th scope="col">What it is</th>
-                <th scope="col">When to use it</th>
-              </tr>
-            </thead>
-            <tbody>
-              {formats.map((row) => (
-                <tr key={row.format}>
-                  <th scope="row">{row.format}</th>
-                  <td>{row.whatItIs}</td>
-                  <td>{row.whenToUse}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p>
+          </section>
+          <section id="formats">
+            <h2>Hanging strips vs bags vs sachets.</h2>
+            <p>Three formats, three different jobs - most protected shipments combine two of them.</p>
+            <DataTable
+              first="Format"
+              columns={["What it is", "When to use it"]}
+              rows={formats.map((row) => ({ label: row.format, values: [row.whatItIs, row.whenToUse] }))}
+            />
+            <p>
           Strip formats and export supply are covered on the{" "}
-          <Link className={styles.textLink} href="/shipping-container-desiccant-supplier">
+          <Link href="/shipping-container-desiccant-supplier">
             shipping container desiccant supplier
           </Link>{" "}
           page; sachet sizes and packet options are on the{" "}
-          <Link className={styles.textLink} href="/silica-gel-packets">
+          <Link href="/silica-gel-packets">
             silica gel packets
           </Link>{" "}
           page.
         </p>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Placement inside the container.</h2>
-        </div>
-        <ul className={styles.bulletList}>
+          </section>
+          <section id="placement">
+            <h2>Placement inside the container.</h2>
+            <ul className={kit.bullets}>
           <li>
             Hang strips evenly along the ceiling line and upper corrugations - condensation forms at
             the roof, so the desiccant belongs above the cargo, distributed rather than clustered.
@@ -428,119 +402,96 @@ export default function DesiccantQuantityGuidePage() {
             load outruns two months of daily leakage on a tropical lane.
           </li>
         </ul>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>When to request technical validation.</h2>
-          <p>
+          </section>
+          <section id="validation">
+            <h2>When to request technical validation.</h2>
+            <p>
             A calculator estimate is the right starting point for general cargo. Ask the supplier to
             validate the dosage against product specifications and your actual shipment conditions
             when any of these apply:
           </p>
-        </div>
-        <ul className={styles.bulletList}>
+<ul className={kit.bullets}>
           <li>High-value or moisture-critical cargo: pharma, electronics, leather, precision instruments.</li>
           <li>A buyer specification that names DIN 55473 units, MIL-D-3464, or a specific desiccant grade.</li>
           <li>Voyage duration beyond ~50 days, or multi-leg routings with long port dwell.</li>
           <li>A previous shipment on the lane arrived with moisture damage.</li>
           <li>Unusual stows: part-loaded containers, drummed or bagged hygroscopic bulk, mixed consolidations.</li>
         </ul>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>The pre-quote checklist.</h2>
-          <p>
+          </section>
+          <section id="checklist">
+            <h2>The pre-quote checklist.</h2>
+            <p>
             Send these eight points with your enquiry and the quotation can state a confirmed
             dosage instead of a guess. Copy the list into your RFQ email.
           </p>
-        </div>
-        <ul className={st.checkList}>
+<ul className={kit.bullets}>
           {rfqChecklist.map((item) => (
             <li key={item}>{item}</li>
           ))}
         </ul>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Common mistakes.</h2>
-        </div>
-        <div className={styles.grid}>
-          {mistakes.map((m) => (
-            <article className={styles.card} key={m.title}>
-              <h3>{m.title}</h3>
-              <p>{m.detail}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Desiccant quantity FAQ.</h2>
-        </div>
-        <div className={styles.grid}>
-          {faqs.map((f) => (
-            <article className={styles.card} key={f.q}>
-              <h3>{f.q}</h3>
-              <p>{f.a}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Next steps.</h2>
-          <p>Turn the estimate into a confirmed export quotation.</p>
-        </div>
-        <div className={styles.grid}>
-          <Link className={styles.card} href="/tools/container-desiccant-calculator">
-            <span>Tool</span>
-            <h3>Container desiccant calculator</h3>
-            <p>Run the estimate for your own container, cargo, route, and duration.</p>
-          </Link>
-          <Link className={styles.card} href="/shipping-container-desiccant-supplier">
-            <span>Supply</span>
-            <h3>Container desiccant supplier</h3>
-            <p>Strip formats, bag options, and export supply from Karachi.</p>
-          </Link>
-          <Link className={styles.card} href="/silica-gel-packets">
-            <span>Sachets</span>
-            <h3>Silica gel packets</h3>
-            <p>Carton-level sachet sizes for the goods inside each box.</p>
-          </Link>
-          <Link className={styles.card} href="/request-a-quote">
-            <span>RFQ</span>
-            <h3>Request a quote</h3>
-            <p>Send the checklist above for a confirmed dosage and price - sample material is free (200-300 g; you pay the courier).</p>
-          </Link>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>References.</h2>
-        </div>
-        <ul className={styles.bulletList}>
+          </section>
+          <section id="mistakes">
+            <h2>Common mistakes.</h2>
+            <div className={kit.terms}>
+              {mistakes.map((m) => (
+                <div key={m.title}>
+                  <h3>{m.title}</h3>
+                  <p>{m.detail}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+          <section id="next-steps">
+            <h2>Next steps.</h2>
+            <p>Turn the estimate into a confirmed export quotation.</p>
+            <LinkCards
+              items={[
+                {
+                  href: "/tools/container-desiccant-calculator",
+                  title: "Container desiccant calculator",
+                  text: "Run the estimate for your own container, cargo, route, and duration.",
+                },
+                {
+                  href: "/shipping-container-desiccant-supplier",
+                  title: "Container desiccant supplier",
+                  text: "Strip formats, bag options, and export supply from Karachi.",
+                },
+                {
+                  href: "/silica-gel-packets",
+                  title: "Silica gel packets",
+                  text: "Carton-level sachet sizes for the goods inside each box.",
+                },
+              ]}
+            />
+          </section>
+          <section id="references">
+            <h2>References.</h2>
+            <ul className={kit.bullets}>
           {sources.map((s) => (
             <li key={s.href}>
-              <a className={styles.textLink} href={s.href} target="_blank" rel="noopener noreferrer">
+              <a href={s.href} target="_blank" rel="noopener noreferrer">
                 {s.label}
-              </a>{" "}
-              - {s.publisher}
+              </a>, {s.publisher}
             </li>
           ))}
         </ul>
-      </section>
+          </section>
+      </Reading>
+
+      <Questions title="Desiccant quantity FAQ." faqs={faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+
+      <Closing
+        title="Request a quote"
+        text="Send the checklist above for a confirmed dosage and price. Sample material is free (200-300 g; you pay the courier)."
+        primary={{ href: "/request-a-quote", label: "Request a quote" }}
+        secondary={{ href: "/samples", label: "Order free samples" }}
+      />
 
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-    </main>
+    </PageShell>
   );
 }

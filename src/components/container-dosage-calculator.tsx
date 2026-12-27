@@ -155,7 +155,6 @@ export function ContainerDosageCalculator() {
     <div className={styles.wrapper}>
       <div className={styles.card}>
         <div className={styles.head}>
-          <p className={styles.kicker}>Free buyer tool</p>
           <h2>Container Desiccant Calculator</h2>
           <p className={styles.sub}>
             Estimate the desiccant kg your container needs from its size, cargo, packaging, pallets,

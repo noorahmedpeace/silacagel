@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { productCatalog } from "@/lib/product-data";
 import { absoluteUrl, breadcrumbJsonLd, pageOpenGraph, siteName } from "@/lib/seo";
 import { seoImages } from "@/lib/seo-images";
-import shared from "../shared-page.module.css";
-import { FaqBlock } from "@/components/faq-block";
 import { HowToOrder } from "@/components/how-to-order";
-import { CobaltFreeBand } from "@/components/cobalt-free-band";
-import { ProductGrid } from "./product-grid";
+import { RevealRoot } from "@/components/ui/reveal-root";
+import base from "@/components/catalog/base.module.css";
+import { CobaltBeads } from "@/components/catalog/cobalt-beads";
+import { FaqSection } from "@/components/catalog/faq-section";
+import { FormatLineup } from "@/components/catalog/format-lineup";
+import { ProductCatalogue } from "@/components/catalog/product-catalogue";
 
 const productsFaqs = [
   {
@@ -42,27 +43,14 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main className={shared.page}>
-      <section className={shared.hero}>
-        <span className={shared.kicker}>Product Catalog</span>
-        <h1>Choose the right moisture control format for your workflow.</h1>
-        <p>
-          Every format in one place, from{" "}
-          <Link href="/silica-gel-packets">sachets</Link> to{" "}
-          <Link href="/shipping-container-desiccant-supplier">container strips</Link> and{" "}
-          <Link href="/bulk-silica-gel-desiccant">bulk supply</Link>. Open a category for specs and pricing, or
-          start with <Link href="/silica-gel">how silica gel works</Link>.
-        </p>
-      </section>
-
-      <HowToOrder />
-
-      <ProductGrid />
-
-      <CobaltFreeBand />
-
-      <FaqBlock title="Silica gel & desiccant product FAQs" faqs={productsFaqs} />
-
+    <RevealRoot className={base.shell}>
+      <main>
+        <FormatLineup productCount={productCatalog.length} />
+        <ProductCatalogue />
+        <HowToOrder />
+        <CobaltBeads />
+        <FaqSection title="Silica gel & desiccant product FAQs" faqs={productsFaqs} />
+      </main>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -100,6 +88,15 @@ export default function ProductsPage() {
                   url: absoluteUrl(`/products/${product.slug}`),
                 })),
               },
+              {
+                "@type": "FAQPage",
+                "@id": `${absoluteUrl("/products")}#faq`,
+                mainEntity: productsFaqs.map((faq) => ({
+                  "@type": "Question",
+                  name: faq.question,
+                  acceptedAnswer: { "@type": "Answer", text: faq.answer },
+                })),
+              },
               breadcrumbJsonLd([
                 { name: "Home", href: "/" },
                 { name: "Products", href: "/products" },
@@ -108,6 +105,6 @@ export default function ProductsPage() {
           }),
         }}
       />
-    </main>
+    </RevealRoot>
   );
 }

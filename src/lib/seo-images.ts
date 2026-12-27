@@ -88,7 +88,7 @@ export const seoImages = {
     alt: "Global silica gel export logistics desk with desiccant sachets, documents, pallets, and port cargo",
     title: "Global export logistics for silica gel desiccant supply",
     caption:
-      "Export logistics visual for silica gel RFQs, documents, destination markets, pallet planning, and FOB or CIF quote discussions.",
+      "Export logistics visual for silica gel RFQs, documents, destination markets, pallet planning, and FOB Karachi quotes.",
     ...seoImageSize,
   },
   silicaGelVsClay: {

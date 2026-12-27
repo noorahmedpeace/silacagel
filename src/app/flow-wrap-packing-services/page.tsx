@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FaqBlock } from "@/components/faq-block";
-import { MachineShowcase } from "@/components/machine-showcase";
-import { PackagingPlanner } from "@/components/packaging-planner";
 import { absoluteUrl, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { whatsappNumber } from "@/lib/product-data";
-import styles from "../contract-packaging-services/page.module.css";
+import { MachineShowcase } from "@/components/machine-showcase";
+import { PackagingPlanner } from "@/components/packaging-planner";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { FaqLd, Questions } from "@/components/site/questions";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import { Beside, Cards, LinkPills, PageShell, Section } from "@/components/site/sections";
+import { DataTable } from "@/components/site/data-table";
 
 // HONESTY RULES: ISO 9001:2015 only; no food runs until an SFA-licensed
 // premises exists (stated plainly). Published spec envelope is the machine
@@ -134,24 +139,23 @@ export default function FlowWrapPackingPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <header className={styles.hero}>
-        <p className={styles.kicker}>Precision Flow-Wrap Co-Packing · ISO 9001:2015</p>
-        <h1>Flow wrap (pillow pack) contract packing services in Pakistan.</h1>
-        <p className={styles.lead}>
-          Horizontal flow wrapping for manufacturers and brands: your solid product sealed in a
-          printed or plain film envelope, fin seal, crimped ends, date-coded, at machine speed
-          with per-pack consistency. B2B production runs with MOQ, from our Karachi facility,
-          under ISO 9001:2015. We publish our specs and our limits; most co-packers hide both.
-        </p>
-        <div className={styles.heroActions}>
-          <a href="#packaging-quote" className={styles.primaryCta}>
+      <PageHero
+        scene="line"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Flow Wrap Packing Services", href: "/flow-wrap-packing-services" },
+        ]}
+        title="Flow wrap (pillow pack) contract packing services in Pakistan."
+        lead="Horizontal flow wrapping for manufacturers and brands: your solid product sealed in a printed or plain film envelope, fin seal, crimped ends, date-coded, with per-pack consistency. We publish our specs and our limits."
+      >
+        <div className={heroStyles.actions}>
+          <a href="#packaging-quote" className={`${base.button} ${base.primary}`}>
             Request Flow Wrap Quote
           </a>
           <a
@@ -160,67 +164,52 @@ export default function FlowWrapPackingPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.ghostCta}
+            className={`${base.button} ${base.ghost}`}
           >
             WhatsApp the packing desk
           </a>
         </div>
-        <div className={styles.proofRow}>
-          <span className={styles.proofChip}>ISO 9001:2015 · Cert #9101225</span>
-          <span className={styles.proofChip}>For manufacturers &amp; brands · MOQ applies</span>
-          <span className={styles.proofChip}>Trial run before volume commitment</span>
-        </div>
-      </header>
+      </PageHero>
 
-      <section aria-label="What flow wrapping is">
-        <div className={styles.sectionHead}>
-          <h2>What flow wrapping is</h2>
-          <p>
-            Flow wrap, also called pillow pack or HFFS (horizontal form-fill-seal), forms a film
-            tube around your product as it travels on a lug-chain infeed, seals it lengthwise with
-            a fin seal, then crimps and cuts both ends. The result is the sealed, tamper-evident
-            pillow pack you see on mainstream retail bars, biscuits, and kits worldwide.
-          </p>
-        </div>
-      </section>
+      <Section title="What we flow wrap">
+        <Cards points={packClasses} />
+      </Section>
 
-      <section className={styles.facility} aria-label="Published machine specifications">
-        <h2>Published line specifications</h2>
-        <p>
-          These are our real working numbers, including the honest limits most packers leave out.
-        </p>
-        <ul className={styles.facilityList}>
-          {specs.map((s) => (
-            <li key={s.label}>
-              <strong>{s.label}:</strong> {s.value}
-            </li>
-          ))}
-        </ul>
-        <p className={styles.honesty}>
-          Throughput is quoted as the sustained rate a fed line actually holds, not the mechanism&apos;s
-          marketing maximum. Exact per-product speed is confirmed at the trial run.
-        </p>
-      </section>
-
-      <section aria-label="What we flow wrap">
-        <div className={styles.sectionHead}>
-          <h2>What we flow wrap</h2>
-        </div>
-        <div className={styles.serviceGrid}>
-          {packClasses.map((c) => (
-            <article className={styles.serviceCard} key={c.title}>
-              <strong>{c.title}</strong>
-              <p>{c.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.facility} aria-label="What we can't pack">
-        <h2>What we can&apos;t flow wrap (and what to do instead)</h2>
-        <ul className={styles.facilityList}>
+      <Beside
+        title="Trial run first"
+        text="Send samples of your product. We run them before you commit to a volume."
+        primary={{ href: "#packaging-quote", label: "Request a quote" }}
+        secondary={{ href: "/contact", label: "Contact the desk" }}
+      >
+        <DetailRows>
+          <DetailRow title="What flow wrapping is" answer="A sealed film envelope, also called a pillow pack">
+            <p>
+              Flow wrap, also called pillow pack or HFFS (horizontal form-fill-seal), forms a film tube around your
+              product as it travels on a lug-chain infeed, seals it lengthwise with a fin seal, then crimps and cuts both
+              ends. The result is the sealed, tamper-evident pillow pack you see on mainstream retail bars, biscuits, and
+              kits worldwide.
+            </p>
+          </DetailRow>
+          <DetailRow title="Published line specifications" answer="Real working numbers, including the limits">
+            <p>These are our real working numbers, including the honest limits most packers leave out.</p>
+            <DataTable
+              inRow
+              first="Specification"
+              columns={["Our line"]}
+              rows={specs.map((s) => ({ label: s.label, values: [s.value] }))}
+            />
+            <p>
+              Throughput is quoted as the sustained rate a fed line actually holds, not the mechanism&apos;s marketing
+              maximum. Exact per-product speed is confirmed at the trial run.
+            </p>
+          </DetailRow>
+          <DetailRow
+            title={"What we can't flow wrap (and what to do instead)"}
+            answer="Long products, loose powders, liquids and food"
+          >
+            <ul className={kit.bullets}>
           <li>
-            <strong>Products longer than ~180 mm</strong>, including full-length 8–9&quot;
+            <strong>Products longer than ~180 mm</strong>, including full-length 8-9&quot;
             agarbatti sticks. Shorter dhoop, cones, and bakhoor tablets run fine.
           </li>
           <li>
@@ -237,15 +226,17 @@ export default function FlowWrapPackingPage() {
             honestly above.
           </li>
         </ul>
-      </section>
+          </DetailRow>
+        </DetailRows>
+      </Beside>
 
       <MachineShowcase
-        heading="The flow-wrap line, on our floor"
-        intro="Real photos and footage of the horizontal flow-wrap line and its infeed conveyor, the machine your product runs on, not a stock image."
+        heading="How the flow-wrap line works"
+        intro="How a horizontal flow-wrap line with an infeed conveyor feeds, seals and cuts each pack."
         video="/videos/packaging-line.mp4"
         feature={{
           src: "/images/packaging/contract-packaging-line.webp",
-          alt: "Horizontal flow-wrap line with infeed conveyor at DryGelWorld",
+          alt: "Horizontal flow-wrap line with infeed conveyor",
           caption: "Flow-wrap line with lug-chain infeed conveyor",
         }}
         gallery={[
@@ -261,24 +252,28 @@ export default function FlowWrapPackingPage() {
           },
         ]}
         stats={[
-          { label: "Pack length", value: "60–200 mm" },
+          { label: "Pack length", value: "60-200 mm" },
           { label: "Product height", value: "up to ~45 mm" },
-          { label: "Throughput", value: "30–60 packs/min" },
+          { label: "Throughput", value: "30-60 packs/min" },
           { label: "Quality system", value: "ISO 9001:2015" },
         ]}
       />
 
-      <PackagingPlanner />
+      <Section tone="tint" title="Plan your run, then send it">
+        <PackagingPlanner />
+      </Section>
 
-      <FaqBlock title="Flow wrap co-packing FAQs" faqs={faqs} />
+      <Questions title="Flow wrap co-packing FAQs" faqs={faqs} />
+      <FaqLd faqs={faqs} />
 
-      <section className={styles.sectionHead} aria-label="Related services">
-        <p>
-          Packing soap? See the dedicated{" "}
-          <Link href="/soap-packing-services">soap packing &amp; flow-wrapping service</Link>, or go
-          back to <Link href="/contract-packaging-services">all contract packaging services</Link>.
-        </p>
-      </section>
-    </main>
+      <Section title="Related services">
+        <LinkPills
+          items={[
+            { href: "/soap-packing-services", label: "Soap packing and flow-wrapping service" },
+            { href: "/contract-packaging-services", label: "All contract packaging services" },
+          ]}
+        />
+      </Section>
+    </PageShell>
   );
 }

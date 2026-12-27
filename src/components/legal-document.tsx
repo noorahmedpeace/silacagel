@@ -1,5 +1,8 @@
 import Link from "next/link";
-import styles from "./legal-document.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { PageShell, Reading } from "@/components/site/sections";
+
 
 // Shared layout for /privacy-policy and /terms-of-use. A legal page is read
 // to find one clause, not scrolled like a landing page, so it gets a document
@@ -17,7 +20,6 @@ function slug(title: string) {
 }
 
 export function LegalDocument({
-  kicker,
   title,
   intro,
   effective,
@@ -25,7 +27,6 @@ export function LegalDocument({
   related,
   footnote,
 }: {
-  kicker: string;
   title: string;
   intro: string;
   effective: string;
@@ -34,43 +35,35 @@ export function LegalDocument({
   footnote?: string;
 }) {
   return (
-    <div className={styles.wrap}>
-      <header className={styles.head}>
-        <p className={styles.kicker}>{kicker}</p>
-        <h1 className={styles.title}>{title}</h1>
-        <p className={styles.intro}>{intro}</p>
-        <p className={styles.meta}>
+    <PageShell>
+      <PageHero
+        size="slim"
+        scene="documents"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: title, href: `/${slug(title)}` },
+        ]}
+        title={title}
+        lead={intro}
+      >
+        <p className={heroStyles.note}>
           Effective <time>{effective}</time>
         </p>
-      </header>
+      </PageHero>
 
-      <div className={styles.layout}>
-        <nav className={styles.toc} aria-label="On this page">
-          <p className={styles.tocLabel}>On this page</p>
-          <ol>
-            {sections.map((s, i) => (
-              <li key={s.title}>
-                <a href={`#${slug(s.title)}`}>
-                  <span className={styles.num}>{i + 1}</span>
-                  {s.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        <article className={styles.doc}>
-          {sections.map((s, i) => (
-            <section key={s.title} id={slug(s.title)} className={styles.clause}>
-              <h2>
-                <span className={styles.num}>{i + 1}</span>
-                {s.title}
-              </h2>
+      <Reading
+        label="On this page"
+        contents={sections.map((s, i) => ({ id: slug(s.title), label: `${i + 1}. ${s.title}` }))}
+      >
+        <div className={kit.legal}>
+          {sections.map((s) => (
+            <section key={s.title} id={slug(s.title)}>
+              <h2>{s.title}</h2>
               {s.body.map((p) => (
                 <p key={p.slice(0, 40)}>{p}</p>
               ))}
               {s.bullets ? (
-                <ul>
+                <ul className={kit.bullets}>
                   {s.bullets.map((b) => (
                     <li key={b.slice(0, 40)}>{b}</li>
                   ))}
@@ -78,20 +71,19 @@ export function LegalDocument({
               ) : null}
             </section>
           ))}
-
-          <footer className={styles.related}>
-            <h2>Related</h2>
-            <ul>
-              {related.map((r) => (
-                <li key={r.href}>
-                  <Link href={r.href}>{r.label}</Link>
-                </li>
-              ))}
-            </ul>
-            {footnote ? <p className={styles.footnote}>{footnote}</p> : null}
-          </footer>
-        </article>
-      </div>
-    </div>
+        </div>
+        <section>
+          <h2>Related</h2>
+          <ul className={kit.links}>
+            {related.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href}>{r.label}</Link>
+              </li>
+            ))}
+          </ul>
+          {footnote ? <p>{footnote}</p> : null}
+        </section>
+      </Reading>
+    </PageShell>
   );
 }

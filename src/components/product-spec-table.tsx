@@ -1,6 +1,31 @@
 import { SPEC_BRAND, SPEC_LABELS, type ProductSpec } from "@/lib/product-spec";
 import styles from "./product-spec-table.module.css";
 
+/** The spec sheet as structured data. Kept apart from the table so a page with
+ *  its own layout publishes exactly the same facts. */
+export function productSpecJsonLd(productName: string, spec: ProductSpec, productUrl?: string) {
+  const rows = SPEC_LABELS.map(({ key, label }) => ({ label, value: spec[key] }));
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    ...(productUrl ? { "@id": `${productUrl}#specifications` } : {}),
+    name: `${productName} specifications`,
+    itemListElement: [
+      { label: "Brand", value: SPEC_BRAND },
+      { label: "Product name", value: productName },
+      ...rows,
+    ].map((r, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      item: {
+        "@type": "PropertyValue",
+        name: r.label,
+        value: r.value,
+      },
+    })),
+  };
+}
+
 /**
  * Standardised B2B spec sheet for a product/category page. Renders a clean
  * two-column table of the ~25 buyer attributes plus a matching specifications
@@ -22,25 +47,7 @@ export function ProductSpecTable({
 }) {
   const rows = SPEC_LABELS.map(({ key, label }) => ({ label, value: spec[key] }));
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    ...(productUrl ? { "@id": `${productUrl}#specifications` } : {}),
-    name: `${productName} specifications`,
-    itemListElement: [
-      { label: "Brand", value: SPEC_BRAND },
-      { label: "Product name", value: productName },
-      ...rows,
-    ].map((r, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      item: {
-        "@type": "PropertyValue",
-        name: r.label,
-        value: r.value,
-      },
-    })),
-  };
+  const jsonLd = productSpecJsonLd(productName, spec, productUrl);
 
   return (
     <section className={styles.specSection} aria-labelledby="product-spec-heading">

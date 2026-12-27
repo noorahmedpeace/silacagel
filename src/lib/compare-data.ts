@@ -396,7 +396,7 @@ export const comparePages: ComparePage[] = [
       },
       {
         q: "How do I quote container desiccant from DryGelWorld?",
-        a: "Send container size (20ft/40ft/HC), route and transit days, cargo type and sensitivity, whether you want silica gel, clay, or calcium chloride strips (or a layered mix), target strip count, destination, Incoterms (FOB/CIF/DAP/EXW), and required documents (SDS, COA, ISO 9001:2015 reference, DMF-free statement). The container desiccant calculator gives a starting strip count.",
+        a: "Send container size (20ft/40ft/HC), route and transit days, cargo type and sensitivity, whether you want silica gel, clay, or calcium chloride strips (or a layered mix), target strip count, destination, and required documents (SDS, COA, ISO 9001:2015 reference, DMF-free statement). The container desiccant calculator gives a starting strip count.",
       },
     ],
     relatedBlog: "/blog/best-desiccant-for-shipping-containers",

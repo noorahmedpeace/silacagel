@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { absoluteUrl, brandName, breadcrumbJsonLd, pageOpenGraph } from "@/lib/seo";
-import { ContactContent, ContactContentFromQuery } from "./contact-content";
+import { PageHero } from "@/components/site/page-hero";
+import { ContactActions, ContactActionsFromQuery, ContactContent, ContactContentFromQuery } from "./contact-content";
 
 /**
  * /contact and /request-a-quote both used to serve a quotation form, under
@@ -64,14 +65,31 @@ export default function ContactPage() {
     ],
   };
 
+  const hero = (
+    <PageHero
+      size="slim"
+      scene="harbour"
+      crumbs={[
+        { name: "Home", href: "/" },
+        { name: "Contact", href: "/contact" },
+      ]}
+      title="Talk to the factory directly."
+      lead="ISO 9001:2015, manufacturing since 1983, shipped to 190+ countries (company figure)."
+    >
+      <Suspense fallback={<ContactActions rfqHref="/request-a-quote" />}>
+        <ContactActionsFromQuery />
+      </Suspense>
+    </PageHero>
+  );
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Suspense fallback={<ContactContent rfqHref="/request-a-quote" />}>
-        <ContactContentFromQuery />
+      <Suspense fallback={<ContactContent rfqHref="/request-a-quote" hero={hero} />}>
+        <ContactContentFromQuery hero={hero} />
       </Suspense>
     </>
   );

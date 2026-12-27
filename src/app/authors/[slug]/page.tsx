@@ -7,7 +7,10 @@ import { absoluteUrl, authorJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import { phoneHref, displayPhone, whatsappNumber } from "@/lib/product-data";
 import { blogArticles } from "@/app/blog/articles";
 import { seoImages } from "@/lib/seo-images";
-import styles from "../authors.module.css";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { PageHero } from "@/components/site/page-hero";
+import { Closing, PageShell, Section } from "@/components/site/sections";
 
 // Used by zero articles and a second telling of the company story; kept live
 // for the media-kit link but out of the index.
@@ -60,96 +63,87 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
   if (!author) notFound();
 
   return (
-    <main className={styles.page}>
-      <article className={styles.profile}>
-        <header className={styles.header}>
-          <p className={styles.kicker}>Author Profile</p>
+    <PageShell>
+      <article>
+        <PageHero
+          size="slim"
+          scene="night"
+          crumbs={[
+            { name: "Home", href: "/" },
+            { name: author.name, href: `/authors/${author.slug}` },
+          ]}
+          title={author.name}
+          lead={author.role}
+        >
           {author.image ? (
             <Image
+              className={kit.portrait}
               src={author.image}
               alt={`${author.name}, ${author.role}`}
-              width={96}
-              height={96}
-              style={{ borderRadius: "50%", objectFit: "cover", marginBottom: 12 }}
+              width={112}
+              height={112}
             />
           ) : null}
-          <h1>{author.name}</h1>
-          <p className={styles.role}>{author.role}</p>
-        </header>
+        </PageHero>
 
-        <section className={styles.section}>
-          <h2>About this byline</h2>
-          <p>{author.bio}</p>
-        </section>
+        <Section title="About this byline" intro={author.bio} />
 
-        <section className={styles.section}>
-          <h2>Editorial scope</h2>
-          <ul className={styles.list}>
-            {author.topics.map((topic) => (
-              <li key={topic}>{topic}</li>
+        <section className={`${kit.section} ${kit.white}`} aria-label="Scope and credentials">
+          <div className={`${base.wrap} ${kit.columns}`}>
+            {[
+              { title: "Editorial scope", items: author.topics },
+              { title: "Credentials and verifiable claims", items: author.credentials },
+            ].map((block) => (
+              <div className={kit.options} key={block.title}>
+                <div>
+                  <h2>{block.title}</h2>
+                  <ul className={kit.bullets}>
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             ))}
-          </ul>
-        </section>
-
-        <section className={styles.section}>
-          <h2>Credentials and verifiable claims</h2>
-          <ul className={styles.list}>
-            {author.credentials.map((credential) => (
-              <li key={credential}>{credential}</li>
-            ))}
-          </ul>
+          </div>
         </section>
 
         {author.slug === defaultAuthorSlug ? (
-          <section className={styles.section}>
-            <h2>Articles by {author.name}</h2>
-            <ul className={styles.list}>
+          <Section title={`Articles by ${author.name}`}>
+            <ul className={kit.titles}>
               {blogArticles.map((article) => (
                 <li key={article.slug}>
                   <Link href={`/blog/${article.slug}`}>{article.title}</Link>
                 </li>
               ))}
             </ul>
-          </section>
+          </Section>
         ) : null}
 
-        <section className={styles.section}>
-          <h2>Work with the factory desk</h2>
-          <p>
-            Quotes, samples, and documents come from the same desk that writes these
-            pages. Send the product, quantity, and destination and the reply is usually
-            within 1 hour in Karachi business hours.
-          </p>
-          <Link href="/request-a-quote" className={styles.cta}>
-            Request a quote
-          </Link>{" "}
-          <a
-            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello DryGelWorld, I'd like a quote.")}`}
-            className={styles.cta}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            WhatsApp the desk
-          </a>
-        </section>
+        <Section
+          tone="tint"
+          title="Contact the desk"
+          intro={
+            <>
+              For corrections, source verification, or supplier-side editorial questions, reach the desk at{" "}
+              <a href={`mailto:${author.contactEmail}`} rel="nofollow">
+                {author.contactEmail}
+              </a>{" "}
+              or <a href={`tel:${phoneHref}`}>{displayPhone}</a>, or <Link href="/contact">open the contact page</Link>.
+            </>
+          }
+        />
 
-        <section className={styles.section}>
-          <h2>Contact the desk</h2>
-          <p>
-            For corrections, source verification, or supplier-side editorial questions,
-            reach the desk at{" "}
-            <a href={`mailto:${author.contactEmail}`} rel="nofollow">
-              {author.contactEmail}
-            </a>
-            {" "}or{" "}
-            <a href={`tel:${phoneHref}`}>{displayPhone}</a>.
-          </p>
-          <Link href="/contact" className={styles.cta}>
-            Open contact page
-          </Link>
-        </section>
+        <Closing
+          title="Work with the factory desk"
+          text="Quotes, samples, and documents come from the same desk that writes these pages. Send the product, quantity, and destination and the reply is usually within 1 hour in Karachi business hours."
+          primary={{ href: "/request-a-quote", label: "Request a quote" }}
+          secondary={{
+            href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hello DryGelWorld, I'd like a quote.")}`,
+            label: "WhatsApp the desk",
+          }}
+        />
       </article>
-
 
       <script
         type="application/ld+json"
@@ -184,6 +178,6 @@ export default async function AuthorPage({ params }: AuthorPageProps) {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

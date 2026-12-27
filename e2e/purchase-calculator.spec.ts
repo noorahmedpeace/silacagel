@@ -14,7 +14,7 @@ async function revealCalculator(page: Page) {
     const top = await page.evaluate(() => {
       const el = document.querySelector("#purchase-calculator");
       if (!el) return null;
-      el.scrollIntoView({ block: "center" });
+      el.scrollIntoView({ block: "start" });
       return Math.round(el.getBoundingClientRect().top);
     });
     if (top !== null && top > -200 && top < 700) return;
@@ -37,29 +37,19 @@ test.describe("purchase calculator", () => {
     await expect(page.getByText("Estimated order value")).toBeVisible({ timeout: 30_000 });
   });
 
-  test("choosing a format chip updates the estimate", async ({ page }) => {
-    const before = await page.locator("strong").filter({ hasText: /^\$/ }).first().innerText();
+  test("choosing a format updates the estimate", async ({ page }) => {
+    const figure = page.locator("#purchase-calculator strong").first();
+    const before = await figure.innerText();
 
     // 5 kg strip is orders of magnitude heavier than the 0.5 gm default, so the
-    // figure has to move if the chip is genuinely wired to the calculator.
-    await page.getByRole("radio", { name: "5 kg strip", exact: true }).check();
-
-    // The readout, not the chip label - "5 kg strip" matches both, and only the
-    // readout proves the selection reached the calculator.
-    await expect(page.getByText("5 kg strip · Bulk & Strip")).toBeVisible();
-
-    const after = await page.locator("strong").filter({ hasText: /^\$/ }).first().innerText();
-    expect(after).not.toBe(before);
+    // figure has to move if the list is genuinely wired to the calculator.
+    await page.getByLabel("Format", { exact: true }).selectOption({ label: "5 kg strip" });
+    await expect(figure).not.toHaveText(before);
   });
 
-  test("the format chips are one keyboard-navigable radio group", async ({ page }) => {
-    const first = page.getByRole("radio", { name: "0.5 gm", exact: true });
-    await first.focus();
-    await expect(first).toBeFocused();
-
-    // Native radio semantics: arrow keys move the selection within the group.
-    await page.keyboard.press("ArrowRight");
-    await expect(first).not.toBeChecked();
+  test("a quantity button fills the quantity field", async ({ page }) => {
+    await page.getByRole("button", { name: "100,000", exact: true }).click();
+    await expect(page.getByLabel("Quantity (pieces)")).toHaveValue("100000");
   });
 
   test("an unusable quantity explains itself and blocks the primary action", async ({ page }) => {

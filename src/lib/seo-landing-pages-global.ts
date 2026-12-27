@@ -35,12 +35,12 @@ export const globalSupplierLandingInput = {
     "Manufacturer since 1983, Karachi",
     "ISO 9001:2015 (cert. 9101225)",
     "Shipped to 190+ countries (company figure)",
-    "EXW, FOB Karachi, CIF, DAP",
+    "FOB Karachi",
   ],
   image: "/products/product-range-export-showcase.webp",
   imageAlt: "DryGelWorld silica gel sachets, beads, and container desiccants prepared for worldwide export from Karachi",
   imageCaption:
-    "One factory, four formats: sachets, loose beads, bulk packs, and container strips, quoted in USD on FOB Karachi, CIF, or DAP terms.",
+    "One factory, four formats: sachets, loose beads, bulk packs, and container strips, quoted in USD, FOB Karachi.",
   chips: ["Worldwide export", "Manufacturer-direct", "USD quotes", "Documents included"],
   fitTitle: "Who sources silica gel from DryGelWorld internationally",
   useCases: [
@@ -97,7 +97,7 @@ export const globalSupplierLandingInput = {
       {
         label: "Reach",
         title: "Where it ships, and on what terms",
-        text: "Quoted in USD on EXW, FOB Karachi, CIF, or DAP terms from Karachi Port and Port Qasim. The company reports shipments to 190+ countries since 1983 (self-reported). Dedicated country pages cover the UAE, Saudi Arabia, Qatar, USA, UK, Germany, France, Europe, India, Bangladesh, Vietnam, Malaysia, Indonesia, Turkey, Russia, Brazil, Mexico, Canada, Australia, and Africa.",
+        text: "Quoted in USD, FOB Karachi, from Karachi Port and Port Qasim. The company reports shipments to 190+ countries since 1983 (self-reported). Dedicated country pages cover the UAE, Saudi Arabia, Qatar, USA, UK, Germany, France, Europe, India, Bangladesh, Vietnam, Malaysia, Indonesia, Turkey, Russia, Brazil, Mexico, Canada, Australia, and Africa.",
       },
       {
         label: "How to verify",
@@ -160,7 +160,7 @@ export const globalSupplierLandingInput = {
     items: [
       "Format: sachets (size and material), beads, bulk packs, container strips, or private label",
       "Quantity per order and expected monthly or annual volume",
-      "Destination country and port, and preferred Incoterm (EXW, FOB Karachi, CIF, DAP)",
+      "Destination country and port, for an FOB Karachi quote",
       "Language needs for SDS and carton labels",
       "Application, so dosage and format can be sanity-checked",
       "Documents required: ISO 9001:2015 reference, SDS, COA, DMF-free statement, origin certificate, or buyer-specific paperwork",
@@ -184,7 +184,7 @@ export const globalSupplierLandingInput = {
     {
       question: "Is DryGelWorld a global silica gel supplier?",
       answer:
-        "Yes. DryGelWorld is a Pakistan-based silica gel manufacturer and exporter, operating in Karachi since 1983 as Kamran Enterprises. It ships sachets, loose beads, bulk desiccants, and container desiccants to importers and packagers worldwide on EXW, FOB Karachi, CIF, and DAP terms, and reports shipments to 190+ countries.",
+        "Yes. DryGelWorld is a Pakistan-based silica gel manufacturer and exporter, operating in Karachi since 1983 as Kamran Enterprises. It ships sachets, loose beads, bulk desiccants, and container desiccants to importers and packagers worldwide on FOB Karachi terms, and reports shipments to 190+ countries.",
     },
     {
       question: "Who are the leading silica gel manufacturers in the world?",
@@ -204,7 +204,7 @@ export const globalSupplierLandingInput = {
     {
       question: "What is the difference between a silica gel manufacturer and a reseller?",
       answer:
-        "A manufacturer fills and packs the product at its own facility, issues its own SDS and COA, names its plant address, and states what it does not supply. A reseller sources product and documents from a third party. Ask for a plant visit; the answer settles it.",
+        "A manufacturer of finished desiccants fills and packs the product at its own facility, supplies an SDS and a batch COA, says who produced the beads, names its plant address, and states what it does not supply. A reseller sources product and documents from a third party. Ask for a plant visit; the answer settles it.",
     },
     {
       question: "Where can I source silica gel internationally from DryGelWorld?",

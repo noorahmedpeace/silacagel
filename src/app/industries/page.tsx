@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
 import { getIndustrySeoImage, withPageImageContext } from "@/lib/seo-images";
-import styles from "../strategy-pages.module.css";
+import base from "@/components/catalog/base.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { PageShell, PictureCards, Section } from "@/components/site/sections";
 
 // Hub index for the /industries/[industry] cluster. Mirrors the slugs in
 // industries/[industry]/page.tsx - keep both in sync if industries are added.
@@ -119,62 +120,50 @@ export default function IndustriesHubPage() {
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Industries</span>
-        <h1>Silica gel and desiccant moisture protection, by industry.</h1>
-        <p>
-          DryGelWorld supplies industry-matched <Link href="/buy-silica-gel">silica gel</Link> and desiccant formats for exporters and
-          manufacturers worldwide. Choose your application to see the moisture risks, recommended
-          formats, and documentation each sector needs before an RFQ.
-        </p>
-        <Link className={styles.cta} href="/request-a-quote">Request Export Quote</Link>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Choose your industry.</h2>
-          <p>
-            Each page covers the failure modes, sachet or container formats, dosage guidance, and
-            documents most relevant to that sector.
-          </p>
+    <PageShell>
+      <PageHero
+        scene="label"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Industries", href: "/industries" },
+        ]}
+        title="Silica gel and desiccant moisture protection, by industry."
+        lead={
+          <>
+            Industry-matched <Link href="/buy-silica-gel">silica gel</Link> and desiccant formats for exporters and
+            manufacturers worldwide. Choose your application to see its moisture risks, formats and documents.
+          </>
+        }
+      >
+        <div className={heroStyles.actions}>
+          <Link className={`${base.button} ${base.primary}`} href="/request-a-quote">
+            Request Export Quote
+          </Link>
         </div>
-        <div className={styles.grid}>
-          {industries.map((industry) => {
-            const image = withPageImageContext(
+      </PageHero>
+
+      <Section
+        title="Choose your industry."
+        intro="Each page covers the failure modes, sachet or container formats, dosage guidance, and documents most relevant to that sector."
+      >
+        <PictureCards
+          items={industries.map((industry) => ({
+            href: industryHref(industry),
+            title: industry.title,
+            text: industry.blurb,
+            image: withPageImageContext(
               getIndustrySeoImage(industry.slug),
               `${industry.title} silica gel desiccant application`,
-            );
-            return (
-              <Link
-                className={styles.articleCard}
-                href={industryHref(industry)}
-                key={industry.slug}
-              >
-                <figure className={styles.articleCardVisual}>
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    title={image.title}
-                    fill
-                    className={styles.articleVisualImage}
-                    sizes="(max-width: 900px) 100vw, 420px"
-                  />
-                </figure>
-                <span>Industry</span>
-                <h3>{industry.title}</h3>
-                <p>{industry.blurb}</p>
-              </Link>
-            );
-          })}
-        </div>
-      </section>
+            ),
+          }))}
+        />
+      </Section>
 
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
-    </main>
+    </PageShell>
   );
 }

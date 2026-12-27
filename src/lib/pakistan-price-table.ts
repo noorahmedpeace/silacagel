@@ -11,7 +11,7 @@
 // list that /pricing already prints, so the tables cannot drift from /pricing
 // and no new price is introduced. Per-1,000 and per-kg columns are arithmetic
 // on the same per-piece figure.
-import { looseBeadPricesPkr, priceGroups, type PriceItem } from "./product-data";
+import { looseBeadPricesPkr, priceGroups, usdBandRange, type PriceItem } from "./product-data";
 
 export function formatPkr(value: number) {
   // Sachets are priced in paisa: show decimals below PKR 100, whole rupees
@@ -142,3 +142,55 @@ export function perKgPriceStats() {
     count: packed.count + loose.length,
   };
 }
+
+
+// The /buy-silica-gel table. That page answers "where can I buy silica gel"
+// for a shopper in Pakistan and an importer abroad at once, so it shows the
+// rupee price and the export band side by side for the sizes people ask for
+// first. Loose-bead rupee rates are for Pakistan only; no dollar rate is
+// published for loose beads, so that cell says how to get one.
+export const buyPriceColumns: [string, string, string] = ["Price in Pakistan", "Export price, USD", "Sold as"];
+
+function isBuyPick(groupTitle: string, item: PriceItem) {
+  if (groupTitle === "Small Sizes") return [0.5, 1, 2, 5].includes(item.grams) && !item.label.includes("XL");
+  if (groupTitle === "Paper Sachet") return [1, 10].includes(item.grams);
+  return [50, 100, 500, 1000].includes(item.grams);
+}
+
+export function buyPriceRows(): PakistanPriceRow[] {
+  const loose = looseBeadPricesPkr.map((bead) => ({
+    label: bead.label,
+    values: [`${formatPkr(bead.pkrPerKg)} per kg`, "Quoted FOB Karachi", "By the kilo"] as [string, string, string],
+  }));
+  const packed = priceGroups.flatMap((group) =>
+    group.items
+      .filter((item) => isBuyPick(group.title, item))
+      .map((item) => {
+        const sachet = item.grams < 25;
+        return {
+          label: formatLabel(group.title, item),
+          values: [
+            `${formatPkr(item.unitPrice)} each`,
+            sachet ? `${usdBandRange(item.exportUsd * 1000)} per 1,000` : `${usdBandRange(item.exportUsd)} each`,
+            sachet ? "Sachets, by the piece or carton" : item.grams >= 1000 ? "Hanging strip" : "Bulk pack",
+          ] as [string, string, string],
+        };
+      }),
+  );
+  return [...loose, ...packed];
+}
+
+export function buyPriceStats() {
+  const packed = pakistanPriceStats(isBuyPick);
+  const loose = looseBeadPricesPkr.map((bead) => bead.pkrPerKg);
+  return {
+    low: Math.min(packed.low, ...loose),
+    high: Math.max(packed.high, ...loose),
+    count: packed.count + loose.length,
+  };
+}
+
+const cheapestPkr = Math.min(...priceGroups.flatMap((group) => group.items.map((item) => item.unitPrice)));
+/** "PKR 1.10" and "PKR 750", for snippets and the buy panel in the guides. */
+export const pakistanPriceFrom = formatPkr(cheapestPkr);
+export const looseBeadFrom = formatPkr(Math.min(...looseBeadPricesPkr.map((bead) => bead.pkrPerKg)));

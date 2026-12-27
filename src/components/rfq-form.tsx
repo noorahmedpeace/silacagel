@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import { X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { upload } from "@vercel/blob/client";
 import { submitInquiry, type InquiryFormInput } from "@/app/actions/submit-inquiry";
@@ -11,7 +13,9 @@ import {
   whatsappNumber,
   salesEmail,
 } from "@/lib/product-data";
-import { clearCart, getCart, removeFromCart, type CartItem } from "@/lib/quote-cart";
+import { addToCart, clearCart, removeFromCart, type CartItem } from "@/lib/quote-cart";
+import { useQuoteCart } from "@/lib/use-quote-cart";
+import { catalogueEntries } from "@/components/catalog/catalogue-entries";
 import { EvidencePack } from "@/components/evidence-pack";
 import styles from "./rfq-form.module.css";
 
@@ -86,6 +90,14 @@ function sessionId(): string {
   }
 }
 
+// The long form collapses into a short thank-you, which used to leave a phone
+// looking at the footer. Bring the confirmation into view and focus it.
+function showConfirmation(el: HTMLDivElement | null) {
+  if (!el) return;
+  el.focus({ preventScroll: true });
+  el.scrollIntoView({ block: "center", behavior: "instant" });
+}
+
 export function RfqForm({
   defaultProduct = "",
   defaultQuantity = "",
@@ -106,7 +118,21 @@ export function RfqForm({
   const [inquiryId, setInquiryId] = useState("");
   const [files, setFiles] = useState<Attachment[]>([]);
   const [uploading, setUploading] = useState(false);
-  const [cart, setCart] = useState<CartItem[]>([]);
+  const cart = useQuoteCart();
+  // The product a link brought along sits on the list with the saved ones.
+  const [linked, setLinked] = useState<CartItem | null>(() =>
+    defaultProduct
+      ? {
+          name: defaultProduct,
+          slug: productCatalog.find((p) => p.name === defaultProduct || p.rfqLabel === defaultProduct)?.slug ?? "from-link",
+        }
+      : null,
+  );
+  const items = linked ? [linked, ...cart.filter((item) => item.slug !== linked.slug)] : cart;
+  const [amounts, setAmounts] = useState<Record<string, string>>({});
+  // Only "Other / multiple products" stays in the select; a real product goes
+  // straight onto the list.
+  const [otherChoice, setOtherChoice] = useState("");
   // 0 until mount: Date.now() during render is impure (react-hooks/purity);
   // the effect below stamps the real open time.
   const startedAt = useRef(0);
@@ -116,13 +142,19 @@ export function RfqForm({
   useEffect(() => {
     startedAt.current = Date.now();
     readFirstTouch();
-    // The cart lives in localStorage, which does not exist during the server
-    // render; reading it once after mount is the hydration-safe way to show it.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setCart(getCart());
   }, []);
 
-  const knownProduct = productCatalog.some((p) => p.name === defaultProduct);
+  function chooseProduct(name: string) {
+    const product = productCatalog.find((p) => p.name === name);
+    if (product) addToCart({ name: product.name, slug: product.slug });
+    setOtherChoice(product ? "" : name);
+  }
+
+  function removeItem(slug: string) {
+    if (linked?.slug === slug) setLinked(null);
+    removeFromCart(slug);
+  }
+
   // "Get a Price Quote" on a product page landed here with no price in sight;
   // three of the eight human arrivals in August left within five seconds.
   // Show the same indicative USD band the product page and /pricing publish.
@@ -166,9 +198,14 @@ export function RfqForm({
     const v = (name: string) => String(fd.get(name) ?? "");
     const ft = readFirstTouch();
 
-    const cartLines = cart.length
-      ? `Products in quote cart:\n${cart.map((c) => `- ${c.name}`).join("\n")}\n\n`
-      : "";
+    const listed = items.length > 1;
+    const cartLines = listed
+      ? `Products in this request:\n${items
+          .map((item) => `- ${item.name}${amounts[item.slug]?.trim() ? `: ${amounts[item.slug].trim()}` : ""}`)
+          .join("\n")}\n${otherChoice ? "- Other products too\n" : ""}\n`
+      : items.length && otherChoice
+        ? "Also interested in other products.\n\n"
+        : "";
 
     const payload: InquiryFormInput = {
       companyName: v("companyName"),
@@ -177,7 +214,7 @@ export function RfqForm({
       phone: v("phone"),
       country: v("country"),
       city: v("city"),
-      productName: v("productName"),
+      productName: listed ? `${items.length} products (listed in the message)` : (items[0]?.name ?? v("productName")),
       quantity: v("quantity"),
       unit: v("unit"),
       packaging: v("packaging"),
@@ -248,7 +285,7 @@ export function RfqForm({
 
   if (state === "done") {
     return (
-      <div className={styles.success} role="status" aria-live="polite">
+      <div ref={showConfirmation} tabIndex={-1} className={styles.success} role="status" aria-live="polite">
         <span className={styles.successIcon} aria-hidden="true">✓</span>
         <h2>Thank you for your inquiry!</h2>
         <p>Our export team has received your request and will contact you shortly.</p>
@@ -293,6 +330,97 @@ export function RfqForm({
           firm rate follows quantity and destination.
         </p>
       ) : null}
+      <section className={styles.section} aria-labelledby="rfq-product">
+        <h2 className={styles.sectionTitle} id="rfq-product">
+          {items.length > 1 ? `Your ${items.length} products` : items.length ? "Your product" : "Product information"}
+        </h2>
+        {items.length ? (
+          <ul className={styles.items} aria-label="Products in this request">
+            {items.map((item) => {
+              const picture = catalogueEntries.find((entry) => entry.slug === item.slug)?.image;
+              return (
+                <li key={item.slug}>
+                  {picture ? <Image src={picture} alt="" width={72} height={72} /> : null}
+                  <strong>{item.name}</strong>
+                  {items.length > 1 ? (
+                    <input
+                      value={amounts[item.slug] ?? ""}
+                      onChange={(event) => setAmounts({ ...amounts, [item.slug]: event.target.value })}
+                      aria-label={`Quantity of ${item.name}`}
+                      placeholder="Quantity, e.g. 500 kg"
+                      maxLength={60}
+                    />
+                  ) : null}
+                  <button type="button" onClick={() => removeItem(item.slug)} aria-label={`Remove ${item.name}`}>
+                    <X size={18} aria-hidden="true" />
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        ) : null}
+        <div className={styles.grid2}>
+          <label className={styles.field}>
+            <span>{items.length ? "Add another product" : "Product *"}</span>
+            {/* Default straight to the incoming product. The old branch selected
+                "__custom" for an off-catalog product, but no option carries that
+                value - the injected option below uses the product string itself -
+                so the select fell back to the disabled placeholder and the whole
+                prefill was lost. That is the live path for the container
+                calculator, whose product is not in productCatalog. */}
+            <select
+              name="productName"
+              required={!items.length}
+              value={otherChoice}
+              onChange={(event) => chooseProduct(event.target.value)}
+            >
+              <option value="" disabled={!items.length}>
+                {items.length ? "Choose to add it to the list" : "Select a product"}
+              </option>
+              <optgroup label="Silica gel &amp; desiccants">
+                {productCatalog.filter((p) => !ppeProductSlugs.has(p.slug)).map((p) => (
+                  <option key={p.slug} value={p.name}>{p.rfqLabel ?? p.name}</option>
+                ))}
+              </optgroup>
+              <optgroup label="Other supplies (PPE)">
+                {productCatalog.filter((p) => ppeProductSlugs.has(p.slug)).map((p) => (
+                  <option key={p.slug} value={p.name}>{p.rfqLabel ?? p.name}</option>
+                ))}
+              </optgroup>
+              <option value="Other / multiple products">Other / multiple products</option>
+            </select>
+          </label>
+          {items.length > 1 ? null : (
+            <>
+          <label className={styles.field}>
+            <span>Quantity</span>
+            <input name="quantity" inputMode="decimal" placeholder="e.g. 500" defaultValue={defaultQuantity} />
+          </label>
+          <label className={styles.field}>
+            <span>Unit</span>
+            <select name="unit" defaultValue={defaultUnit}>
+              {UNITS.map((u) => (
+                <option key={u} value={u}>{u}</option>
+              ))}
+            </select>
+          </label>
+            </>
+          )}
+          <label className={styles.field}>
+            <span>Packaging preference</span>
+            <input name="packaging" placeholder="e.g. printed 5g sachets, 25kg bags" />
+          </label>
+          <label className={styles.field}>
+            <span>Application / industry</span>
+            <input name="application" placeholder="e.g. leather export, electronics" defaultValue={defaultApplication} />
+          </label>
+          <label className={styles.field}>
+            <span>Required delivery date</span>
+            <input name="deliveryDate" type="date" />
+          </label>
+        </div>
+      </section>
+
       <section className={styles.section} aria-labelledby="rfq-company">
         <h2 className={styles.sectionTitle} id="rfq-company">Company information</h2>
         <div className={styles.grid2}>
@@ -324,79 +452,6 @@ export function RfqForm({
           <label className={styles.field}>
             <span>City</span>
             <input name="city" autoComplete="address-level2" />
-          </label>
-        </div>
-      </section>
-
-      <section className={styles.section} aria-labelledby="rfq-product">
-        <h2 className={styles.sectionTitle} id="rfq-product">Product information</h2>
-        {cart.length ? (
-          <div className={styles.uploadBox} aria-label="Products in your quote cart">
-            <span><strong>In your quote list ({cart.length})</strong>, all included in this request:</span>
-            {cart.map((c) => (
-              <span className={styles.fileRow} key={c.slug}>
-                <span aria-hidden="true">▸</span> {c.name}
-                <button
-                  type="button"
-                  onClick={() => setCart(removeFromCart(c.slug))}
-                  aria-label={`Remove ${c.name} from cart`}
-                >
-                  ×
-                </button>
-              </span>
-            ))}
-          </div>
-        ) : null}
-        <div className={styles.grid2}>
-          <label className={styles.field}>
-            <span>Product *</span>
-            {/* Default straight to the incoming product. The old branch selected
-                "__custom" for an off-catalog product, but no option carries that
-                value - the injected option below uses the product string itself -
-                so the select fell back to the disabled placeholder and the whole
-                prefill was lost. That is the live path for the container
-                calculator, whose product is not in productCatalog. */}
-            <select name="productName" required defaultValue={defaultProduct || ""}>
-              <option value="" disabled>Select a product</option>
-              <optgroup label="Silica gel &amp; desiccants">
-                {productCatalog.filter((p) => !ppeProductSlugs.has(p.slug)).map((p) => (
-                  <option key={p.slug} value={p.name}>{p.rfqLabel ?? p.name}</option>
-                ))}
-              </optgroup>
-              <optgroup label="Other supplies (PPE)">
-                {productCatalog.filter((p) => ppeProductSlugs.has(p.slug)).map((p) => (
-                  <option key={p.slug} value={p.name}>{p.rfqLabel ?? p.name}</option>
-                ))}
-              </optgroup>
-              {defaultProduct && !knownProduct ? (
-                <option value={defaultProduct}>{defaultProduct}</option>
-              ) : null}
-              <option value="Other / multiple products">Other / multiple products</option>
-            </select>
-          </label>
-          <label className={styles.field}>
-            <span>Quantity</span>
-            <input name="quantity" inputMode="decimal" placeholder="e.g. 500" defaultValue={defaultQuantity} />
-          </label>
-          <label className={styles.field}>
-            <span>Unit</span>
-            <select name="unit" defaultValue={defaultUnit}>
-              {UNITS.map((u) => (
-                <option key={u} value={u}>{u}</option>
-              ))}
-            </select>
-          </label>
-          <label className={styles.field}>
-            <span>Packaging preference</span>
-            <input name="packaging" placeholder="e.g. printed 5g sachets, 25kg bags" />
-          </label>
-          <label className={styles.field}>
-            <span>Application / industry</span>
-            <input name="application" placeholder="e.g. leather export, electronics" defaultValue={defaultApplication} />
-          </label>
-          <label className={styles.field}>
-            <span>Required delivery date</span>
-            <input name="deliveryDate" type="date" />
           </label>
         </div>
       </section>

@@ -329,3 +329,177 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- white inputs, soft blue answer, one button colour ---------- */
+.container {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 24px;
+}
+
+.calcCard,
+.resultCard {
+  padding: clamp(22px, 2.8vw, 42px);
+  border: 0;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.resultCard {
+  background: var(--ds-brand-soft);
+  color: var(--ds-text);
+}
+
+.title {
+  font-size: 1.7rem;
+}
+
+.subtitle,
+.label,
+.input,
+.select,
+.presetBtn,
+.specList,
+.gramsSub,
+.exactUnits,
+.skuName {
+  font-size: 1rem;
+}
+
+.help,
+.presetWvtr,
+.skuDesc,
+.clayNote {
+  font-size: 0.92rem;
+}
+
+.input,
+.select {
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--ds-surface-tint);
+}
+
+.presetBtn {
+  border: 0;
+  border-radius: 14px;
+  background: var(--ds-surface-tint);
+  color: var(--ds-text);
+}
+
+.presetBtnActive,
+.presetBtnActive:hover {
+  background: var(--ds-brand-deep);
+  color: #fff;
+}
+
+.resHeader {
+  border: 0;
+  margin-bottom: 8px;
+}
+
+.resLabel,
+.skuSectionTitle {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ds-text);
+}
+
+.unitsNumber {
+  font-family: var(--font-display), system-ui, sans-serif;
+  font-size: clamp(3.4rem, 5vw, 4.6rem);
+  letter-spacing: -0.04em;
+  color: var(--ds-brand-deep);
+}
+
+.unitsSuffix,
+.exactUnits,
+.gramsSub,
+.specList,
+.skuDesc {
+  color: var(--ds-text-muted);
+}
+
+.skuCard {
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.skuName {
+  color: var(--ds-text);
+}
+
+.skuCount {
+  color: var(--ds-brand-deep);
+}
+
+.clayNote {
+  border: 0;
+  background: #fff4d6;
+  color: #6b4a05;
+}
+
+.invalidNotice {
+  border: 0;
+  background: #fde8e6;
+  color: #8f1d14;
+}
+
+.ctaBtn,
+.waBtn {
+  min-height: 52px;
+  border-radius: 999px;
+  font-size: 1rem;
+}
+
+.ctaBtn,
+.ctaBtn:hover {
+  background: var(--ds-grad-cta);
+  box-shadow: none;
+}
+
+.waBtn,
+.waBtn:hover {
+  border: 0;
+  background: #0f7a4f;
+  color: #fff;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resultCard {
+    position: static;
+  }
+}
+
+.fieldset.fieldGroup {
+  margin-bottom: 26px;
+}
+
+.unitsSuffix {
+  letter-spacing: 0;
+}
+
+.specRow {
+  gap: 16px;
+}
+
+.specRow strong {
+  text-align: right;
+}
+
+.calcFooter {
+  border: 0;
+  font-size: 0.92rem;
+  color: var(--ds-text-muted);
+}
+
+.calcFooterIcon {
+  color: var(--ds-brand-deep);
+}

@@ -4,8 +4,11 @@ import Link from "next/link";
 import { absoluteUrl, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { defaultAuthorSlug, getAuthor } from "@/lib/authors";
 import { seoImages } from "@/lib/seo-images";
-import styles from "./guide.module.css";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { DataTable } from "@/components/site/data-table";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Closing, PageShell, Reading } from "@/components/site/sections";
 
 const GUIDE_PATH = "/guides/silica-gel-buyer-guide";
 const GUIDE_TITLE =
@@ -58,66 +61,72 @@ export default function SilicaGelBuyerGuide() {
   const author = getAuthor(defaultAuthorSlug);
 
   return (
-    <main className={styles.page}>
-      <article className={styles.article}>
-        <header className={styles.hero}>
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Guides", href: "/guides" },
-              { name: "Silica Gel Buyer Guide", href: "/guides/silica-gel-buyer-guide" },
-            ]}
-          />
-          <span className={styles.kicker}>Authority Guide · 30 min read</span>
-          <h1>The Industrial Silica Gel Buyer Guide</h1>
-          <p className={styles.subtitle}>
-            Selection, sizing, container desiccants, route adjustments, regulatory
-            documentation, and export packaging discipline - written for B2B procurement
-            teams importing from Karachi, India, China, and adjacent origin markets.
-          </p>
-          <div className={styles.meta}>
-            {author ? (
-              <span>
-                By{" "}
-                <Link href={`/authors/${author.slug}`} rel="author">
-                  {author.name}
-                </Link>
-              </span>
-            ) : null}
-            <span>Published {new Date(PUBLISHED).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
-            <span>Updated {new Date(UPDATED).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}</span>
-          </div>
-          <div className={styles.heroActions}>
+    <PageShell>
+      <article>
+        <PageHero
+          size="slim"
+          scene="post-how-long-does-silica-gel-last"
+          crumbs={[
+            { name: "Home", href: "/" },
+            { name: "Guides", href: "/guides" },
+            { name: "Silica Gel Buyer Guide", href: GUIDE_PATH },
+          ]}
+          title="The Industrial Silica Gel Buyer Guide"
+          lead="Selection, sizing, container desiccants, route adjustments, regulatory documentation, and export packaging discipline, written for B2B procurement teams."
+        >
+          <div className={heroStyles.actions}>
+            <Link href="/request-a-quote" className={`${base.button} ${base.primary}`}>
+              Request Buyer Consultation
+            </Link>
             <button
               type="button"
-              className={styles.printAction}
+              className={`${base.button} ${base.ghost}`}
               data-print-trigger
               aria-label="Save this guide as a PDF using your browser's print dialog"
             >
               Save as PDF
             </button>
-            <Link href="/request-a-quote" className={styles.ctaAction}>
-              Request Buyer Consultation
-            </Link>
           </div>
-        </header>
+          <p className={heroStyles.note}>
+            {author ? (
+              <>
+                By{" "}
+                <Link href={`/authors/${author.slug}`} rel="author">
+                  {author.name}
+                </Link>
+                .{" "}
+              </>
+            ) : null}
+            30 min read. Updated{" "}
+            {new Date(UPDATED).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" })}
+          </p>
+        </PageHero>
 
-        <figure className={styles.guideVisual}>
-          <Image
-            src={GUIDE_IMAGE.src}
-            alt={GUIDE_IMAGE.alt}
-            title={GUIDE_IMAGE.title}
-            fill
-            className={styles.guideImage}
-            sizes="(max-width: 900px) 100vw, 880px"
-            priority
-          />
-          <figcaption>{GUIDE_IMAGE.caption}</figcaption>
-        </figure>
-
-        <aside className={styles.execSummary} aria-label="Executive summary">
+        <Reading
+          label="What this guide covers"
+          contents={sections}
+          offer={{
+            title: "Skip the reading?",
+            text: "Send the cargo and the route. The desk replies with a size, a quantity and a price.",
+            primary: { href: "/request-a-quote", label: "Request a quote" },
+            secondary: { href: "/tools/silica-gel-calculator", label: "Open the calculator" },
+          }}
+        >
+          <figure>
+            <div className={kit.photo}>
+              <Image
+                src={GUIDE_IMAGE.src}
+                alt={GUIDE_IMAGE.alt}
+                title={GUIDE_IMAGE.title}
+                fill
+                sizes="(max-width: 1023px) 100vw, 760px"
+              />
+            </div>
+            <figcaption className={kit.caption}>{GUIDE_IMAGE.caption}</figcaption>
+          </figure>
+          <section id="summary">
           <h2>Executive summary - 60 second read</h2>
-          <ul>
+          <ul className={kit.bullets}>
             <li>
               Industrial silica gel procurement is <strong>five connected decisions</strong> -
               format, sizing math, container deployment, packaging discipline, and
@@ -144,21 +153,8 @@ export default function SilicaGelBuyerGuide() {
               that need specifically-certified manufacturers.
             </li>
           </ul>
-        </aside>
-
-        <nav className={styles.toc} aria-label="Guide contents">
-          <h2>What this guide covers</h2>
-          <ol>
-            {sections.map((section) => (
-              <li key={section.id}>
-                <a href={`#${section.id}`}>{section.label}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-
-        {/* ── 1. Selection ─────────────────────────────────────────────── */}
-        <section id="selection" className={styles.section}>
+        </section>
+          <section id="selection">
           <h2>1. Silica gel selection criteria</h2>
           <p>
             The first procurement decision is not how much silica gel you need - it&apos;s
@@ -184,49 +180,18 @@ export default function SilicaGelBuyerGuide() {
             closed-loop industrial systems, or supply downstream sachet makers.
           </p>
 
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Format</th>
-                  <th>Best For</th>
-                  <th>Per-kg Cost (relative)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Paper sachet, 1g-10g</td>
-                  <td>Standard B2B packaging, electronics, leather, textile</td>
-                  <td>Reference</td>
-                </tr>
-                <tr>
-                  <td>Paper sachet, 25g-100g</td>
-                  <td>Master cartons, pallet supplementary</td>
-                  <td>Slightly below reference (bulk format efficiency)</td>
-                </tr>
-                <tr>
-                  <td>Non-woven sachet</td>
-                  <td>Bottle headspace inserts, larger sachets</td>
-                  <td>+20-40% over paper</td>
-                </tr>
-                <tr>
-                  <td>Container strip 1-2 kg</td>
-                  <td>Container ceiling on 20ft/40ft ocean freight</td>
-                  <td>Engineered format, premium</td>
-                </tr>
-                <tr>
-                  <td>Bulk beads (paper bag 25-50 kg)</td>
-                  <td>In-house sachet packing, closed-loop systems</td>
-                  <td>20-30% below packed sachet</td>
-                </tr>
-                <tr>
-                  <td>Bulk beads (jumbo bag 1000 kg)</td>
-                  <td>High-volume programs, downstream sachet makers</td>
-                  <td>Cheapest per-kg of material</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            first="Format"
+            columns={["Best For", "Per-kg Cost (relative)"]}
+            rows={[
+              { label: "Paper sachet, 1g-10g", values: ["Standard B2B packaging, electronics, leather, textile", "Reference"] },
+              { label: "Paper sachet, 25g-100g", values: ["Master cartons, pallet supplementary", "Slightly below reference (bulk format efficiency)"] },
+              { label: "Non-woven sachet", values: ["Bottle headspace inserts, larger sachets", "+20-40% over paper"] },
+              { label: "Container strip 1-2 kg", values: ["Container ceiling on 20ft/40ft ocean freight", "Engineered format, premium"] },
+              { label: "Bulk beads (paper bag 25-50 kg)", values: ["In-house sachet packing, closed-loop systems", "20-30% below packed sachet"] },
+              { label: "Bulk beads (jumbo bag 1000 kg)", values: ["High-volume programs, downstream sachet makers", "Cheapest per-kg of material"] },
+            ]}
+          />
 
           <h3>Indicator decision: orange vs blue vs non-indicating</h3>
           <p>
@@ -242,8 +207,7 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        {/* ── 2. Sizing ────────────────────────────────────────────────── */}
-        <section id="sizing" className={styles.section}>
+                <section id="sizing">
           <h2>2. Sachet sizing math</h2>
           <p>
             Packet sizing is math, not habit. The base calculation: silica gel adsorbs
@@ -257,54 +221,19 @@ export default function SilicaGelBuyerGuide() {
           </p>
 
           <h3>Working sizing table by carton volume</h3>
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Carton internal volume</th>
-                  <th>Sachet size (base sizing)</th>
-                  <th>Example contents</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>0.001-0.01 m³ (small unit pack)</td>
-                  <td>0.5g-1g sachet</td>
-                  <td>Consumer electronics box, small device pack</td>
-                </tr>
-                <tr>
-                  <td>0.01-0.05 m³ (standard product carton)</td>
-                  <td>2g-5g sachet</td>
-                  <td>Retail SKU box, accessory pack</td>
-                </tr>
-                <tr>
-                  <td>0.05-0.1 m³ (medium product carton)</td>
-                  <td>5g-10g sachet</td>
-                  <td>Typical export carton, footwear pair</td>
-                </tr>
-                <tr>
-                  <td>0.1-0.5 m³ (master carton)</td>
-                  <td>25g-50g sachet</td>
-                  <td>Master carton consolidating multiple SKUs</td>
-                </tr>
-                <tr>
-                  <td>0.5-1 m³ (large export carton)</td>
-                  <td>50g-100g sachet</td>
-                  <td>Large machinery part, bulk garment pack</td>
-                </tr>
-                <tr>
-                  <td>Pallet level (supplementary)</td>
-                  <td>250g-500g bag at pallet base</td>
-                  <td>Supplementary humidity buffer on pallet</td>
-                </tr>
-                <tr>
-                  <td>Container level (ceiling)</td>
-                  <td>1kg-5kg multi-chamber strips, 4-12 per 40ft</td>
-                  <td>Long-haul container desiccant program</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            first="Carton internal volume"
+            columns={["Sachet size (base sizing)", "Example contents"]}
+            rows={[
+              { label: "0.001-0.01 m³ (small unit pack)", values: ["0.5g-1g sachet", "Consumer electronics box, small device pack"] },
+              { label: "0.01-0.05 m³ (standard product carton)", values: ["2g-5g sachet", "Retail SKU box, accessory pack"] },
+              { label: "0.05-0.1 m³ (medium product carton)", values: ["5g-10g sachet", "Typical export carton, footwear pair"] },
+              { label: "0.1-0.5 m³ (master carton)", values: ["25g-50g sachet", "Master carton consolidating multiple SKUs"] },
+              { label: "0.5-1 m³ (large export carton)", values: ["50g-100g sachet", "Large machinery part, bulk garment pack"] },
+              { label: "Pallet level (supplementary)", values: ["250g-500g bag at pallet base", "Supplementary humidity buffer on pallet"] },
+              { label: "Container level (ceiling)", values: ["1kg-5kg multi-chamber strips, 4-12 per 40ft", "Long-haul container desiccant program"] },
+            ]}
+          />
 
           <p>
             For most B2B applications, allocate sachets at per-carton level AND
@@ -315,8 +244,7 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        {/* ── 3. Container desiccant ───────────────────────────────────── */}
-        <section id="container" className={styles.section}>
+                <section id="container">
           <h2>3. Container desiccant usage</h2>
           <p>
             Container desiccant is a single-voyage consumable engineered specifically
@@ -327,38 +255,15 @@ export default function SilicaGelBuyerGuide() {
           </p>
 
           <h3>Loading reference per container size and route</h3>
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Container</th>
-                  <th>Short-haul (≤14 days)</th>
-                  <th>Medium-haul (15-25 days)</th>
-                  <th>Long-haul (25+ days)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>20ft container</td>
-                  <td>4-6 strips × 1 kg</td>
-                  <td>6-8 strips × 1-2 kg</td>
-                  <td>8-12 strips × 1-2 kg</td>
-                </tr>
-                <tr>
-                  <td>40ft container</td>
-                  <td>6-8 strips × 1-2 kg</td>
-                  <td>8-12 strips × 1-2 kg</td>
-                  <td>10-16 strips × 1-2 kg</td>
-                </tr>
-                <tr>
-                  <td>40ft HC (high-cube)</td>
-                  <td>8-10 strips × 1-2 kg</td>
-                  <td>10-14 strips × 1-2 kg</td>
-                  <td>12-18 strips × 1-2 kg</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            first="Container"
+            columns={["Short-haul (≤14 days)", "Medium-haul (15-25 days)", "Long-haul (25+ days)"]}
+            rows={[
+              { label: "20ft container", values: ["4-6 strips × 1 kg", "6-8 strips × 1-2 kg", "8-12 strips × 1-2 kg"] },
+              { label: "40ft container", values: ["6-8 strips × 1-2 kg", "8-12 strips × 1-2 kg", "10-16 strips × 1-2 kg"] },
+              { label: "40ft HC (high-cube)", values: ["8-10 strips × 1-2 kg", "10-14 strips × 1-2 kg", "12-18 strips × 1-2 kg"] },
+            ]}
+          />
 
           <p>
             <strong>Distribution matters as much as quantity.</strong> Spread strips
@@ -370,57 +275,25 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        {/* ── 4. Route humidity ────────────────────────────────────────── */}
-        <section id="routes" className={styles.section}>
+                <section id="routes">
           <h2>4. Route and humidity adjustments</h2>
           <p>
             Base sizing assumes standard conditions. Real-world routes deviate. The
             multipliers below scale base sachet and strip sizing by route severity:
           </p>
 
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Route pattern</th>
-                  <th>Voyage duration</th>
-                  <th>Sizing multiplier</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Intra-region short routes (PK → UAE, IN → SG)</td>
-                  <td>3-10 days</td>
-                  <td>0.8-1.0× base</td>
-                </tr>
-                <tr>
-                  <td>Cross-equator (PK/IN → AU, EU → SA)</td>
-                  <td>15-25 days</td>
-                  <td>1.3-1.5× base</td>
-                </tr>
-                <tr>
-                  <td>Tropical-to-temperate long-haul (KHI/MUM → HAM, FEL)</td>
-                  <td>25-35 days</td>
-                  <td>1.5-2.0× base</td>
-                </tr>
-                <tr>
-                  <td>Trans-Pacific (KHI/SHA → US west/east coast)</td>
-                  <td>28-40 days with storm cycling</td>
-                  <td>1.75-2.0× base</td>
-                </tr>
-                <tr>
-                  <td>Trans-shipment via hub (e.g. PK → JEA → US)</td>
-                  <td>30-50 days total</td>
-                  <td>1.5-2.0× base with extra container strips</td>
-                </tr>
-                <tr>
-                  <td>Multi-month destination warehouse storage</td>
-                  <td>2-6 months</td>
-                  <td>+30-50% over voyage sizing</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            first="Route pattern"
+            columns={["Voyage duration", "Sizing multiplier"]}
+            rows={[
+              { label: "Intra-region short routes (PK → UAE, IN → SG)", values: ["3-10 days", "0.8-1.0× base"] },
+              { label: "Cross-equator (PK/IN → AU, EU → SA)", values: ["15-25 days", "1.3-1.5× base"] },
+              { label: "Tropical-to-temperate long-haul (KHI/MUM → HAM, FEL)", values: ["25-35 days", "1.5-2.0× base"] },
+              { label: "Trans-Pacific (KHI/SHA → US west/east coast)", values: ["28-40 days with storm cycling", "1.75-2.0× base"] },
+              { label: "Trans-shipment via hub (e.g. PK → JEA → US)", values: ["30-50 days total", "1.5-2.0× base with extra container strips"] },
+              { label: "Multi-month destination warehouse storage", values: ["2-6 months", "+30-50% over voyage sizing"] },
+            ]}
+          />
 
           <p>
             High-risk routes also benefit from indicating silica gel deployment so the
@@ -430,8 +303,7 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        {/* ── 5. Industrial moisture prevention ────────────────────────── */}
-        <section id="industrial" className={styles.section}>
+                <section id="industrial">
           <h2>5. Industrial moisture prevention</h2>
           <p>
             Sachets and strips reduce moisture levels but don&apos;t fix moisture
@@ -439,7 +311,7 @@ export default function SilicaGelBuyerGuide() {
             allocation:
           </p>
 
-          <ol className={styles.steps}>
+          <ol className={kit.bullets}>
             <li>
               <strong>Pre-load cargo conditioning.</strong> Kiln-dry leather goods, dry
               textile fabrics, and stabilize electronics in low-humidity staging for
@@ -474,8 +346,7 @@ export default function SilicaGelBuyerGuide() {
           </ol>
         </section>
 
-        {/* ── 6. Export packaging ──────────────────────────────────────── */}
-        <section id="export" className={styles.section}>
+                <section id="export">
           <h2>6. Export packaging protection</h2>
           <p>
             A practical export packaging protection program combines the right
@@ -484,44 +355,17 @@ export default function SilicaGelBuyerGuide() {
             cargo:
           </p>
 
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Layer</th>
-                  <th>Component</th>
-                  <th>Purpose</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>1. Product-level</td>
-                  <td>Tissue paper, breathable cotton bag, or VCI film</td>
-                  <td>Direct cargo protection from condensation and surface moisture</td>
-                </tr>
-                <tr>
-                  <td>2. Unit carton</td>
-                  <td>2g-10g silica gel sachet per unit carton</td>
-                  <td>Local humidity buffer inside individual SKU packaging</td>
-                </tr>
-                <tr>
-                  <td>3. Master carton</td>
-                  <td>25g-100g sachet per master carton</td>
-                  <td>Aggregate humidity buffer at consolidation level</td>
-                </tr>
-                <tr>
-                  <td>4. Pallet</td>
-                  <td>250g-500g bag at pallet base; pallet-wrap discipline</td>
-                  <td>Supplementary humidity buffer and physical protection</td>
-                </tr>
-                <tr>
-                  <td>5. Container</td>
-                  <td>6-16 container desiccant strips by container size and route</td>
-                  <td>Whole-container air volume moisture control on long-haul ocean freight</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <DataTable
+            first="Layer"
+            columns={["Component", "Purpose"]}
+            rows={[
+              { label: "1. Product-level", values: ["Tissue paper, breathable cotton bag, or VCI film", "Direct cargo protection from condensation and surface moisture"] },
+              { label: "2. Unit carton", values: ["2g-10g silica gel sachet per unit carton", "Local humidity buffer inside individual SKU packaging"] },
+              { label: "3. Master carton", values: ["25g-100g sachet per master carton", "Aggregate humidity buffer at consolidation level"] },
+              { label: "4. Pallet", values: ["250g-500g bag at pallet base; pallet-wrap discipline", "Supplementary humidity buffer and physical protection"] },
+              { label: "5. Container", values: ["6-16 container desiccant strips by container size and route", "Whole-container air volume moisture control on long-haul ocean freight"] },
+            ]}
+          />
 
           <p>
             Not every cargo program needs all five layers. Short-haul intra-region
@@ -532,8 +376,7 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        {/* ── 7. Documentation ────────────────────────────────────────── */}
-        <section id="documentation" className={styles.section}>
+                <section id="documentation">
           <h2>7. Documentation and compliance</h2>
           <p>
             Documentation determines whether a buyer recovers in arbitration if there&apos;s
@@ -542,7 +385,7 @@ export default function SilicaGelBuyerGuide() {
             industrial silica gel:
           </p>
 
-          <ul className={styles.list}>
+          <ul className={kit.bullets}>
             <li>
               <strong>ISO 9001:2015 manufacturer certificate</strong> - proves
               documented process control at the manufacturer. Standard baseline for B2B
@@ -579,8 +422,7 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        {/* ── 8. Checklist ────────────────────────────────────────────── */}
-        <section id="checklist" className={styles.section}>
+                <section id="checklist">
           <h2>8. Pre-quote buyer checklist</h2>
           <p>
             Before requesting a quote, B2B buyers should have these data points ready.
@@ -588,7 +430,7 @@ export default function SilicaGelBuyerGuide() {
             upfront:
           </p>
 
-          <ol className={styles.steps}>
+          <ol className={kit.bullets}>
             <li>
               <strong>Cargo type and damage cost per failure.</strong> What goes wrong
               if moisture damages this cargo? What&apos;s the per-unit replacement
@@ -613,8 +455,8 @@ export default function SilicaGelBuyerGuide() {
               container desiccant deployment recommendation.
             </li>
             <li>
-              <strong>Incoterm preference.</strong> FOB, CIF, EXW, DAP, DDP. Affects
-              delivered pricing and which logistics costs sit with whom.
+              <strong>Incoterm.</strong> DryGelWorld quotes international orders FOB
+              Karachi, so share your forwarder&apos;s details for the handover.
             </li>
             <li>
               <strong>Documentation requirement scope.</strong> ISO + SDS + COA
@@ -644,7 +486,7 @@ export default function SilicaGelBuyerGuide() {
           </p>
         </section>
 
-        <section className={styles.summarySection}>
+        <section>
           <h2>Summary</h2>
           <p>
             Industrial silica gel procurement is five connected decisions: pick the
@@ -658,37 +500,36 @@ export default function SilicaGelBuyerGuide() {
             transparent suppliers.
           </p>
         </section>
-
-        <aside className={styles.citeBlock} aria-label="Cite this guide">
+          <section id="cite">
           <h2>Cite this guide</h2>
           <p>
             Editorial and academic references - please use the citation format below
             so corrections or updates can be tracked properly.
           </p>
-          <div className={styles.citationVariants}>
-            <div className={styles.citationCard}>
+          <div className={kit.blocks}>
+            <div>
               <h3>Inline reference</h3>
-              <p className={styles.citationBody}>
+              <p>
                 {author ? `${author.name}, ` : ""}&quot;The Industrial Silica Gel Buyer Guide&quot;,{" "}
                 {siteName}, {new Date(UPDATED).toLocaleDateString("en-US", { year: "numeric", month: "long" })}.
               </p>
             </div>
-            <div className={styles.citationCard}>
+            <div>
               <h3>Bibliography (APA-style)</h3>
-              <p className={styles.citationBody}>
+              <p>
                 {author ? `${author.name}. ` : ""}({new Date(UPDATED).getFullYear()}).{" "}
                 <em>The industrial silica gel buyer guide: Selection, sizing, container desiccants,
                 and export packaging protection.</em> {siteName}. {absoluteUrl(GUIDE_PATH)}
               </p>
             </div>
-            <div className={styles.citationCard}>
+            <div>
               <h3>URL only</h3>
-              <p className={styles.citationBody}>
+              <p>
                 <a href={absoluteUrl(GUIDE_PATH)}>{absoluteUrl(GUIDE_PATH)}</a>
               </p>
             </div>
           </div>
-          <p className={styles.citationFooter}>
+          <p>
             For source verification, fact-checking, or interview requests on any data
             point in this guide, contact the {siteName} Export Desk at{" "}
             <a href="mailto:press@drygelworld.com">press@drygelworld.com</a>. Editorial
@@ -696,28 +537,16 @@ export default function SilicaGelBuyerGuide() {
             held are documented in the{" "}
             <Link href="/media-kit">Press &amp; Media Kit</Link>.
           </p>
-        </aside>
-
-        <section className={styles.ctaSection}>
-          <h2>Next step</h2>
-          <p>
-            The {siteName} export desk reviews buyer-specific cargo profiles and
-            recommends format, sizing, container strip allocation, and documentation
-            scope before quote stage. ISO 9001:2015 certification for silica desiccant
-            and per-shipment SDS + COA are standard.
-          </p>
-          <div className={styles.ctaRow}>
-            <Link href="/request-a-quote" className={styles.primaryCta}>
-              Request Buyer Consultation
-            </Link>
-            <Link href="/compare" className={styles.secondaryCta}>
-              Compare desiccant types
-            </Link>
-            <Link href="/products" className={styles.secondaryCta}>
-              Product catalog
-            </Link>
-          </div>
         </section>
+        </Reading>
+
+        <Closing
+          title="Next step"
+          text="Send your cargo, route and quantity, or compare materials first."
+          primary={{ href: "/request-a-quote", label: "Request Export Quote" }}
+          secondary={{ href: "/compare", label: "Compare desiccants" }}
+          links={[{ href: "/products", label: "Browse product catalog" }]}
+        />
       </article>
 
       <script
@@ -732,7 +561,6 @@ export default function SilicaGelBuyerGuide() {
           `,
         }}
       />
-
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -779,6 +607,6 @@ export default function SilicaGelBuyerGuide() {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

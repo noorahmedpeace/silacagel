@@ -13,9 +13,14 @@ import {
 } from "@/lib/seo";
 import { defaultAuthorSlug, getAuthor } from "@/lib/authors";
 import { getCompareSeoImage, withPageImageContext } from "@/lib/seo-images";
-import styles from "../compare.module.css";
-import { Breadcrumbs } from "@/components/breadcrumbs";
 import { sitemapLastModified } from "@/lib/seo";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { DataTable } from "@/components/site/data-table";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Closing, PageShell, Section } from "@/components/site/sections";
+import type { SceneName } from "@/lib/page-scenes";
 
 type ComparePageProps = {
   params: Promise<{
@@ -86,100 +91,91 @@ export default async function ComparePageRoute({ params }: ComparePageProps) {
   const heroImage = withPageImageContext(getCompareSeoImage(slug), pairName);
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <article>
-        <header className={styles.hero}>
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Compare", href: "/compare" },
-              { name: `${page.productA} vs ${page.productB}`, href: `/compare/${slug}` },
-            ]}
-          />
-          <span className={styles.kicker}>Buyer Comparison</span>
-          <h1>{page.h1}</h1>
-          <p className={styles.description}>{page.description}</p>
+        <PageHero
+          size="slim"
+          scene={`vs-${slug}` as SceneName}
+          crumbs={[
+            { name: "Home", href: "/" },
+            { name: "Compare", href: "/compare" },
+            { name: `${page.productA} vs ${page.productB}`, href: `/compare/${slug}` },
+          ]}
+          title={page.h1}
+          lead={page.description}
+        >
+          <div className={heroStyles.actions}>
+            <Link href="/request-a-quote" className={`${base.button} ${base.primary}`}>
+              Request a quote
+            </Link>
+            <Link href="/samples" className={`${base.button} ${base.ghost}`}>
+              Get free samples
+            </Link>
+          </div>
           {author ? (
-            <p className={styles.byline}>
+            <p className={heroStyles.note}>
               By{" "}
               <Link href={`/authors/${author.slug}`} rel="author">
                 {author.name}
               </Link>
             </p>
           ) : null}
-        </header>
+        </PageHero>
 
-        <figure className={styles.heroVisual}>
-          <Image
-            src={heroImage.src}
-            alt={heroImage.alt}
-            title={heroImage.title}
-            fill
-            className={styles.heroImage}
-            sizes="(max-width: 900px) 100vw, 1080px"
-            priority
+        <section className={kit.section}>
+          <div className={`${base.wrap} ${kit.split}`}>
+            <figure>
+              <div className={kit.photo}>
+                <Image
+                  src={heroImage.src}
+                  alt={heroImage.alt}
+                  title={heroImage.title}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 1023px) 100vw, 50vw"
+                />
+              </div>
+              <figcaption className={kit.caption}>{heroImage.caption}</figcaption>
+            </figure>
+            <div className={kit.options}>
+              {[
+                { name: page.productA, text: page.introA },
+                { name: page.productB, text: page.introB },
+                ...(page.productC ? [{ name: page.productC, text: page.introC }] : []),
+              ].map((option) => (
+                <div key={option.name}>
+                  <h2>{option.name}</h2>
+                  <p>{option.text}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <Section tone="tint" title="Specification comparison">
+          <DataTable
+            first="Criterion"
+            columns={[page.productA, page.productB, ...(page.productC ? [page.productC] : [])]}
+            rows={page.criteria.map((row) => ({
+              label: row.label,
+              values: [row.a, row.b, ...(page.productC ? [row.c] : [])],
+            }))}
+            limit={8}
           />
-          <figcaption>{heroImage.caption}</figcaption>
-        </figure>
+        </Section>
 
-        <section className={styles.section}>
-          <div className={`${styles.introGrid} ${page.productC ? styles.introGridThree : ""}`}>
-            <article className={styles.introCard}>
-              <span className={styles.label}>Option A</span>
-              <h2>{page.productA}</h2>
-              <p>{page.introA}</p>
-            </article>
-            <article className={styles.introCard}>
-              <span className={`${styles.label} ${styles.labelB}`}>Option B</span>
-              <h2>{page.productB}</h2>
-              <p>{page.introB}</p>
-            </article>
-            {page.productC ? (
-              <article className={styles.introCard}>
-                <span className={`${styles.label} ${styles.labelC}`}>Option C</span>
-                <h2>{page.productC}</h2>
-                <p>{page.introC}</p>
-              </article>
-            ) : null}
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2 className={styles.sectionHeading}>Specification comparison</h2>
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Criterion</th>
-                  <th>{page.productA}</th>
-                  <th>{page.productB}</th>
-                  {page.productC ? <th>{page.productC}</th> : null}
-                </tr>
-              </thead>
-              <tbody>
-                {page.criteria.map((row) => (
-                  <tr key={row.label}>
-                    <td className={styles.rowLabel}>{row.label}</td>
-                    <td>{row.a}</td>
-                    <td>{row.b}</td>
-                    {page.productC ? <td>{row.c}</td> : null}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className={styles.section}>
-          <h2 className={styles.sectionHeading}>Which one to choose</h2>
-          <p className={styles.sectionLead}>
-            Decision matrix by scenario. Match the buyer&apos;s cargo type to the recommended product.
-          </p>
-          <div className={styles.decisionList}>
-            {page.decisions.map((decision) => (
-              <article key={decision.scenario} className={styles.decisionRow}>
-                <div className={styles.decisionScenario}>{decision.scenario}</div>
-                <div className={`${styles.decisionPick} ${styles[`pick_${decision.recommended}`]}`}>
+        <Section
+          title="Which one to choose"
+          intro="Decision matrix by scenario. Match the buyer's cargo type to the recommended product."
+        >
+          <DataTable
+            first="Scenario"
+            columns={["Choose", "Why"]}
+            rows={page.decisions.map((decision) => ({
+              label: decision.scenario,
+              values: [
+                <strong key="pick">
                   {decision.recommended === "a"
                     ? page.productA
                     : decision.recommended === "b"
@@ -189,47 +185,28 @@ export default async function ComparePageRoute({ params }: ComparePageProps) {
                         : page.productC
                           ? `${page.productA} + ${page.productB}`
                           : "Both"}
-                </div>
-                <div className={styles.decisionNote}>{decision.note}</div>
-              </article>
-            ))}
-          </div>
-        </section>
+                </strong>,
+                decision.note,
+              ],
+            }))}
+          />
+        </Section>
 
-        <section className={styles.section}>
-          <h2 className={styles.sectionHeading}>Buyer FAQ</h2>
-          <div className={styles.faqList}>
-            {page.faqs.map((faq) => (
-              <details key={faq.q} className={styles.faqItem}>
-                <summary>{faq.q}</summary>
-                <p>{faq.a}</p>
-              </details>
-            ))}
-          </div>
-        </section>
+        <Questions title="Buyer FAQ" faqs={page.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))} />
 
-        <section className={styles.ctaSection}>
-          <h2>Next step</h2>
-          <p>
-            Talk to the {siteName} export desk about which product fits your specific cargo,
-            volume, and destination market. Standard documentation (ISO 9001:2015, SDS, COA,
-            DMF-free statement) ships with every quote.
-          </p>
-          <div className={styles.ctaRow}>
-            <Link href={`/request-a-quote?product=${encodeURIComponent(page.h1)}`} className={styles.primaryCta}>
-              Request Export Quote
-            </Link>
-            <Link href="/samples" className={styles.secondaryCta}>
-              Free Samples
-            </Link>
-            <Link href={page.relatedProduct} className={styles.secondaryCta}>
-              Product detail
-            </Link>
-            <Link href={page.relatedBlog} className={styles.secondaryCta}>
-              In-depth guide
-            </Link>
-          </div>
-        </section>
+        <Closing
+          title="Next step"
+          text={`Talk to the ${siteName} export desk about which product fits your specific cargo, volume, and destination market. Standard documentation (ISO 9001:2015, SDS, COA, DMF-free statement) ships with every quote.`}
+          primary={{
+            href: `/request-a-quote?product=${encodeURIComponent(page.h1)}`,
+            label: "Request Export Quote",
+          }}
+          secondary={{ href: "/samples", label: "Free Samples" }}
+          links={[
+            { href: page.relatedProduct, label: "Product detail" },
+            { href: page.relatedBlog, label: "In-depth guide" },
+          ]}
+        />
       </article>
 
       <script
@@ -291,6 +268,6 @@ export default async function ComparePageRoute({ params }: ComparePageProps) {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

@@ -46,9 +46,9 @@
   gap: 9px;
   height: 42px;
   padding: 0 7px 0 15px;
-  border: 1px solid #e2e7f0;
+  border: 1px solid var(--search-line, #e2e7f0);
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--search-field, #ffffff);
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
   transition: border-color 0.18s ease, box-shadow 0.2s ease;
 }
@@ -78,12 +78,12 @@
   color: #14224a;
 }
 .icon {
-  color: #9aa3b2;
+  color: var(--search-hint, #9aa3b2);
   flex: 0 0 auto;
   transition: color 0.18s ease;
 }
 .field:focus-within .icon {
-  color: #14224a;
+  color: var(--search-text, #14224a);
 }
 .input {
   flex: 1;
@@ -93,10 +93,11 @@
   background: transparent;
   font-size: 14px;
   font-weight: 500;
-  color: #14224a;
+  color: var(--search-text, #14224a);
 }
 .input::placeholder {
-  color: #9aa3b2;
+  color: var(--search-hint, #9aa3b2);
+  opacity: 1;
   font-weight: 400;
 }
 /* Kill the browser/global blue focus outline on the input itself — the gold
@@ -123,8 +124,8 @@
   border: 1px solid #e3e8f2;
   border-bottom-width: 2px;
   border-radius: 6px;
-  background: #f6f8fc;
-  color: #8a95a9;
+  background: var(--search-key, #f6f8fc);
+  color: var(--search-hint, #8a95a9);
   font-size: 0.72rem;
   font-weight: 700;
   line-height: 1;
@@ -145,9 +146,9 @@
   /* Frosted-glass suggestions panel. */
   border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(20px) saturate(1.6);
+  background: rgba(248, 250, 255, 0.86);
   -webkit-backdrop-filter: blur(20px) saturate(1.6);
+  backdrop-filter: blur(20px) saturate(1.6);
   box-shadow: 0 26px 52px -22px rgba(15, 23, 42, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.7);
   min-width: 280px;
   animation: glassIn 0.18s ease;

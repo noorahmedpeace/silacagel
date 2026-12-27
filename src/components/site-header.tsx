@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { opensDark } from "@/lib/opens-dark";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Apple,
   BookOpen,
@@ -41,10 +42,12 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { HeaderSearch } from "./header-search";
-import { displayPhone, phoneHref, mainEmail } from "@/lib/product-data";
+import { displayPhone, phoneHref, mainEmail, productCatalog } from "@/lib/product-data";
+import { flagFor } from "@/lib/flags";
+import { useQuoteCart } from "@/lib/use-quote-cart";
 import styles from "./site-header.module.css";
 
-type NavLink = { label: string; href: string; icon: LucideIcon; desc?: string };
+type NavLink = { label: string; href: string; icon: LucideIcon; desc?: string; /** Shown instead of the icon. */ picture?: string };
 type NavGroup = {
   label: string;
   icon: LucideIcon;
@@ -105,17 +108,17 @@ const navGroups: NavGroup[] = [
     href: "/export",
     children: [
       { label: "Export hub", href: "/export", icon: Globe, desc: "Incoterms, MOQ & markets" },
-      { label: "Worldwide supply", href: "/worldwide-supply", icon: Ship, desc: "FOB Karachi: who arranges what" },
+      { label: "Worldwide supply", href: "/worldwide-supply", icon: Ship, picture: flagFor("world"), desc: "FOB Karachi: who arranges what" },
       { label: "Silica gel supplier", href: "/silica-gel-supplier", icon: Globe, desc: "All formats, worldwide delivery" },
-      { label: "USA", href: "/export/usa", icon: MapPin },
-      { label: "United Kingdom", href: "/export/uk", icon: MapPin },
-      { label: "Germany", href: "/export/germany", icon: MapPin },
-      { label: "UAE", href: "/export/uae", icon: MapPin },
-      { label: "Saudi Arabia", href: "/export/saudi-arabia", icon: MapPin },
-      { label: "India", href: "/export/india", icon: MapPin },
-      { label: "Canada", href: "/export/canada", icon: MapPin },
-      { label: "Australia", href: "/export/australia", icon: MapPin },
-      { label: "Africa", href: "/export/africa", icon: MapPin },
+      { label: "USA", href: "/export/usa", icon: MapPin, picture: flagFor("usa") },
+      { label: "United Kingdom", href: "/export/uk", icon: MapPin, picture: flagFor("uk") },
+      { label: "Germany", href: "/export/germany", icon: MapPin, picture: flagFor("germany") },
+      { label: "UAE", href: "/export/uae", icon: MapPin, picture: flagFor("uae") },
+      { label: "Saudi Arabia", href: "/export/saudi-arabia", icon: MapPin, picture: flagFor("saudi-arabia") },
+      { label: "India", href: "/export/india", icon: MapPin, picture: flagFor("india") },
+      { label: "Canada", href: "/export/canada", icon: MapPin, picture: flagFor("canada") },
+      { label: "Australia", href: "/export/australia", icon: MapPin, picture: flagFor("australia") },
+      { label: "Africa", href: "/export/africa", icon: MapPin, picture: flagFor("africa") },
     ],
   },
   // Co-packing sits after the desiccant path, not second in the bar. Leading
@@ -179,24 +182,105 @@ function isGroupActive(group: NavGroup, pathname: string) {
   );
 }
 
+
 export function SiteHeader() {
   const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
+  const [onDark, setOnDark] = useState(opensDark(pathname));
   const [openMenu, setOpenMenu] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const navRef = useRef<HTMLElement>(null);
+  const pressedWithMouse = useRef(false);
+  const cart = useQuoteCart();
+  // On a product page the quote button takes that product along.
+  const pageProduct = productCatalog.find((product) => pathname === `/products/${product.slug}`);
+  const quoteHref = pageProduct
+    ? `/request-a-quote?product=${encodeURIComponent(pageProduct.name)}`
+    : "/request-a-quote";
 
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
+
+  // The bar gets shorter once the page has moved. Not while a menu is open: the
+  // menu hangs from the bar and would jump up with it.
   useEffect(() => {
+    if (openMenu) return;
     const updateHeaderState = () => setIsScrolled(window.scrollY > 24);
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
     return () => window.removeEventListener("scroll", updateHeaderState);
-  }, []);
+  }, [openMenu]);
+
+  // Touch has no "mouse left the menu", so a tap anywhere else closes it.
+  useEffect(() => {
+    if (!openMenu) return;
+    const closeOutside = (event: PointerEvent) => {
+      if (!navRef.current?.contains(event.target as Node)) setOpenMenu(null);
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    return () => document.removeEventListener("pointerdown", closeOutside);
+  }, [openMenu]);
+
+  // The bar is glass, so its text follows what is behind it: white over any
+  // section marked data-nav="dark", ink everywhere else. The observed band is
+  // the strip of screen the bar sits on. A page can swap its opening section
+  // after load (a Suspense fallback giving way to the real one), so new marked
+  // sections are picked up and removed ones forgotten.
+  useEffect(() => {
+    const behind = new Set<Element>();
+    const watched = new Set<Element>();
+    let frame = 0;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting && entry.target.isConnected) behind.add(entry.target);
+          else behind.delete(entry.target);
+        }
+        setOnDark(behind.size > 0);
+      },
+      { rootMargin: "-3.5% 0px -95% 0px" },
+    );
+    const sync = () => {
+      frame = 0;
+      let removed = false;
+      let added = false;
+      for (const section of watched) {
+        if (section.isConnected) continue;
+        observer.unobserve(section);
+        watched.delete(section);
+        behind.delete(section);
+        removed = true;
+      }
+      document.querySelectorAll('[data-nav="dark"]').forEach((section) => {
+        if (watched.has(section)) return;
+        watched.add(section);
+        observer.observe(section);
+        added = true;
+      });
+      // A new section reports itself; a removal on its own has to be reported here.
+      if (removed && !added) setOnDark(behind.size > 0);
+    };
+    sync();
+    const changes = new MutationObserver(() => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    });
+    changes.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      changes.disconnect();
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+    };
+  }, [pathname]);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
+    // Keep the scrollbar's space while the page is locked, or everything shifts
+    // sideways by its width.
+    document.documentElement.style.scrollbarGutter = mobileOpen ? "stable" : "";
     document.body.style.overflow = mobileOpen ? "hidden" : "";
     return () => {
+      document.documentElement.style.scrollbarGutter = "";
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
@@ -214,7 +298,9 @@ export function SiteHeader() {
 
 
   return (
-    <header className={`${styles.headerWrap} ${isScrolled ? styles.headerWrapScrolled : ""}`}>
+    <header
+      className={`${styles.headerWrap} ${isScrolled ? styles.headerWrapScrolled : ""} ${onDark ? styles.onDark : ""}`}
+    >
       <div className={styles.utilityBar}>
         <div className={styles.utilityInner}>
           <div className={styles.utilityLeft}>
@@ -253,7 +339,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <nav className={styles.nav} aria-label="Primary">
+          <nav className={styles.nav} aria-label="Primary" ref={navRef}>
             {/* No desktop "Home" link, the logo is the home link. Dropping it
                 keeps the six mega-menu groups from overflowing the nav column. */}
             {navGroups.map((group, index) => {
@@ -265,8 +351,21 @@ export function SiteHeader() {
                 <div
                   className={styles.navItemWrap}
                   key={group.label}
-                  onMouseEnter={() => setOpenMenu(group.label)}
-                  onMouseLeave={() => setOpenMenu((current) => (current === group.label ? null : current))}
+                  onPointerEnter={(event) => {
+                    if (event.pointerType !== "mouse") return;
+                    window.clearTimeout(closeTimer.current);
+                    setOpenMenu(group.label);
+                  }}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType !== "mouse") return;
+                    // A short grace period, so a slightly crooked mouse path
+                    // does not shut the menu on the way to a link.
+                    window.clearTimeout(closeTimer.current);
+                    closeTimer.current = window.setTimeout(
+                      () => setOpenMenu((current) => (current === group.label ? null : current)),
+                      180,
+                    );
+                  }}
                 >
                   <button
                     type="button"
@@ -274,7 +373,15 @@ export function SiteHeader() {
                     style={active ? { color: group.accent } : undefined}
                     aria-haspopup="true"
                     aria-expanded={open}
-                    onClick={() => setOpenMenu((current) => (current === group.label ? null : group.label))}
+                    onPointerDown={(event) => {
+                      pressedWithMouse.current = event.pointerType === "mouse";
+                    }}
+                    onClick={(event) => {
+                      // The mouse has already opened this menu by pointing at it,
+                      // so its click must not shut it. Touch and keys do toggle.
+                      const keep = event.detail > 0 && pressedWithMouse.current;
+                      setOpenMenu((current) => (current === group.label && !keep ? null : group.label));
+                    }}
                   >
                     <GroupIcon
                       size={16}
@@ -294,7 +401,7 @@ export function SiteHeader() {
                     className={`${styles.dropdown} ${open ? styles.dropdownOpen : ""} ${alignRight ? styles.dropdownRight : ""}`}
                     role="menu"
                     aria-label={group.label}
-                    style={{ borderTopColor: group.accent }}
+                    style={{ borderTopColor: group.accent, "--accent": group.accent } as CSSProperties}
                   >
                     <div className={styles.dropdownScroll}>
                     <div className={styles.dropdownHead}>
@@ -314,15 +421,28 @@ export function SiteHeader() {
                             key={child.href}
                             href={child.href}
                             role="menuitem"
+                            draggable={false}
                             className={styles.dropdownCard}
                             onClick={() => setOpenMenu(null)}
                           >
+                            {child.picture ? (
+                              <Image
+                                src={child.picture}
+                                alt=""
+                                width={38}
+                                height={38}
+                                unoptimized
+                                draggable={false}
+                                className={styles.cardFlag}
+                              />
+                            ) : (
                             <span
                               className={styles.cardIcon}
                               style={{ color: group.accent, background: tint(group.accent, 12) }}
                             >
                               <ItemIcon size={18} strokeWidth={2} aria-hidden="true" />
                             </span>
+                            )}
                             <span className={styles.cardText}>
                               <span className={styles.cardTitle}>{child.label}</span>
                               {child.desc ? <span className={styles.cardDesc}>{child.desc}</span> : null}
@@ -342,6 +462,7 @@ export function SiteHeader() {
                                 key={child.href}
                                 href={child.href}
                                 role="menuitem"
+                                draggable={false}
                                 className={`${styles.dropdownCard} ${styles.dropdownCardMuted}`}
                                 onClick={() => setOpenMenu(null)}
                               >
@@ -370,10 +491,17 @@ export function SiteHeader() {
               <HeaderSearch />
             </div>
 
-            <Link href="/request-a-quote" className={styles.navCta}>
-              <span className={styles.navCtaFull}>Request Quote</span>
-              <span className={styles.navCtaShort}>Quote</span>
-            </Link>
+            <span className={styles.ctaSlot}>
+              <Link href={quoteHref} className={styles.navCta}>
+                <span className={styles.navCtaFull}>Request Quote</span>
+                <span className={styles.navCtaShort}>Quote</span>
+              </Link>
+              {cart.length ? (
+                <span className={styles.ctaCount} role="status" aria-label={`${cart.length} in your quote list`}>
+                  {cart.length}
+                </span>
+              ) : null}
+            </span>
 
             <button
               type="button"
@@ -440,12 +568,24 @@ export function SiteHeader() {
                               setMobileExpanded(null);
                             }}
                           >
+                            {child.picture ? (
+                              <Image
+                                src={child.picture}
+                                alt=""
+                                width={38}
+                                height={38}
+                                unoptimized
+                                draggable={false}
+                                className={styles.cardFlag}
+                              />
+                            ) : (
                             <span
                               className={styles.cardIcon}
                               style={{ color: group.accent, background: tint(group.accent, 12) }}
                             >
                               <ItemIcon size={18} strokeWidth={2} aria-hidden="true" />
                             </span>
+                            )}
                             <span className={styles.cardText}>
                               <span className={styles.cardTitle}>{child.label}</span>
                               {child.desc ? <span className={styles.cardDesc}>{child.desc}</span> : null}
@@ -499,11 +639,11 @@ export function SiteHeader() {
             </div>
 
             <Link
-              href="/request-a-quote"
+              href={quoteHref}
               className={styles.mobileDrawerCta}
               onClick={() => setMobileOpen(false)}
             >
-              Request Quote
+              Request Quote{cart.length ? ` (${cart.length})` : ""}
             </Link>
           </div>
         ) : null}

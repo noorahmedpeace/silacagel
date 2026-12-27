@@ -118,3 +118,29 @@ describe("size and per-kg price tables", () => {
     expect(perKg.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
   });
 });
+
+// 26 Dec 2026: /buy-silica-gel answers "where can I buy silica gel".
+describe("the buy page", () => {
+  const page = seoLandingPages["buy-silica-gel"];
+
+  it("prints rupee and dollar prices from the published list", () => {
+    const rows = page.priceTable?.rows ?? [];
+    expect(rows.slice(0, 2).map((row) => row.values[0])).toEqual(["PKR 750 per kg", "PKR 1,000 per kg"]);
+    expect(rows.length).toBeGreaterThan(8);
+    expect(allText(page)).not.toMatch(/Infinity|NaN|undefined/);
+    // No dollar rate is published for loose beads.
+    expect(rows.slice(0, 2).every((row) => !row.values[1].includes("$"))).toBe(true);
+    expect(rows.slice(2).every((row) => row.values[1].includes("$"))).toBe(true);
+  });
+
+  it("keeps its title and snippet whole", () => {
+    expect(page.title.length).toBeLessThanOrEqual(60);
+    expect(page.metaDescription.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
+    expect(page.metaDescription).toMatch(/PKR \d/);
+  });
+
+  it("offers FOB Karachi only and says the beads are sourced", () => {
+    expect(allText(page)).not.toMatch(/\b(CIF|DAP|DDP)\b/);
+    expect(allText(page)).toContain("do not synthesise");
+  });
+});

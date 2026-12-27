@@ -433,3 +433,22 @@ input[type="button"] {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
+
+/* A phone laid out the whole page before showing its first screen. Sections
+   further down now wait until they are close to the screen. Their real height
+   replaces the estimate once drawn. A section holding a fixed bar opts out with
+   data-live, because this would pin the bar to the section. */
+@media (max-width: 760px) {
+  html:not([data-full-layout]) main > section ~ section:not([data-live]),
+  html:not([data-full-layout]) body > footer {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 1000px;
+  }
+}
+
+@media print {
+  html:not([data-full-layout]) main > section ~ section:not([data-live]),
+  html:not([data-full-layout]) body > footer {
+    content-visibility: visible;
+  }
+}

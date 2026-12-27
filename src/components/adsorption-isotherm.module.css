@@ -306,3 +306,55 @@
 }
 
 /* Light-only site - no dark-mode override (it made chart text invisible). */
+
+/* ---------- calmer figure ---------- */
+.wrap {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.readout {
+  gap: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.readoutCell {
+  padding: 0;
+}
+
+.readoutLabel,
+.head span,
+.hint,
+.note,
+.linkRow a,
+.tableBlock summary,
+.table {
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.readoutLabel {
+  font-weight: 500;
+}
+
+.readoutValue {
+  font-size: 2.2rem;
+  font-weight: 800;
+}
+
+.readoutHint,
+.table caption,
+.table thead th {
+  font-size: 0.92rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.chart {
+  max-width: 980px;
+}

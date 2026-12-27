@@ -1,0 +1,541 @@
+/* The dark opening screen. The page starts 92px down (74px on phones) and the
+ * glass header settles 64px tall, so the scene runs up behind it. */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  min-height: clamp(500px, calc(76svh + 64px), 760px);
+  margin-top: -64px;
+  padding: 104px 0 72px;
+  background: #080e2b;
+  box-shadow: 0 -40px 0 #080e2b;
+  color: #fff;
+}
+
+.slim {
+  min-height: clamp(400px, calc(52svh + 64px), 540px);
+  padding-bottom: 60px;
+}
+
+.scene {
+  position: absolute;
+  inset: -8px;
+  z-index: -1;
+  translate: var(--lean-x, 0) var(--lean-y, 0);
+  transition: translate 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Keeps the last words of a long line off the bright part of the picture. */
+@media (min-width: 1101px) {
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #080e2b 26%, #080e2bd9 42%, #080e2b80 52%, transparent 66%);
+  }
+}
+
+.air {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.word {
+  display: inline-block;
+}
+
+.wordInner {
+  display: inline-block;
+}
+
+.scene img {
+  object-fit: cover;
+  object-position: right center;
+}
+
+.inner {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 4vw, 48px);
+}
+
+.copy {
+  max-width: 700px;
+}
+
+.crumbs.crumbs {
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #b9c5e4;
+}
+
+.crumbs.crumbs a:hover,
+.crumbs.crumbs a:focus-visible,
+.crumbs.crumbs [aria-current] {
+  color: #fff;
+}
+
+.hero h1 {
+  --ds-h1: clamp(1.95rem, 8.2vw, 2.4rem);
+
+  margin: 0;
+  font: 800 clamp(2.3rem, 3.55vw, 3.6rem) / 1.08 var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.lead.lead {
+  max-width: 54ch;
+  margin: 20px 0 0;
+  font-size: 1.14rem;
+  line-height: 1.6;
+  text-wrap: balance;
+  color: #cfd8ef;
+}
+
+.lead a {
+  color: #fff;
+  text-underline-offset: 4px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+/* One line under the buttons: a phone number, a date, a reading time. */
+.note.note {
+  margin: 20px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #cfd8ef;
+}
+
+.note a {
+  color: #fff;
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scene img {
+    animation:
+      settle 1.6s cubic-bezier(0.16, 1, 0.3, 1) both,
+      drift 26s 1.6s ease-in-out infinite alternate;
+  }
+
+  /* A slow push in, so the picture is never quite still. */
+  @keyframes drift {
+    to {
+      transform: scale(1.09) translate(-1.2%, 0.8%);
+    }
+  }
+
+  .wordInner {
+    animation: rise 0.8s calc(var(--i) * 45ms) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0.01;
+      transform: translateY(0.5em);
+    }
+  }
+
+  .lead.lead,
+  .actions,
+  .note.note {
+    animation: rise 0.9s 0.28s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .actions {
+    animation-delay: 0.4s;
+  }
+
+  /* Leaving the screen, the picture falls behind the words. */
+  @supports (animation-timeline: scroll()) {
+    .scene {
+      animation: fall-behind linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 760px;
+    }
+
+    @keyframes fall-behind {
+      to {
+        transform: translateY(150px);
+      }
+    }
+  }
+
+  @keyframes settle {
+    from {
+      opacity: 0.35;
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* Narrow screens crop the picture's dark side away, so a shade replaces it. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .copy {
+    max-width: 62%;
+  }
+
+  .scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #080e2b 22%, #080e2bcc 48%, transparent 84%);
+  }
+}
+
+/* Phones: words first, then the lit part of the picture. */
+@media (max-width: 760px) {
+  .hero,
+  .slim {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    padding: 88px 0 0;
+  }
+
+  .copy {
+    max-width: none;
+  }
+
+  .crumbs.crumbs {
+    margin-bottom: 14px;
+  }
+
+  .lead.lead {
+    margin-top: 14px;
+    font-size: 1.05rem;
+  }
+
+  .actions {
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  .actions > * {
+    flex: 1 1 auto;
+  }
+
+  .scene {
+    position: relative;
+    inset: auto;
+    animation: none;
+    order: 2;
+    height: 62vw;
+    margin-top: 4px;
+    mask-image: linear-gradient(transparent, #000 34%);
+  }
+
+  .slim .scene {
+    height: 48vw;
+  }
+
+  .scene img {
+    object-position: 86% 50%;
+  }
+}
+
+/* ---------- route from Karachi, over a globe or a map ---------- */
+
+.routes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.route,
+.routeGlow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+
+.route {
+  stroke: #ff8a4c;
+  stroke-width: 4;
+}
+
+.routeGlow {
+  stroke: #04081c;
+  stroke-width: 11;
+  opacity: 0.55;
+}
+
+.port {
+  fill: #fff;
+  stroke: #d1420f;
+  stroke-width: 6;
+}
+
+.homePort {
+  fill: #ff8a4c;
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.parcel {
+  fill: #fff;
+  opacity: 0;
+}
+
+.labels,
+.phoneLabels {
+  fill: #fff;
+  stroke: #050a22;
+  stroke-width: 9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  font: 700 27px/1 var(--font-display), system-ui, sans-serif;
+}
+
+.phoneLabels {
+  display: none;
+  font-size: 52px;
+  stroke-width: 15;
+}
+
+/* ---------- one size, as big as it goes ---------- */
+
+.stage {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(46% 66% at 76% 52%, #1c3fae, #10256b 48%, transparent 100%);
+}
+
+.weight {
+  position: absolute;
+  top: 55%;
+  right: 27.5%;
+  translate: 0 -50%;
+  font: 800 clamp(170px, 20vw, 380px) / 0.8 var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.06em;
+  word-spacing: -0.12em;
+  white-space: nowrap;
+  color: #6f95ff;
+}
+
+.weight[data-long] {
+  right: 29.5%;
+  font-size: clamp(126px, 14vw, 270px);
+}
+
+.sachet {
+  position: absolute;
+  top: 55%;
+  left: 86%;
+  height: var(--tall);
+  translate: -50% -50%;
+  rotate: 7deg;
+  filter: drop-shadow(0 34px 38px #02061a99);
+}
+
+@media (min-width: 1101px) {
+  /* The land under a map reaches further left than a photo does. */
+  .map::after {
+    background: linear-gradient(90deg, #080e2b 30%, #080e2be6 46%, #080e2b8c 53%, transparent 63%);
+  }
+
+  .map .routes {
+    z-index: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .map img,
+  .map .routes {
+    animation: none;
+  }
+
+  .route,
+  .routeGlow {
+    animation: draw 1.7s calc(0.5s + var(--n) * 0.22s) cubic-bezier(0.6, 0, 0.2, 1) backwards;
+  }
+
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    8% {
+      opacity: 1;
+    }
+  }
+
+  .port,
+  .labels,
+  .phoneLabels {
+    animation: appear 0.6s calc(1.7s + var(--n, 0) * 0.22s) ease-out backwards;
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* A white bead sets off from Karachi: the order on its way. */
+  .parcel {
+    animation: sail 5.5s calc(2.4s + var(--n) * 0.9s) cubic-bezier(0.45, 0, 0.4, 1) infinite;
+  }
+
+  @keyframes sail {
+    from {
+      offset-distance: 0%;
+      opacity: 0;
+    }
+    8%,
+    62% {
+      opacity: 1;
+    }
+    70%,
+    to {
+      offset-distance: 100%;
+      opacity: 0;
+    }
+  }
+
+  .sachet {
+    animation: land 1.1s 0.15s cubic-bezier(0.2, 1.25, 0.35, 1) backwards;
+  }
+
+  @keyframes land {
+    from {
+      opacity: 0.35;
+      transform: translateY(-34%) rotate(-16deg);
+    }
+  }
+}
+
+/* Tablets have no room for a map or a sachet beside the words. */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .hero:has(> .map, > .stage) {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-bottom: 0;
+  }
+
+  .hero:has(> .map, > .stage) .copy {
+    max-width: 760px;
+  }
+
+  .hero > .map,
+  .hero > .stage {
+    position: relative;
+    inset: auto;
+    order: 2;
+    height: 50vw;
+  }
+
+  .hero > .map {
+    margin-top: -40px;
+    mask-image: linear-gradient(transparent, #000 24%);
+  }
+
+  .hero > .map::after {
+    content: none;
+  }
+
+  .hero > .stage {
+    margin-top: -20px;
+    mask-image: linear-gradient(transparent, #000 20%);
+  }
+
+  .weight.weight {
+    right: 44%;
+    font-size: 26vw;
+  }
+
+  .hero > .stage .sachet {
+    left: 70%;
+  }
+}
+
+@media (max-width: 760px) {
+  .map.map {
+    height: 74vw;
+    mask-image: linear-gradient(transparent, #000 22%);
+  }
+
+  .map.map img {
+    object-position: 100% 50%;
+  }
+
+  .labels {
+    display: none;
+  }
+
+  .phoneLabels {
+    display: inline;
+  }
+
+  .route {
+    stroke-width: 9;
+  }
+
+  .routeGlow {
+    stroke-width: 22;
+  }
+
+  .port,
+  .homePort {
+    r: 20px;
+    stroke-width: 10;
+  }
+
+  .parcel {
+    r: 15px;
+  }
+
+  .stage {
+    position: relative;
+    order: 2;
+    height: 84vw;
+    mask-image: linear-gradient(transparent, #000 20%);
+    background: radial-gradient(60% 52% at 50% 54%, #1c3fae, #10256b 48%, transparent 100%);
+  }
+
+  .weight {
+    right: 38%;
+    font-size: 38vw;
+  }
+
+  .weight[data-long] {
+    right: 42%;
+    font-size: 28vw;
+  }
+
+  .sachet {
+    left: 77%;
+  }
+}
+
+/* "balance" stops working past six lines, which is what a phone gives a lead
+   paragraph, and left one word alone at the end. "pretty" has no such limit. */
+@media (max-width: 760px) {
+  .lead.lead[data-long] {
+    text-wrap: pretty;
+  }
+}

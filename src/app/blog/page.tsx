@@ -1,10 +1,12 @@
+import Link from "next/link";
+import base from "@/components/catalog/base.module.css";
 import type { Metadata } from "next";
 import { breadcrumbJsonLd } from "@/lib/seo";
-import Image from "next/image";
-import Link from "next/link";
 import { seoImages, getBlogSeoImage } from "@/lib/seo-images";
-import styles from "../strategy-pages.module.css";
 import { blogArticles } from "./articles";
+import { blogCover } from "@/lib/blog-covers";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { PageShell, PictureCards, Section } from "@/components/site/sections";
 
 export const metadata: Metadata = {
   title: "Silica Gel Buyer Guides | DryGelWorld",
@@ -32,9 +34,7 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <main className={styles.page}>
-      {/* Hub pages carried no BreadcrumbList while every leaf page under them
-          did - the site told Google the tree everywhere except at the branch. */}
+    <PageShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -46,51 +46,36 @@ export default function BlogPage() {
           ),
         }}
       />
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Knowledge Center</span>
-        <h1>Practical silica gel & desiccant guides for global buyers.</h1>
-        <p>
-          Buyer-focused guides on sizing, sourcing, documentation, and moisture
-          protection - written by our export desk to answer the questions
-          procurement teams ask before they order.
-        </p>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Latest guides &amp; how-tos.</h2>
-          <p>
-            Practical reads across products, export, compliance, and industry
-            use cases - from packet sizing to container dosage and SDS/COA.
-          </p>
+      <PageHero
+        size="slim"
+        scene="post-moisture-protection-for-international-shipping"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Blog", href: "/blog" },
+        ]}
+        title={<>Practical silica gel &amp; desiccant guides for global buyers.</>}
+        lead="Guides on sizing, sourcing, documents and moisture protection, written by our export desk to answer the questions procurement teams ask before they order."
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/guides/silica-gel-buyer-guide" className={`${base.button} ${base.primary}`}>
+            Read the buyer guide
+          </Link>
+          <Link href="/tools" className={`${base.button} ${base.ghost}`}>
+            Open the calculators
+          </Link>
         </div>
-        <div className={styles.grid}>
-          {blogArticles.map((article) => {
-            const image = getBlogSeoImage(article.slug);
-
-            return (
-              <article className={styles.articleCard} key={article.slug}>
-                <div className={styles.articleCardVisual}>
-                  <Image
-                    src={image.src}
-                    alt={image.alt}
-                    title={image.title}
-                    fill
-                    className={styles.articleVisualImage}
-                    sizes="(max-width: 760px) 100vw, 33vw"
-                  />
-                </div>
-                <span>{article.label}</span>
-                <h3>{article.title}</h3>
-                <p>{article.description}</p>
-                <Link className={styles.textLink} href={`/blog/${article.slug}`}>
-                  Read buyer guide
-                </Link>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-    </main>
+      </PageHero>
+      <Section title="Latest guides & how-tos.">
+        <PictureCards
+          lead
+          items={blogArticles.map((article) => ({
+            href: `/blog/${article.slug}`,
+            title: article.title,
+            text: article.description,
+            image: blogCover(article.slug, getBlogSeoImage(article.slug)),
+          }))}
+        />
+      </Section>
+    </PageShell>
   );
 }

@@ -219,7 +219,7 @@ export const blogArticles: BlogArticle[] = [
           "Tier 2, Interra Global (USA) - desiccants, molecular sieve, and activated alumina. Best for buyers who want several adsorbents from one distributor.",
           "Tier 2, WiseSorbent Technology (USA/China) - six desiccant segments plus a humidity-monitoring app. Best for buyers wanting container and packaging desiccants in one program.",
           "Tier 3, Sorbchem India (India) - silica gel beads, packets, and breathers; Zeochem group. Best for South Asian buyers wanting regional cost with a broad catalog.",
-          "Tier 3, DryGelWorld (Pakistan) - Kamran Enterprises, Karachi, manufacturing since 1983; ISO 9001:2015 certificate 9101225 (QMEC Group Intl, valid to December 2028); own SDS, batch COA, and DMF-free statement; 0.5g-20g sachets and 25g-500g packs, loose beads, silica / clay / calcium chloride container strips, private label; quoted in USD on EXW, FOB Karachi, CIF, DAP; company-reported shipments to 190+ countries. Best for export-carton, footwear, leather, textile, and private-label programs sourced from South Asia. Not the supplier for FDA, food-contact, pharma GMP, Halal, or REACH-registered material.",
+          "Tier 3, DryGelWorld (Pakistan) - Kamran Enterprises, Karachi, manufacturing since 1983; ISO 9001:2015 certificate 9101225 (QMEC Group Intl, valid to December 2028); own SDS, batch COA, and DMF-free statement; 0.5g-20g sachets and 25g-500g packs, loose beads, silica / clay / calcium chloride container strips, private label; quoted in USD, FOB Karachi; company-reported shipments to 190+ countries. Best for export-carton, footwear, leather, textile, and private-label programs sourced from South Asia. Not the supplier for FDA, food-contact, pharma GMP, Halal, or REACH-registered material.",
           "Tier 3, GeeJay Chemicals (UK) - desiccant sachets and packaging with a UK stockholding. Best for UK and EU buyers who need a domestic supplier with UK REACH awareness.",
         ],
       },
@@ -228,7 +228,7 @@ export const blogArticles: BlogArticle[] = [
         body:
           "DryGelWorld is a Karachi manufacturer, ISO 9001:2015 certified, producing silica gel sachets, bulk beads, and container strips since 1983, listed in Tier 3 above. It is not a chemical major and does not compete with Grace or Evonik on scale, R&D, or regulatory depth. What it competes on is narrower and more specific: direct factory supply from Pakistan with no trading layer, export documentation handled in-house, and the ability to quote small and mid-size programs that a chemical major will not take. Below is where that fits, and, more usefully for a buyer, where it does not.",
         bullets: [
-          "Good fit: sachets, bulk beads, and container strips shipped direct from a Karachi factory, quoted in USD with FOB / CIF / DAP / EXW.",
+          "Good fit: sachets, bulk beads, and container strips shipped direct from a Karachi factory, quoted in USD, FOB Karachi.",
           "Good fit: mid-size and recurring programs that global majors decline as too small.",
           "Good fit: private-label and OEM sachet printing; DMF-free documentation for EU/UK leather and footwear buyers.",
           "Wrong supplier: FDA-approved, food-contact-certified, or pharma-DMF material. DryGelWorld holds ISO 9001:2015 and issues a DMF-free statement. It does not hold FDA, FSSC 22000, Halal, REACH registration, or JEDEC. Buyers in those regulated lanes should call Multisorb, Clariant, or Grace.",
@@ -262,14 +262,14 @@ export const blogArticles: BlogArticle[] = [
       {
         heading: "How Tier 3 was chosen, and why DryGelWorld is on it",
         body:
-          "The Tier 1 and Tier 2 names are not the right call for every buyer. A distributor in Nairobi, a footwear exporter in Sialkot, or a packaging house in Dubai buying 200,000 printed sachets a month is usually better served by a regional manufacturer that will quote that program and ship it within weeks. Tier 3 is not a ranking. Each company is listed because it meets four verifiable criteria: it manufactures rather than resells, it publishes or supplies an ISO 9001 certificate number, it issues its own SDS and COA, and it quotes on a named Incoterm from a named location. DryGelWorld is included on the same criteria; the reader can check its certificate number with the registrar in a minute.",
+          "The Tier 1 and Tier 2 names are not the right call for every buyer. A distributor in Nairobi, a footwear exporter in Sialkot, or a packaging house in Dubai buying 200,000 printed sachets a month is usually better served by a regional manufacturer that will quote that program and ship it within weeks. Tier 3 is not a ranking. Each company is listed because it meets four verifiable criteria: it makes finished desiccant products rather than reselling them, it publishes or supplies an ISO 9001 certificate number, it supplies an SDS and a batch COA, and it quotes on a named Incoterm from a named location. DryGelWorld is included on the same criteria; the reader can check its certificate number with the registrar in a minute.",
         bullets: [
           "Sorbchem India (India) - broad catalogue including silica gel, molecular sieves, and breathers; part of the Zeochem group; named client references published. Best for South Asian buyers who want several adsorbents from one supplier.",
           "WiseSorbent Technology (China / USA) - six product segments and a humidity-monitoring app; strong for buyers who want container desiccants and packaging desiccants in one program.",
-          "DryGelWorld (Pakistan) - Kamran Enterprises, Karachi, manufacturing since 1983; ISO 9001:2015 certificate 9101225 (QMEC Group Intl, valid to December 2028); SDS, batch COA, and DMF-free statement issued in-house; quotes in USD on EXW, FOB Karachi, CIF, and DAP; 0.5g-20g sachets and 25g-500g packs, loose beads, silica / clay / calcium chloride container strips, private label. Does not hold FDA, food-contact, pharma GMP, Halal, or REACH registration. Best for export-carton, footwear, leather, textile, and private-label programs sourced from South Asia.",
+          "DryGelWorld (Pakistan) - Kamran Enterprises, Karachi, manufacturing since 1983; ISO 9001:2015 certificate 9101225 (QMEC Group Intl, valid to December 2028); SDS and DMF-free statement published, with the bead producer's batch COA; quotes in USD, FOB Karachi; 0.5g-20g sachets and 25g-500g packs, loose beads, silica / clay / calcium chloride container strips, private label. Does not hold FDA, food-contact, pharma GMP, Halal, or REACH registration. Best for export-carton, footwear, leather, textile, and private-label programs sourced from South Asia.",
           "GeeJay Chemicals (UK) - desiccant sachets and packaging for UK and EU buyers who need a domestic stockholder with UK REACH awareness.",
           "Desiccare (USA) - domestic North American stock, JEDEC and MIL-spec classified formats, cobalt-free indicating products; the right call for US buyers in regulated lanes.",
-          "Criteria applied to every Tier 3 name: manufactures (not resells); ISO 9001 certificate number available; own SDS and COA; named Incoterm and location. Companies that could not be checked against all four this pass were left off rather than guessed at.",
+          "Criteria applied to every Tier 3 name: makes finished desiccant products (not resells); ISO 9001 certificate number available; SDS and batch COA supplied; named Incoterm and location. Companies that could not be checked against all four this pass were left off rather than guessed at.",
         ],
       },
       {
@@ -581,7 +581,7 @@ export const blogArticles: BlogArticle[] = [
       {
         question: "What should I send for a fast silica gel quote?",
         answer:
-          "Product type, sachet weight or carton volume needed, monthly quantity, destination country and port, Incoterms (FOB / CIF / EXW / DAP), and required documents (SDS, COA, ISO, DMF-free, food-grade discussion). The more specific the brief, the faster the supplier responds.",
+          "Product type, sachet weight or carton volume needed, monthly quantity, destination country and port, Incoterm, and required documents (SDS, COA, ISO, DMF-free, food-grade discussion). The more specific the brief, the faster the supplier responds.",
       },
       {
         question: "Can I test silica gel sizing before bulk commit?",
@@ -4555,11 +4555,11 @@ export const blogArticles: BlogArticle[] = [
       },
       {
         heading: "What to send DryGelWorld for an export-ready quote",
-        body: "DryGelWorld ships from Karachi with documentation aligned to the inorganic-chemicals classification. To get an export-ready quote with the right paperwork, send: the product and format (sachet gram size, beads, or container strips), monthly quantity, destination country and port, Incoterms (FOB Karachi / CIF / DAP / EXW), whether you need indicating or non-indicating gel, and which documents your buyer or customs require (SDS, COA, certificate of origin, DMF-free statement). With the destination country specified, the quote can flag the typical document set for that market, though the final national HS extension and duty rate are always confirmed by your own customs broker.",
+        body: "DryGelWorld ships from Karachi with documentation aligned to the inorganic-chemicals classification. To get an export-ready quote with the right paperwork, send: the product and format (sachet gram size, beads, or container strips), monthly quantity, destination country and port, your forwarder's details for FOB Karachi handover, whether you need indicating or non-indicating gel, and which documents your buyer or customs require (SDS, COA, certificate of origin, DMF-free statement). With the destination country specified, the quote can flag the typical document set for that market, though the final national HS extension and duty rate are always confirmed by your own customs broker.",
         bullets: [
           "Product + format (gram size / beads / container strips).",
           "Monthly quantity and destination country + port.",
-          "Incoterms: FOB Karachi / CIF / DAP / EXW.",
+          "Terms: FOB Karachi, with your forwarder's details.",
           "Indicating vs non-indicating gel.",
           "Required documents: SDS, COA, certificate of origin, DMF-free statement.",
         ],
@@ -6084,7 +6084,7 @@ export const blogArticles: BlogArticle[] = [
       {
         heading: "Where the sachet manufacturers are, and what that changes",
         body:
-          "Converters cluster near packaging demand. The USA (Multisorb, Desiccare, WiseSorbent's US arm) serves domestic pharma, electronics, and food packagers with short lead times and FDA-oriented documentation. Germany and Switzerland (Clariant's desiccant business) serve EU automotive and pharma with DIN 55473 units and REACH-aligned paperwork. China supplies the highest volume at the lowest unit price, typically through trading companies. India (Sorbchem and others) and Pakistan (DryGelWorld and a small number of other manufacturers) serve South Asian exporters of leather, textiles, and garments directly, and export finished sachets to the Gulf, Europe, and the UK on FOB and CIF terms. Location changes documentation defaults, lead time, and freight, not the silica gel.",
+          "Converters cluster near packaging demand. The USA (Multisorb, Desiccare, WiseSorbent's US arm) serves domestic pharma, electronics, and food packagers with short lead times and FDA-oriented documentation. Germany and Switzerland (Clariant's desiccant business) serve EU automotive and pharma with DIN 55473 units and REACH-aligned paperwork. China supplies the highest volume at the lowest unit price, typically through trading companies. India (Sorbchem and others) and Pakistan (DryGelWorld and a small number of other manufacturers) serve South Asian exporters of leather, textiles, and garments directly, and export finished sachets to the Gulf, Europe, and the UK on FOB terms. Location changes documentation defaults, lead time, and freight, not the silica gel.",
         bullets: [
           "Buying for a regulated US or EU program: a domestic converter with the right registrations is usually the right call, even at a higher unit price.",
           "Buying for export cartons, footwear, textiles, or private label: a South Asian manufacturer with ISO 9001, SDS, COA, and DMF-free documents is often the most direct route.",
@@ -6094,7 +6094,7 @@ export const blogArticles: BlogArticle[] = [
       {
         heading: "Where DryGelWorld fits, honestly",
         body:
-          "DryGelWorld is a sachet manufacturer in Karachi, Pakistan, operating since 1983 and ISO 9001:2015 certified (certificate 9101225). It fills 0.5g-20g sachets and 25g-500g packs in paper, technical fibre, and non-woven outers, prints private-label packets, and makes container strips. It issues an SDS, batch COA, and DMF-free statement. It does not hold FDA, food-contact, pharma GMP, Halal, or REACH registration, so direct-contact pharma and food programs should go to a converter that does. Where it fits is finished sachets for packaging, footwear, leather, textile, and electronics exporters, and mid-size private-label programs quoted in USD on FOB Karachi, CIF, or DAP terms.",
+          "DryGelWorld is a sachet manufacturer in Karachi, Pakistan, operating since 1983 and ISO 9001:2015 certified (certificate 9101225). It fills 0.5g-20g sachets and 25g-500g packs in paper, technical fibre, and non-woven outers, prints private-label packets, and makes container strips. It issues an SDS, batch COA, and DMF-free statement. It does not hold FDA, food-contact, pharma GMP, Halal, or REACH registration, so direct-contact pharma and food programs should go to a converter that does. Where it fits is finished sachets for packaging, footwear, leather, textile, and electronics exporters, and mid-size private-label programs quoted in USD, FOB Karachi.",
         bullets: [
           "Dedicated size pages: 1g, 2g, 5g, and 10g silica gel sachets, each with dosage, materials, MOQ, and export notes.",
           "Indicative per-size USD references are published on the pricing page; firm prices are quoted per order.",

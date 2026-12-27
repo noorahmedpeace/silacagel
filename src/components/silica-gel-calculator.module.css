@@ -483,3 +483,117 @@
     display: none;
   }
 }
+
+/* ---------- one white card, plain labels, the answer on soft blue ---------- */
+.tool {
+  border: 0;
+  border-radius: 24px;
+  box-shadow: none;
+}
+
+.tabs {
+  gap: 0;
+  border-bottom: 0;
+  background: var(--ds-surface-tint);
+}
+
+.tab {
+  padding: 20px 30px;
+  background: transparent;
+}
+
+.tabActive {
+  background: var(--ds-surface);
+}
+
+.tabLabel {
+  font-size: 1.12rem;
+  font-weight: 700;
+}
+
+.tabHint {
+  font-size: 0.95rem;
+}
+
+.inputs,
+.results {
+  padding: clamp(24px, 3vw, 44px) clamp(20px, 2.8vw, 40px);
+}
+
+.results {
+  border: 0;
+  background: var(--ds-brand-soft);
+}
+
+.field label {
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ds-text);
+}
+
+.field input,
+.field select {
+  min-height: 54px;
+  border-radius: 14px;
+  font-size: 1.08rem;
+  font-weight: 600;
+}
+
+.resultsKicker {
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.headline {
+  font-size: clamp(1.7rem, 2.6vw, 2.5rem);
+  font-weight: 800;
+}
+
+.figures > div {
+  border-top: 0;
+}
+
+.figures dt {
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.total {
+  font-size: 2.2rem !important;
+  font-weight: 800 !important;
+}
+
+.working {
+  border-top: 0;
+}
+
+.working summary,
+.working ol,
+.disclaimer,
+.fieldNote {
+  font-size: 0.95rem;
+}
+
+/* Three short names fit a phone when the padding steps back. */
+@media (max-width: 620px) {
+  .tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    overflow: hidden;
+  }
+
+  .tab {
+    padding: 16px 6px;
+    text-align: center;
+  }
+
+  .tabLabel {
+    font-size: clamp(0.84rem, 3.7vw, 1rem);
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+}

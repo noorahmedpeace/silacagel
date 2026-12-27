@@ -137,7 +137,7 @@ export const contactEmailChannels: Array<{
     label: "Export / International Buyers",
     shortLabel: "Export",
     email: exportEmail,
-    purpose: "FOB / CIF / EXW quotes, destinations, documents, and logistics.",
+    purpose: "FOB Karachi quotes, destinations, documents, and logistics.",
     schemaContactType: "export sales",
     defaultSubject: "DryGelWorld export inquiry",
   },

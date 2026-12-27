@@ -1,7 +1,6 @@
-import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/reveal";
+import base from "@/components/catalog/base.module.css";
+import type { Metadata } from "next";
 import { absoluteUrl, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import {
   displayPhone,
@@ -11,10 +10,12 @@ import {
   stripSizeRange,
   whatsappNumber,
 } from "@/lib/product-data";
-import shared from "../shared-page.module.css";
-import styles from "../strategy-pages.module.css";
-import { FaqBlock } from "@/components/faq-block";
 import { CobaltFreeBand } from "@/components/cobalt-free-band";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { FaqLd, Questions } from "@/components/site/questions";
+import { Beside, Cards, Closing, PageShell, Photos, Points, Section } from "@/components/site/sections";
 
 const certFaqs = [
   {
@@ -181,300 +182,161 @@ const documentTypes = [
 
 export default function CertificationsPage() {
   return (
-    <main className={shared.page}>
-      <section
-        style={{
-          position: "relative",
-          width: "100%",
-          aspectRatio: "1024 / 540",
-          maxHeight: "520px",
-          overflow: "hidden",
-          margin: "0 auto",
-          borderRadius: "0 0 var(--ds-radius-hero) var(--ds-radius-hero)",
-          background: "#eef5fb",
-        }}
-        aria-label="Dry Gel World branded product range banner"
+    <PageShell>
+      <PageHero
+        scene="post-silica-gel-sds-coa-requirements-for-buyers"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Certifications", href: "/certifications" },
+        ]}
+        title="What DryGelWorld holds and what needs buyer confirmation."
+        lead="Honest framing matters in regulated B2B export. Below: the certifications formally held, the product-level safety claims supported, and the frameworks we confirm with each buyer rather than claim as blanket credentials."
       >
-        <Image
-          src="/dry-gel-world-banner.jpg"
-          alt="DryGelWorld branded silica gel sachets, indicating gel, and industrial bulk packs"
-          fill
-          priority
-          sizes="100vw"
-          style={{ objectFit: "contain", objectPosition: "center" }}
-        />
-      </section>
-
-      <section className={shared.hero}>
-        <Reveal direction="up">
-          <span className={shared.kicker}>Certifications & Compliance</span>
-          <h1>What DryGelWorld holds and what needs buyer confirmation.</h1>
-          <p>
-            Honest framing matters in regulated B2B export. This page lists exactly what
-            certifications are formally held for the silica gel manufacturing line, the product-level
-            safety claims supported, and the market-specific compliance frameworks that are
-            confirmed with each buyer rather than claimed as blanket credentials. Send your destination market and
-            we&apos;ll confirm what document set fits your program.
-          </p>
-        </Reveal>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Held credentials</h2>
-          <p>The two formal credentials that anchor every B2B procurement conversation.</p>
-        </div>
-        <div className={styles.grid}>
-          <article className={styles.card}>
-            <span>✓ Held</span>
-            <h3>ISO 9001:2015</h3>
-            <p>
-              Formally certified quality management system covering DryGelWorld&apos;s manufacturing
-              operations. The ISO 9001:2015 certificate is issued to the registered legal entity,
-              Kamran Enterprises. Documented process controls, customer-feedback handling,
-              supplier evaluation, and continuous-improvement program. Reference available on request
-              for procurement-team review.
-            </p>
-          </article>
-          <article className={styles.card}>
-            <span>✓ Held</span>
-            <h3>DMF-free Product Statement</h3>
-            <p>
-              Silica gel supplied as DMF (dimethyl fumarate)-free. DMF was banned in EU leather products
-              in 2009 following consumer health incidents. The DMF-free statement is non-negotiable for
-              EU-bound leather, footwear, and consumer goods shipments. DryGelWorld supplies this
-              statement on request at RFQ stage.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Product-level technical specifications</h2>
-          <p>Material data used for sizing, documentation, and compliance review.</p>
-        </div>
-        <ul className={styles.bulletList}>
-          {productSpecs.map((spec) => (
-            <li key={spec.label}>
-              <strong>{spec.label}:</strong> {spec.value}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Compliance items to confirm before ordering</h2>
-          <p>
-            These compliance frameworks are routinely raised by destination-market buyers. DryGelWorld
-            does <strong>not</strong> currently hold formal stamps for any of them. The honest framing
-            is: confirm your specific compliance program at RFQ stage so the supplier and your
-            compliance team can align <em>before</em> commercial terms. That avoids shipment-rejection
-            surprises at customs.
-          </p>
-        </div>
-        <div className={styles.grid}>
-          {credentials
-            .filter((cred) => cred.status === "discussed")
-            .map((cred) => (
-              <article key={cred.name} className={styles.card}>
-                <span>Discussed per buyer market</span>
-                <h3>{cred.name}</h3>
-                <p>{cred.detail}</p>
-              </article>
-            ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Documents available on request</h2>
-          <p>The standard documentation pack DryGelWorld supplies for B2B export and regulated buyers.</p>
-        </div>
-        <div className={styles.grid}>
-          {documentTypes.map((doc) => (
-            <article key={doc.name} className={styles.articleCard}>
-              <span>{doc.name}</span>
-              <h3>{doc.fullName}</h3>
-              <p>
-                <strong>Purpose:</strong> {doc.purpose}
-              </p>
-              <p>
-                <strong>When required:</strong> {doc.when}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Operating-company heritage</h2>
-          <p>Verifiable scale signals from 40+ years of Karachi silica gel manufacturing.</p>
-        </div>
-        <div className={styles.grid}>
-          {operationalCredentials.map((item) => (
-            <article key={item.label} className={styles.card}>
-              <span>{item.label}</span>
-              <h3>{item.value}</h3>
-              <p>{item.note}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Manufacturing & operations</h2>
-          <p>
-            Karachi manufacturing facility, finished-goods staging, and global logistics handover -
-            the operational backbone behind the certifications above.
-          </p>
-        </div>
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-            gap: "clamp(16px, 2vw, 24px)",
-            maxWidth: "var(--ds-container-max)",
-            margin: "0 auto",
-          }}
-        >
-          <figure
-            style={{
-              margin: 0,
-              borderRadius: "var(--ds-radius-card)",
-              overflow: "hidden",
-              border: "1px solid var(--ds-hairline)",
-              boxShadow: "var(--ds-shadow-soft)",
-              background: "var(--ds-surface)",
-            }}
-          >
-            <div style={{ position: "relative", aspectRatio: "16 / 9" }}>
-              <Image
-                src="/facility/production-floor-sachet-line.webp"
-                alt="Production floor at the DryGelWorld facility in Karachi: sachet-filling machines with an operator at work"
-                fill
-                sizes="(max-width: 720px) 100vw, 33vw"
-                style={{ objectFit: "cover" }}
-              />
-            </div>
-            <figcaption
-              style={{
-                padding: "16px 18px",
-                fontSize: "0.92rem",
-                lineHeight: 1.55,
-                color: "var(--ds-text-muted)",
-              }}
-            >
-              <strong style={{ display: "block", color: "var(--ds-text)", marginBottom: "4px" }}>
-                Production line
-              </strong>
-              The Karachi production floor: sachet-making machines and the operators who run them.
-            </figcaption>
-          </figure>
-          <figure
-            style={{
-              margin: 0,
-              borderRadius: "var(--ds-radius-card)",
-              overflow: "hidden",
-              border: "1px solid var(--ds-hairline)",
-              boxShadow: "var(--ds-shadow-soft)",
-              background: "var(--ds-surface)",
-            }}
-          >
-            <div style={{ position: "relative", aspectRatio: "16 / 9" }}>
-              <Image
-                src="/facility/warehouse-bulk-bags.webp"
-                alt="Shelved white silica gel bulk bags in the DryGelWorld store room in Karachi"
-                fill
-                sizes="(max-width: 720px) 100vw, 33vw"
-                style={{ objectFit: "cover" }}
-              />
-            </div>
-            <figcaption
-              style={{
-                padding: "16px 18px",
-                fontSize: "0.92rem",
-                lineHeight: 1.55,
-                color: "var(--ds-text-muted)",
-              }}
-            >
-              <strong style={{ display: "block", color: "var(--ds-text)", marginBottom: "4px" }}>
-                Bulk stock
-              </strong>
-              Bulk silica gel bags shelved in the store room, ready for weighing and dispatch.
-            </figcaption>
-          </figure>
-          <figure
-            style={{
-              margin: 0,
-              borderRadius: "var(--ds-radius-card)",
-              overflow: "hidden",
-              border: "1px solid var(--ds-hairline)",
-              boxShadow: "var(--ds-shadow-soft)",
-              background: "var(--ds-surface)",
-            }}
-          >
-            <div style={{ position: "relative", aspectRatio: "16 / 9" }}>
-              <Image
-                src="/facility/finished-sachet-inventory.webp"
-                alt="Shelves of bagged finished silica gel sachets in the DryGelWorld finished-goods store"
-                fill
-                sizes="(max-width: 720px) 100vw, 33vw"
-                style={{ objectFit: "cover" }}
-              />
-            </div>
-            <figcaption
-              style={{
-                padding: "16px 18px",
-                fontSize: "0.92rem",
-                lineHeight: 1.55,
-                color: "var(--ds-text-muted)",
-              }}
-            >
-              <strong style={{ display: "block", color: "var(--ds-text)", marginBottom: "4px" }}>
-                Product range
-              </strong>
-              Finished sachet inventory, bagged and shelved ahead of dispatch.
-            </figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Request documents</h2>
-          <p>
-            Send your destination market, product format, and any specific compliance frameworks
-            your end-customer requires. The team will confirm what documents are available and which
-            market-specific compliance items need buyer-supplier alignment before commercial terms.
-          </p>
-        </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", justifyContent: "center" }}>
-          <Link href="/request-a-quote" className={styles.cta}>
-            Request Document Set
+        <div className={heroStyles.actions}>
+          <Link href="/documentation" className={`${base.button} ${base.primary}`}>
+            Open the documents
           </Link>
-          <a
-            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-              "Hello, I need SDS / COA / ISO 9001:2015 / DMF-free documentation for a Dry Gel World silica gel procurement inquiry.",
-            )}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.textLink}
-          >
-            WhatsApp Documents Desk
-          </a>
-          <a href={`tel:${phoneHref}`} className={styles.textLink}>
-            Call {displayPhone}
-          </a>
+          <Link href="/request-a-quote" className={`${base.button} ${base.ghost}`}>
+            Request a quote
+          </Link>
         </div>
-      </section>
+      </PageHero>
+
+      <Section
+        title="Held credentials"
+        intro="The two formal credentials that anchor every B2B procurement conversation."
+      >
+        <Cards
+          points={[
+            {
+              title: "ISO 9001:2015",
+              text: "Formally certified quality management system covering DryGelWorld's manufacturing operations. The ISO 9001:2015 certificate is issued to the registered legal entity, Kamran Enterprises. Documented process controls, customer-feedback handling, supplier evaluation, and continuous-improvement program. Reference available on request for procurement-team review.",
+            },
+            {
+              title: "DMF-free Product Statement",
+              text: "Silica gel supplied as DMF (dimethyl fumarate)-free. DMF was banned in EU leather products in 2009 following consumer health incidents. The DMF-free statement is non-negotiable for EU-bound leather, footwear, and consumer goods shipments. DryGelWorld supplies this statement on request at RFQ stage.",
+            },
+          ]}
+        />
+      </Section>
+
+      <Beside
+        title="Tell us your market."
+        text="Send your destination market and we'll confirm what document set fits your program."
+        primary={{ href: "/request-a-quote", label: "Request Document Set" }}
+        secondary={{ href: "/documentation", label: "Open the documents" }}
+      >
+        <DetailRows>
+          <DetailRow title="Documents available on request" answer="SDS, COA, ISO 9001:2015 and the DMF-free statement">
+            <p>The standard documentation pack DryGelWorld supplies for B2B export and regulated buyers.</p>
+            <div className={kit.blocks}>
+              {documentTypes.map((doc) => (
+                <div key={doc.name}>
+                  <h3>{doc.fullName}</h3>
+                  <p>
+                    <b>{doc.name}.</b> {doc.purpose}
+                  </p>
+                  <p>{doc.when}</p>
+                </div>
+              ))}
+            </div>
+          </DetailRow>
+          <DetailRow
+            title="Compliance items to confirm before ordering"
+            answer="FDA, REACH, Halal, FSSC 22000 and others: not held, confirmed per buyer"
+          >
+            <p>
+              These compliance frameworks are routinely raised by destination-market buyers. DryGelWorld does{" "}
+              <strong>not</strong> currently hold formal stamps for any of them. The honest framing is: confirm your
+              specific compliance program at RFQ stage so the supplier and your compliance team can align{" "}
+              <em>before</em> commercial terms. That avoids shipment-rejection surprises at customs.
+            </p>
+            <div className={kit.blocks}>
+              {credentials
+                .filter((cred) => cred.status === "discussed")
+                .map((cred) => (
+                  <div key={cred.name}>
+                    <h3>{cred.name}</h3>
+                    <p>{cred.detail}</p>
+                  </div>
+                ))}
+            </div>
+          </DetailRow>
+          <DetailRow
+            title="Product-level technical specifications"
+            answer="Material data used for sizing, documentation, and compliance review"
+          >
+            <dl className={kit.facetList}>
+              {productSpecs.map((spec) => (
+                <div key={spec.label}>
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </DetailRow>
+        </DetailRows>
+      </Beside>
+
+      <Section
+        tone="white"
+        title="Manufacturing & operations"
+        intro="Karachi manufacturing facility, finished-goods staging, and global logistics handover: the operational backbone behind the certifications above."
+      >
+        <Photos
+          items={[
+            {
+              src: "/facility/production-floor-sachet-line.webp",
+              alt: "Production floor at the DryGelWorld facility in Karachi: sachet-filling machines with an operator at work",
+              title: "Production line",
+              text: "The Karachi production floor: sachet-making machines and the operators who run them.",
+            },
+            {
+              src: "/facility/warehouse-bulk-bags.webp",
+              alt: "Shelved white silica gel bulk bags in the DryGelWorld store room in Karachi",
+              title: "Bulk stock",
+              text: "Bulk silica gel bags shelved in the store room, ready for weighing and dispatch.",
+            },
+            {
+              src: "/facility/finished-sachet-inventory.webp",
+              alt: "Shelves of bagged finished silica gel sachets in the DryGelWorld finished-goods store",
+              title: "Product range",
+              text: "Finished sachet inventory, bagged and shelved ahead of dispatch.",
+            },
+          ]}
+        />
+      </Section>
+
+      <Section
+        title="Operating-company heritage"
+        intro="Verifiable scale signals from 40+ years of Karachi silica gel manufacturing."
+      >
+        <Points
+          wide
+          points={operationalCredentials.map((item) => ({
+            title: `${item.label}: ${item.value}`,
+            text: item.note,
+          }))}
+        />
+      </Section>
 
       <CobaltFreeBand />
 
-      <FaqBlock title="Certification & compliance FAQs" faqs={certFaqs} />
+      <Questions title="Certification & compliance FAQs" faqs={certFaqs} />
+      <FaqLd faqs={certFaqs} />
+
+      <Closing
+        title="Request documents"
+        text="Send your destination market, product format, and any specific compliance frameworks your end-customer requires. The team will confirm what documents are available and which market-specific compliance items need buyer-supplier alignment before commercial terms."
+        primary={{ href: "/request-a-quote", label: "Request Document Set" }}
+        secondary={{
+          href: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+            "Hello, I need SDS / COA / ISO 9001:2015 / DMF-free documentation for a Dry Gel World silica gel procurement inquiry.",
+          )}`,
+          label: "WhatsApp Documents Desk",
+        }}
+        links={[{ href: `tel:${phoneHref}`, label: `Call ${displayPhone}` }]}
+      />
 
       <script
         type="application/ld+json"
@@ -511,6 +373,6 @@ export default function CertificationsPage() {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { absoluteUrl, brandName, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { SampleRequestForm } from "@/components/sample-request-form";
-import styles from "../strategy-pages.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { PageShell } from "@/components/site/sections";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
 
 const pageTitle = "Free Desiccant Samples (Courier Extra) | DryGelWorld Export Desk";
 const pageDescription =
-  "Request free 200-300 g samples of silica gel sachets, bulk beads, or container desiccant for evaluation before a bulk order. The material is free; the buyer pays the courier.";
+  "Request free 200-300 g samples of silica gel sachets, bulk beads or container desiccant before a bulk order. The material is free; you pay the courier.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -31,20 +36,50 @@ export default function SamplesPage() {
   ]);
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Samples</span>
-        <h1>See the product before you commit to a bulk order.</h1>
-        <p>
-          Tell us the product and destination - the export desk follows up by email to confirm
-          sample availability, format, and dispatch. For pricing and full documentation on a
-          specific order, use the full export quote form instead.
-        </p>
-        <p>Sample material is free (200 to 300 g). You cover the courier.</p>
-      </section>
+    <PageShell>
+      <PageHero
+        size="slim"
+        scene="post-paper-vs-tyvek-vs-film-desiccant-sachet-materials"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Samples", href: "/samples" },
+        ]}
+        title="See the product before you commit to a bulk order."
+        lead="Tell us the product and destination. The export desk follows up by email to confirm sample availability, format, and dispatch. For pricing and full documentation on a specific order, use the full export quote form instead."
+      >
+        <div className={heroStyles.actions}>
+          <a href="#sample-form" className={`${base.button} ${base.primary}`}>
+            Request samples
+          </a>
+          <Link href="/products" className={`${base.button} ${base.ghost}`}>
+            See all products
+          </Link>
+        </div>
+        <p className={heroStyles.note}>Sample material is free (200 to 300 g). You cover the courier.</p>
+      </PageHero>
 
-      <section className={styles.section}>
-        <SampleRequestForm />
+      <section className={kit.section} aria-label="Request a sample">
+        <div className={`${base.wrap} ${kit.split}`}>
+          <div className={kit.formCard}>
+            <div id="sample-form" style={{ scrollMarginTop: 110 }}>
+              <SampleRequestForm />
+            </div>
+          </div>
+          <figure>
+            <div className={kit.photo}>
+              <Image
+                src="/products/format-sachets.webp"
+                alt="Plain white silica gel sachets on a table"
+                fill
+                sizes="(max-width: 1023px) 100vw, 50vw"
+              />
+            </div>
+            <figcaption className={kit.caption}>
+              Name any format: sachets, loose beads, strips or clay. Not sure which?{" "}
+              <Link href="/products">See all products</Link>
+            </figcaption>
+          </figure>
+        </div>
       </section>
 
       <script
@@ -66,6 +101,6 @@ export default function SamplesPage() {
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

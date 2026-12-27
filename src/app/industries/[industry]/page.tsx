@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { FileText } from "lucide-react";
 import { notFound } from "next/navigation";
-import { IsoBadge } from "@/components/iso-badge";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
 import { getIndustrySeoImage, withPageImageContext } from "@/lib/seo-images";
-import styles from "../../strategy-pages.module.css";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { MobileQuoteBand } from "@/components/mobile-quote-band";
+import base from "@/components/catalog/base.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Cards, Closing, LinkPills, PageShell, PhotoSplit, Section } from "@/components/site/sections";
+import { sceneFor } from "@/lib/page-scenes";
+import { whatsappNumber } from "@/lib/product-data";
 
 type IndustryFormat = { label: string; text: string };
 type IndustryBody = {
@@ -95,7 +95,7 @@ const industryPages: Record<string, IndustryPage> = {
     title: "Desiccant for Pharma Packaging",
     metaTitle: "Pharma Desiccant Packets | SDS/COA Healthcare Packaging",
     metaDescription:
-      "Pharma-grade silica gel desiccant packets and canisters for pill bottles, blister cartons & diagnostic kits. SDS, COA, batch docs. Export RFQ answered within the hour.",
+      "Pharma-grade silica gel desiccant packets and canisters for pill bottles, blister cartons & diagnostic kits. SDS, COA, batch docs. Fast export quotes.",
     h1: "Documentation-ready desiccant supply for pharma and healthcare packaging.",
     description:
       "Desiccant packets for pharma packaging, healthcare cartons, pill bottles, diagnostic kits, and regulated export requirements.",
@@ -594,124 +594,60 @@ export default async function IndustryPage({
   const rfqHref = `/request-a-quote?application=${encodeURIComponent(page.title)}`;
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <Breadcrumbs
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Industries", href: "/industries" },
-            { name: page.title, href: `/industries/${industry}` },
-          ]}
-        />
-        <span className={styles.kicker}>Industry Solution</span>
-        <h1>{page.h1}</h1>
-        <p>{page.description}</p>
-        <Link href={rfqHref} className={styles.cta}>Request Industry Quote</Link>
-        <div className={styles.heroProof}>
-          <IsoBadge />
-          <Link href="/documentation" className={styles.docLink}>
-            <FileText size={15} strokeWidth={2} aria-hidden="true" />
-            SDS · COA · TDS · ISO, open documents
+    <PageShell>
+      <PageHero
+        scene={sceneFor(industry)}
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Industries", href: "/industries" },
+          { name: page.title, href: `/industries/${industry}` },
+        ]}
+        title={page.h1}
+        lead={page.description}
+      >
+        <div className={heroStyles.actions}>
+          <Link className={`${base.button} ${base.primary}`} href={rfqHref}>
+            Request Industry Quote
           </Link>
+          <a
+            className={`${base.button} ${base.ghost}`}
+            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+              `Hello, I need a quotation for ${page.title} desiccant supply. Quantity and destination:`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics="whatsapp_click"
+          >
+            WhatsApp
+          </a>
         </div>
+        <p className={heroStyles.note}>
+          ISO 9001:2015 certified. <Link href="/documentation">Open the SDS, COA, TDS and ISO files</Link>
+        </p>
+      </PageHero>
 
-        {/* Mobile only, inside the hero so it lands in the first screen. No
-            PKR anchor - this template serves local and export buyers alike. */}
-        <MobileQuoteBand quoteHref={rfqHref} subject={`${page.title} desiccant supply`} />
+      <PhotoSplit image={heroImage} title={page.body.heading} intro={page.body.intro} />
 
-      </section>
+      <Section tone="white" title={page.body.formatsHeading}>
+        <Cards points={page.body.formats.map((format) => ({ title: format.label, text: format.text }))} />
+      </Section>
 
+      <Section title={page.body.closingHeading} intro={page.body.closing} />
 
-      <figure className={styles.articleVisual}>
-        <Image
-          src={heroImage.src}
-          alt={heroImage.alt}
-          title={heroImage.title}
-          fill
-          className={styles.articleVisualImage}
-          sizes="(max-width: 900px) 100vw, 920px"
-          priority
-        />
-        <figcaption>{heroImage.caption}</figcaption>
-      </figure>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>{page.body.heading}</h2>
-          <p>{page.body.intro}</p>
-        </div>
-        <div className={styles.sectionHead}>
-          <h3>{page.body.formatsHeading}</h3>
-        </div>
-        <div className={styles.grid}>
-          {page.body.formats.map((format) => (
-            <article className={styles.card} key={format.label}>
-              <h3>{format.label}</h3>
-              <p>{format.text}</p>
-            </article>
-          ))}
-        </div>
-        <div className={styles.sectionHead}>
-          <h3>{page.body.closingHeading}</h3>
-          <p>{page.body.closing}</p>
-        </div>
-      </section>
-
-      {page.faqs ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{page.faqHeading ?? "Buyer FAQs"}</h2>
-          </div>
-          <div className={styles.grid}>
-            {page.faqs.map((faq) => (
-              <article className={styles.card} key={faq.question}>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
+      {page.faqs ? <Questions title={page.faqHeading ?? "Buyer FAQs"} faqs={page.faqs} /> : null}
 
       {page.relatedLinks ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>Related products &amp; guides</h2>
-          </div>
-          <div className={styles.grid}>
-            {page.relatedLinks.map((link) => (
-              <article className={styles.card} key={link.href}>
-                <h3>
-                  <Link href={link.href}>{link.label}</Link>
-                </h3>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Section tone="tint" title="Related products & guides">
+          <LinkPills items={page.relatedLinks} />
+        </Section>
       ) : null}
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Get a quote for this cargo.</h2>
-          <p>
-            Tell us your packaging specifications, required quantity, and destination - the factory
-            export desk returns a documented quote for {page.title.toLowerCase()} with pricing, lead
-            time, and shipping options.
-          </p>
-        </div>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
-          <Link className={styles.cta} href={rfqHref}>
-            Request Quote for {page.title}
-          </Link>
-          <Link
-            className={styles.secondaryCta}
-            href="/samples"
-            style={{ display: "inline-flex", alignItems: "center", padding: "12px 20px", borderRadius: "10px" }}
-          >
-            Order Free Evaluation Samples
-          </Link>
-        </div>
-      </section>
+      <Closing
+        title="Get a quote for this cargo."
+        text={`Tell us your packaging specifications, quantity and destination. The export desk returns a documented quote for ${page.title.toLowerCase()} with pricing, lead time and shipping options.`}
+        primary={{ href: rfqHref, label: "Request Industry Quote" }}
+        secondary={{ href: "/samples", label: "Order Free Evaluation Samples" }}
+      />
 
       <script
         type="application/ld+json"
@@ -720,6 +656,6 @@ export default async function IndustryPage({
           __html: JSON.stringify(industryJsonLd),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

@@ -1,8 +1,10 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import base from "@/components/catalog/base.module.css";
+import type { Metadata } from "next";
 import { absoluteUrl, brandName, breadcrumbJsonLd } from "@/lib/seo";
 import { seoImages } from "@/lib/seo-images";
-import styles from "../strategy-pages.module.css";
+import { Closing, LinkCards, PageShell, Section } from "@/components/site/sections";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
 
 // Hub index for /tools/*. Keep in sync with the calculator routes under
 // src/app/tools/ as new tools ship (e.g. the DIN 55473 unit calculator).
@@ -29,7 +31,7 @@ const tools = [
 
 const pageTitle = "Desiccant Calculators & Sizing Tools";
 const pageDescription =
-  "Free silica gel and desiccant sizing tools: container desiccant calculator, DIN 55473 unit calculator, and silica gel sachet calculator routing to prefilled export quotes.";
+  "Free silica gel and desiccant sizing tools: container desiccant calculator, DIN 55473 unit calculator and silica gel sachet calculator, with prefilled quotes.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -88,45 +90,44 @@ export default function ToolsHubPage() {
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <span className={styles.kicker}>Tools</span>
-        <h1>Size your desiccant requirement before you request a quote.</h1>
-        <p>
-          Free sizing tools for export and packaging teams. Enter your container, cargo, or carton
-          details to get a unit count, then send the result straight into an RFQ.
-        </p>
-        <Link className={styles.cta} href="/request-a-quote">Request Export Quote</Link>
-      </section>
+    <PageShell>
+      <PageHero
+        scene="carton"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Tools", href: "/tools" },
+        ]}
+        title="Size your desiccant requirement before you request a quote."
+        lead="Free sizing tools for export and packaging teams. Enter your container, cargo, or carton details to get a unit count, then send the result straight into an RFQ."
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/tools/container-desiccant-calculator" className={`${base.button} ${base.primary}`}>
+            Container calculator
+          </Link>
+          <Link href="/tools/silica-gel-calculator" className={`${base.button} ${base.ghost}`}>
+            Carton calculator
+          </Link>
+        </div>
+      </PageHero>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Choose a calculator.</h2>
-          <p>
-            Each tool takes your inputs and outputs a recommended desiccant unit count, with a
-            direct path into a quote request.
-          </p>
-        </div>
-        <div className={styles.grid}>
-          {tools.map((tool) => (
-            <Link
-              className={styles.articleCard}
-              href={`/tools/${tool.slug}`}
-              key={tool.slug}
-            >
-              <span>Calculator</span>
-              <h3>{tool.title}</h3>
-              <p>{tool.blurb}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <Section title="Choose a calculator."
+        intro="Each tool takes your inputs and outputs a recommended desiccant unit count, with a direct path into a quote request."
+      >
+        <LinkCards items={tools.map((item) => ({ href: `/tools/${item.slug}`, title: item.title, text: item.blurb }))} />
+      </Section>
+
+      <Closing
+        title="Have your number?"
+        text="Send it with your pack size and destination. The factory desk replies with a price."
+        primary={{ href: "/request-a-quote", label: "Request a Quote" }}
+        secondary={{ href: "/samples", label: "Order free samples" }}
+      />
 
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
       />
-    </main>
+    </PageShell>
   );
 }

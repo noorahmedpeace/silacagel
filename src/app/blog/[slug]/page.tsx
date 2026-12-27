@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { blogCover } from "@/lib/blog-covers";
+import { Fragment } from "react";
 import {
   absoluteUrl,
   authorJsonLd,
@@ -13,10 +16,14 @@ import { defaultAuthorSlug, getAuthor } from "@/lib/authors";
 import { getBlogCluster } from "@/lib/blog-clusters";
 import { whatsappNumber } from "@/lib/product-data";
 import { getBlogSeoImage, withPageImageContext } from "@/lib/seo-images";
-import styles from "../../strategy-pages.module.css";
 import { blogArticles, getArticlePublication, getBlogArticle } from "../articles";
-import { BlogHeroSlider } from "@/components/blog-hero-slider";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Heading, PageShell } from "@/components/site/sections";
+import { looseBeadFrom, pakistanPriceFrom } from "@/lib/pakistan-price-table";
+import { sceneFor, type SceneName } from "@/lib/page-scenes";
 
 type BlogArticlePageProps = {
   params: Promise<{
@@ -88,6 +95,39 @@ const CONSUMER_GUIDES = new Set([
   "is-silica-gel-toxic-safety-guide",
 ]);
 
+// The silica gel guides Google shows most. "What is silica gel" alone is seen
+// for the bare search "silica gel" far more often than any selling page, so
+// these answer "where do I buy it" inside the article.
+const BUY_PANEL_GUIDES = new Set([
+  "what-is-silica-gel-and-how-does-it-work",
+  "is-silica-gel-toxic-safety-guide",
+  "how-to-regenerate-silica-gel-oven-temperature-guide",
+  "how-long-does-silica-gel-last",
+  "can-you-reuse-silica-gel",
+  "how-to-choose-silica-gel-packet-size",
+  "silica-gel-colors-white-blue-orange-explained",
+  "when-not-to-use-silica-gel",
+]);
+
+function BuyPanel() {
+  return (
+    <section id="where-to-buy-silica-gel">
+      <h2>Where to buy silica gel</h2>
+      <p>
+        DryGelWorld packs <Link href="/silica-gel">silica gel</Link> in Karachi and sells it direct, with no minimum
+        order. In Pakistan, <Link href="/silica-gel-packets">silica gel packets</Link> start at {pakistanPriceFrom} each
+        and loose beads at {looseBeadFrom} per kg. Buyers in other countries get a USD quote, FOB Karachi.{" "}
+        <Link href="/buy-silica-gel">See where to buy silica gel, with prices</Link>.
+      </p>
+    </section>
+  );
+}
+
+/** An article heading as the id its contents link points at. */
+function anchor(heading: string) {
+  return heading.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
 export default async function BlogArticlePage({ params }: BlogArticlePageProps) {
   const { slug } = await params;
   const article = getBlogArticle(slug);
@@ -100,189 +140,173 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
   const author = getAuthor(defaultAuthorSlug);
   const cluster = getBlogCluster(slug);
   const heroImage = withPageImageContext(getBlogSeoImage(article.slug), article.title);
+  const cover = blogCover(article.slug, heroImage);
+  const ownCover = cover !== heroImage;
+  const consumer = CONSUMER_GUIDES.has(article.slug);
+  const related = [
+    { title: "Related guides", links: cluster.guides },
+    { title: "Related products", links: cluster.products },
+    {
+      title: "Buyer decision",
+      links: [cluster.tool, cluster.commercial, cluster.regional, cluster.compare, cluster.industry].filter(
+        (link): link is NonNullable<typeof link> => Boolean(link),
+      ),
+    },
+  ].filter((column) => column.links.length > 0);
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <article>
-        <section className={styles.hero}>
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Blog", href: "/blog" },
-              { name: article.title, href: `/blog/${article.slug}` },
-            ]}
-          />
-          <span className={styles.kicker}>{article.label}</span>
-          <h1>{article.title}</h1>
-          <p>{article.description}</p>
-          <div className={styles.articleMeta}>
+        <PageHero
+          size="slim"
+          scene={ownCover ? (`post-${article.slug}` as SceneName) : sceneFor(article.slug, "sachets")}
+          alt={ownCover ? cover.alt : undefined}
+          crumbs={[
+            { name: "Home", href: "/" },
+            { name: "Blog", href: "/blog" },
+            { name: article.title, href: `/blog/${article.slug}` },
+          ]}
+          title={article.title}
+          lead={article.description}
+        >
+          <p className={heroStyles.note}>
             {author ? (
-              <span>
+              <>
                 By{" "}
                 <Link href={`/authors/${author.slug}`} rel="author">
                   {author.name}
                 </Link>
-              </span>
+                .{" "}
+              </>
             ) : null}
-            <span>{article.readTime}</span>
-            <span>Updated {new Date(updatedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}</span>
-          </div>
-        </section>
+            {article.readTime}. Updated{" "}
+            {new Date(updatedAt).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" })}.
+          </p>
+        </PageHero>
 
-        <BlogHeroSlider heroImage={heroImage} />
-
-        {/* Early conversion path. Clarity shows average scroll depth of ~32%,
-            so two-thirds of readers never reach the end-of-article CTA. This
-            compact card puts a tracked quote path (RfqForm fires generate_lead)
-            and WhatsApp above the fold of the body, where readers actually are. */}
-        {CONSUMER_GUIDES.has(article.slug) ? (
-          <aside className={styles.inlineQuote} aria-label="Buy silica gel">
-            <div>
-              <strong>Need loose silica gel or indicating beads for this?</strong>
-              <span>Small packs and bulk bags, shipped from our Karachi factory. Indicative prices per size are on the price list.</span>
-            </div>
-            <div className={styles.inlineQuoteActions}>
-              <Link className={styles.cta} href="/pricing">See sizes &amp; prices</Link>
-              <a
-                className={styles.inlineQuoteWa}
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi DryGelWorld, I need a small quantity of silica gel. Size and quantity:")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-            </div>
-          </aside>
-        ) : (
-          <aside className={styles.inlineQuote} aria-label="Get a quote">
-            <div>
-              <strong>Need this for a real order?</strong>
-              <span>Tell us the format, quantity, and destination. Quote usually within 1 hour in Karachi business hours. ISO 9001:2015, SDS &amp; COA on request.</span>
-            </div>
-            <div className={styles.inlineQuoteActions}>
-              <Link className={styles.cta} href="/request-a-quote">Request a Quote</Link>
-              <a
-                className={styles.inlineQuoteWa}
-                href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent("Hi DryGelWorld, I'd like a quote for silica gel / desiccants.")}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp
-              </a>
-            </div>
-          </aside>
-        )}
-
-        <section className={styles.articleBody}>
-          {article.sections.map((section) => (
-            <div className={styles.articleBlock} key={section.heading}>
-              <h2>{section.heading}</h2>
-              <p>{section.body}</p>
-              <ul className={styles.bulletList}>
-                {section.bullets.map((bullet) => (
-                  <li key={bullet}>{bullet}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          {article.sources?.length ? (
-            <div className={styles.articleBlock}>
-              <h2>References</h2>
-              <ul className={styles.bulletList}>
-                {article.sources.map((source) => (
-                  <li key={source.href}>
-                    <a href={source.href} target="_blank" rel="noopener noreferrer">
-                      {source.label}
-                    </a>{" "}
-, {source.publisher}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
-        </section>
-
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{CONSUMER_GUIDES.has(article.slug) ? "Common questions." : "Buyer questions answered before RFQ."}</h2>
-            <p>
-              {CONSUMER_GUIDES.has(article.slug)
-                ? "Short answers to what readers of this guide usually ask next."
-                : "These are the questions international procurement teams usually need cleared before they approve samples, documents, or bulk MOQ."}
-            </p>
-          </div>
-          <div className={styles.grid}>
-            {article.faqs.map((faq) => (
-              <div className={styles.card} key={faq.question}>
-                <span>FAQ</span>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </div>
+        <div className={`${base.wrap} ${kit.reading}`}>
+          <div className={kit.article}>
+            {ownCover ? null : (
+              <figure className={kit.photo}>
+                <Image
+                  src={cover.src}
+                  alt={heroImage.alt}
+                  title={heroImage.title}
+                  fill
+                  loading="eager"
+                  fetchPriority="high"
+                  sizes="(max-width: 1023px) 100vw, 760px"
+                />
+              </figure>
+            )}
+            {article.sections.map((section, index) => (
+              <Fragment key={section.heading}>
+                <section id={anchor(section.heading)}>
+                  <h2>{section.heading}</h2>
+                  <p>{section.body}</p>
+                  <ul className={kit.bullets}>
+                    {section.bullets.map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </section>
+                {index === 1 && BUY_PANEL_GUIDES.has(article.slug) ? <BuyPanel /> : null}
+                {index === 1 && heroImage.secondary ? (
+                  <figure className={kit.photo}>
+                    <Image
+                      src={heroImage.secondary.src}
+                      alt={heroImage.secondary.alt}
+                      title={heroImage.secondary.title}
+                      fill
+                      sizes="(max-width: 1023px) 100vw, 760px"
+                    />
+                  </figure>
+                ) : null}
+              </Fragment>
             ))}
-          </div>
-          <Link className={styles.cta} href="/request-a-quote">
-            Request export quote
-          </Link>
-        </section>
-
-        <section className={styles.section} aria-label="Related content">
-          <div className={styles.sectionHead}>
-            <h2>Continue exploring</h2>
-            <p>Related guides, products, and supplier comparison for buyers in this topic cluster.</p>
-          </div>
-          <div className={styles.relatedGrid}>
-            <div className={styles.relatedColumn}>
-              <h3>Related guides</h3>
-              <ul>
-                {cluster.guides.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className={styles.relatedColumn}>
-              <h3>Related products</h3>
-              <ul>
-                {cluster.products.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            {cluster.compare || cluster.industry || cluster.commercial || cluster.regional || cluster.tool ? (
-              <div className={styles.relatedColumn}>
-                <h3>Buyer decision</h3>
-                <ul>
-                  {cluster.tool ? (
-                    <li>
-                      <Link href={cluster.tool.href}>{cluster.tool.label}</Link>
+            {article.sources?.length ? (
+              <section id="references">
+                <h2>References</h2>
+                <ul className={kit.bullets}>
+                  {article.sources.map((source) => (
+                    <li key={source.href}>
+                      <a href={source.href} target="_blank" rel="noopener noreferrer">
+                        {source.label}
+                      </a>
+                      , {source.publisher}
                     </li>
-                  ) : null}
-                  {cluster.commercial ? (
-                    <li>
-                      <Link href={cluster.commercial.href}>{cluster.commercial.label}</Link>
-                    </li>
-                  ) : null}
-                  {cluster.regional ? (
-                    <li>
-                      <Link href={cluster.regional.href}>{cluster.regional.label}</Link>
-                    </li>
-                  ) : null}
-                  {cluster.compare ? (
-                    <li>
-                      <Link href={cluster.compare.href}>{cluster.compare.label}</Link>
-                    </li>
-                  ) : null}
-                  {cluster.industry ? (
-                    <li>
-                      <Link href={cluster.industry.href}>{cluster.industry.label}</Link>
-                    </li>
-                  ) : null}
+                  ))}
                 </ul>
-              </div>
+              </section>
             ) : null}
+          </div>
+
+          {/* Average scroll depth is about a third of a page, so the quote path
+              stays beside the text (above it on phones), not only at the end. */}
+          <aside className={kit.side} aria-label="On this page">
+            <nav className={kit.contents} aria-label="Contents">
+              <b>In this guide</b>
+              {article.sections.map((section) => (
+                <a href={`#${anchor(section.heading)}`} key={section.heading}>
+                  {section.heading}
+                </a>
+              ))}
+              {BUY_PANEL_GUIDES.has(article.slug) ? (
+                <a href="#where-to-buy-silica-gel">Where to buy silica gel</a>
+              ) : null}
+            </nav>
+            <div className={kit.offer}>
+              <b>{consumer ? "Need loose silica gel or indicating beads for this?" : "Need this for a real order?"}</b>
+              <p>
+                {consumer
+                  ? "Small packs and bulk bags, shipped from our Karachi factory. Indicative prices per size are on the price list."
+                  : "Tell us the format, quantity and destination. Quote usually within 1 hour in Karachi business hours."}
+              </p>
+              <div>
+                <Link className={`${base.button} ${base.primary}`} href={consumer ? "/pricing" : "/request-a-quote"}>
+                  {consumer ? "See sizes & prices" : "Request a Quote"}
+                </Link>
+                <a
+                  className={`${base.button} ${base.ghost}`}
+                  href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+                    consumer
+                      ? "Hi DryGelWorld, I need a small quantity of silica gel. Size and quantity:"
+                      : "Hi DryGelWorld, I'd like a quote for silica gel / desiccants.",
+                  )}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp
+                </a>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <Questions
+          title={consumer ? "Common questions." : "Buyer questions answered before RFQ."}
+          faqs={article.faqs}
+        />
+
+        <section className={`${kit.section} ${kit.tint}`} aria-label="Related content">
+          <div className={base.wrap}>
+            <div className={kit.head}>
+              <Heading text="Continue exploring" />
+            </div>
+            <div className={kit.columns}>
+              {related.map((column) => (
+                <div key={column.title}>
+                  <h3>{column.title}</h3>
+                  <ul>
+                    {column.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href}>{link.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       </article>
@@ -352,6 +376,6 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

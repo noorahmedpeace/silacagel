@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
-import { AnalyticsGate } from "@/components/analytics-gate";
 
-import { GuaranteeStrip } from "@/components/guarantee-strip";
 import { DeferredChrome } from "@/components/deferred-chrome";
 import { DeployRecovery } from "@/components/deploy-recovery";
 import { HashAnchorScroll } from "@/components/hash-anchor-scroll";
@@ -27,11 +25,10 @@ import {
 } from "@/lib/product-data";
 import {
   absoluteUrl,
-  brandDomain,
+  brandAlternateNames,
   brandName,
   defaultSeoImage,
   googleSiteVerification,
-  siteName,
   siteUrl,
 } from "@/lib/seo";
 import "./design-tokens.css";
@@ -51,6 +48,9 @@ const body = Inter({
   variable: "--font-body",
   subsets: ["latin"],
   display: "swap",
+  // Not preloaded: on a slow phone it queued ahead of the first paint. The
+  // size-matched fallback holds the layout until it lands.
+  preload: false,
 });
 
 // Display face for the redesign - a clean, geometric premium sans with none
@@ -202,10 +202,10 @@ export default function RootLayout({
         <HashAnchorScroll />
         <span id="main-content" tabIndex={-1} />
         {children}
-        <GuaranteeStrip />
         <DeferredChrome />
         <SiteFooter />
-        <AnalyticsGate />
+        {/* The Vercel analytics and speed scripts were here. The site runs on
+            Cloudflare, where both addresses are 404s on every page. */}
         {/* Internal-traffic switch. The owner's own IP is by far the largest
             source of sessions, which contaminates every rate this site
             measures — baseline, conversion rate, CTA performance. Visiting
@@ -426,7 +426,7 @@ export default function RootLayout({
                   "@id": `${absoluteUrl()}#organization`,
                   name: brandName,
                   legalName: "Kamran Enterprises",
-                  alternateName: [siteName, "DryGelWorld.com", brandDomain],
+                  alternateName: brandAlternateNames,
                   url: absoluteUrl(),
                   logo: {
                     "@type": "ImageObject",
@@ -571,7 +571,7 @@ export default function RootLayout({
                   "@type": "WebSite",
                   "@id": `${absoluteUrl()}#website`,
                   name: brandName,
-                  alternateName: [siteName, "DryGelWorld.com", brandDomain],
+                  alternateName: brandAlternateNames,
                   url: absoluteUrl(),
                   publisher: {
                     "@id": `${absoluteUrl()}#organization`,

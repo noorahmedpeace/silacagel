@@ -1,12 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { absoluteUrl, brandName, breadcrumbJsonLd, compactMetaDescription } from "@/lib/seo";
 import { getExportMarketSeoImage, withPageImageContext } from "@/lib/seo-images";
-import styles from "../../strategy-pages.module.css";
-import { Breadcrumbs } from "@/components/breadcrumbs";
-import { MobileQuoteBand } from "@/components/mobile-quote-band";
 import {
   exportHreflangAlternates,
   exportMarketHreflang,
@@ -14,6 +10,14 @@ import {
   getExportMarket,
   isExportHreflangMember,
 } from "../markets";
+import base from "@/components/catalog/base.module.css";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Beside, LinkPills, PageShell, PhotoSplit, Points, Section } from "@/components/site/sections";
+import { whatsappNumber } from "@/lib/product-data";
+import type { SceneName } from "@/lib/page-scenes";
 
 type ExportMarketPageProps = {
   params: Promise<{ market: string }>;
@@ -211,288 +215,190 @@ export default async function ExportMarketPage({ params }: ExportMarketPageProps
   };
 
   return (
-    <main className={styles.page}>
-      <section className={styles.hero}>
-        <Breadcrumbs
-          items={[
-            { name: "Home", href: "/" },
-            { name: "Export", href: "/export" },
-            { name: market.country, href: `/export/${market.slug}` },
-          ]}
-        />
-        <span className={styles.kicker}>Export Market / {market.country}</span>
-        <h1>{market.title}</h1>
-        <p>{market.description}</p>
-        <Link className={styles.cta} href={rfqHref}>Request Export Quote</Link>
-
-        {/* Mobile only, inside the hero so it lands in the first screen (see
-            the landing template for the measurement). No PKR figure: this
-            page's buyer pays in USD and a rupee anchor is not their price. */}
-        <MobileQuoteBand quoteHref={rfqHref} subject={`${market.country} silica gel supply`} />
-
-      </section>
-
-
-      <figure className={styles.articleVisual}>
-        <Image
-          src={heroImage.src}
-          alt={heroImage.alt}
-          title={heroImage.title}
-          fill
-          className={styles.articleVisualImage}
-          sizes="(max-width: 900px) 100vw, 920px"
-          priority
-        />
-        <figcaption>{heroImage.caption}</figcaption>
-      </figure>
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>What to confirm before price discussion.</h2>
-          <p>
-            International desiccant quotes become useful when product format, destination,
-            Incoterms, documents, and sample needs are clear before final pricing.
-          </p>
+    <PageShell>
+      <PageHero
+        scene={slug === "fob-karachi" ? "port" : (`to-${slug}` as SceneName)}
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Export", href: "/export" },
+          { name: market.country, href: `/export/${market.slug}` },
+        ]}
+        title={market.title}
+        lead={market.description}
+      >
+        <div className={heroStyles.actions}>
+          <Link className={`${base.button} ${base.primary}`} href={rfqHref}>
+            Request Export Quote
+          </Link>
+          <a
+            className={`${base.button} ${base.ghost}`}
+            href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+              `Hello, I need a quotation for ${market.country} silica gel supply. Quantity and destination:`,
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-analytics="whatsapp_click"
+          >
+            WhatsApp
+          </a>
         </div>
-        <div className={styles.grid}>
-          {blocks.map((block) => (
-            <article className={styles.articleCard} key={block.label}>
-              <span>{block.label}</span>
-              <h3>{block.title}</h3>
-              <ul className={styles.bulletList}>
-                {block.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </section>
+      </PageHero>
 
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>Route note.</h2>
-          <p>{market.routeNote}</p>
-        </div>
-        <div className={styles.grid}>
-          {[
-            // A market that lists FOB Karachi as its only term (the owner's
-            // standard offer since 13 Dec 2026) must not be shown a card
-            // advertising CIF and DAP. Markets that still list those keep the
-            // original card until their terms are reviewed.
-            market.incoterms?.length === 1 && market.incoterms[0] === "FOB Karachi"
+      <PhotoSplit image={heroImage} title="Route note." intro={market.routeNote}>
+        <Points
+          points={[
+            // Every market abroad is quoted FOB Karachi (owner, 13 and 26 Dec
+            // 2026). Only the domestic page lists anything else.
+            market.incoterms?.[0] === "FOB Karachi"
               ? {
-                  label: "Incoterms",
                   title: "FOB Karachi",
-                  text: "We deliver the packed order to Karachi Port and handle the export side. Your forwarder arranges the freight, insurance and destination clearance. Other terms are discussed separately.",
+                  text: "We deliver the packed order to Karachi Port and handle the export side. Your forwarder arranges the freight, insurance and destination clearance.",
                 }
               : {
-                  label: "Incoterms",
-                  title: "FOB / CIF / EXW / DAP",
-                  text: "Share whether you want factory handover, FOB Karachi, CIF destination, or delivered support so the quote can be structured correctly.",
+                  title: "Pickup or road delivery",
+                  text: "Orders inside Pakistan are quoted in PKR, with pickup at the Karachi factory or road delivery to your city.",
                 },
+            { title: "Send better inputs", text: market.rfqTip },
             {
-              label: "RFQ Tip",
-              title: "Send better inputs",
-              text: market.rfqTip,
-            },
-            {
-              label: "Proof",
               title: "Use safe document claims",
               text: "ISO 9001:2015, SDS, COA, and DMF-free support can be requested. Extra certification claims should only be shown when valid proof exists.",
             },
-          ].map((item) => (
-            <article className={styles.card} key={item.title}>
-              <span>{item.label}</span>
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+          ]}
+        />
+      </PhotoSplit>
 
-      {market.moq ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{market.country} supply terms.</h2>
-            <p>
-              Clear commercial terms up front so {market.country} buyers can plan an RFQ without
-              back-and-forth on the basics.
-            </p>
-          </div>
-          <div className={styles.grid}>
-            <article className={styles.card}>
-              <span>MOQ</span>
-              <h3>Minimum order</h3>
-              <p>{market.moq}</p>
-            </article>
-            {market.leadTime ? (
-              <article className={styles.card}>
-                <span>Lead time</span>
-                <h3>Production &amp; transit</h3>
-                <p>{market.leadTime}</p>
-              </article>
-            ) : null}
-            <article className={styles.card}>
-              <span>Incoterms</span>
-              <h3>Terms available</h3>
-              <p>{(market.incoterms ?? []).join(" · ")}</p>
-              {market.currency ? <p>{market.currency}</p> : null}
-            </article>
-            <article className={styles.card}>
-              <span>Plan dosage</span>
-              <h3>Container desiccant calculator</h3>
-              <p>
-                Estimate cargo strips before you quote with our{" "}
-                <Link href="/tools/container-desiccant-calculator">container desiccant dosage calculator</Link>.
-              </p>
-            </article>
-          </div>
-        </section>
-      ) : null}
+      <Beside
+        title={market.slug === "fob-karachi" ? "Request a FOB Karachi quote." : `Request an export quote for ${place}.`}
+        text="Send the format, quantity, destination and Incoterms. The export desk returns a documented quote with MOQ, lead time and shipping options."
+        primary={{ href: rfqHref, label: "Request Export Quote" }}
+        secondary={{ href: "/samples", label: "Order free samples" }}
+      >
+        <DetailRows>
+          <DetailRow
+            title="What to confirm before price discussion."
+            answer="Format, destination, Incoterms, documents and samples"
+          >
+            <div className={kit.blocks}>
+              {blocks.map((block) => (
+                <div key={block.title}>
+                  <h3>{block.title}</h3>
+                  <ul className={kit.bullets}>
+                    {block.items.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </DetailRow>
 
-      {market.customs ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{market.country} customs &amp; import essentials.</h2>
-            <p>
-              The classification and document set customs brokers ask about first. Duty rates
-              change, always confirm the live rate in the official tariff database linked below.
-            </p>
-          </div>
-          <div className={styles.tableWrap} tabIndex={0} role="group" aria-label="Specification table, scrollable">
-            <table className={styles.dataTable}>
-              <tbody>
-                <tr>
-                  <th scope="row">HS classification</th>
-                  <td>{market.customs.hsCode}</td>
-                </tr>
-                <tr>
-                  <th scope="row">Import duty</th>
-                  <td>
+          {market.moq ? (
+            <DetailRow
+              title={`${market.country} supply terms.`}
+              answer={`Minimum order, lead time and terms for ${market.country} buyers`}
+            >
+              <div className={kit.blocks}>
+                <div>
+                  <h3>Minimum order</h3>
+                  <p>{market.moq}</p>
+                </div>
+                {market.leadTime ? (
+                  <div>
+                    <h3>Production &amp; transit</h3>
+                    <p>{market.leadTime}</p>
+                  </div>
+                ) : null}
+                <div>
+                  <h3>Terms available</h3>
+                  <p>{(market.incoterms ?? []).join(", ")}</p>
+                  {market.currency ? <p>{market.currency}</p> : null}
+                </div>
+                <div>
+                  <h3>Container desiccant calculator</h3>
+                  <p>
+                    Estimate cargo strips before you quote with our{" "}
+                    <Link href="/tools/container-desiccant-calculator">container desiccant dosage calculator</Link>.
+                  </p>
+                </div>
+              </div>
+            </DetailRow>
+          ) : null}
+
+          {market.customs ? (
+            <DetailRow
+              title={`${market.country} customs & import essentials.`}
+              answer="HS code, duty and the papers a customs broker asks for first"
+            >
+              <p>Duty rates change. Always confirm the live rate in the official tariff database linked below.</p>
+              <dl className={kit.facetList}>
+                <div>
+                  <dt>HS classification</dt>
+                  <dd>{market.customs.hsCode}</dd>
+                </div>
+                <div>
+                  <dt>Import duty</dt>
+                  <dd>
                     {market.customs.dutyNote}{" "}
-                    <a
-                      href={market.customs.tariffLookup.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
+                    <a href={market.customs.tariffLookup.href} target="_blank" rel="noopener noreferrer">
                       {market.customs.tariffLookup.label}
                     </a>
-                  </td>
-                </tr>
-                <tr>
-                  <th scope="row">Shipping documents</th>
-                  <td>{market.customs.requiredDocs.join(" · ")}</td>
-                </tr>
-                {market.customs.regulatoryNotes.map((note, index) => (
-                  <tr key={note}>
-                    <th scope="row">{index === 0 ? "Regulatory notes" : ""}</th>
-                    <td>{note}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      ) : null}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Shipping documents</dt>
+                  <dd>{market.customs.requiredDocs.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt>Regulatory notes</dt>
+                  <dd>
+                    {market.customs.regulatoryNotes.map((note) => (
+                      <p key={note}>{note}</p>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+            </DetailRow>
+          ) : null}
 
-      {market.procurementNotes?.length ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>Buying silica gel for {place}.</h2>
-            <p>
-              Match the desiccant format to the packed product, labeling plan, destination port,
-              and inland handover before comparing landed quotations.
-            </p>
-          </div>
-          <div className={styles.grid}>
-            {market.procurementNotes.map((note) => (
-              <article className={styles.articleCard} key={note.title}>
-                <span>{note.label}</span>
-                <h3>{note.title}</h3>
-                <p>{note.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+          {market.procurementNotes?.length ? (
+            <DetailRow
+              title={`Buying silica gel for ${place}.`}
+              answer="Match the format to the product, the label plan, the port and the inland handover"
+            >
+              <div className={kit.blocks}>
+                {market.procurementNotes.map((note) => (
+                  <div key={note.title}>
+                    <h3>{note.title}</h3>
+                    <p>{note.text}</p>
+                  </div>
+                ))}
+              </div>
+            </DetailRow>
+          ) : null}
+        </DetailRows>
+      </Beside>
+
+      {market.faqs && market.faqs.length ? (
+        <Questions title={`${market.country} silica gel supply FAQ.`} faqs={market.faqs} />
       ) : null}
 
       {market.relatedLinks?.length ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>Continue planning your {market.country} order.</h2>
-          </div>
-          <div className={styles.grid}>
-            {market.relatedLinks.map((item) => (
-              <article className={styles.card} key={item.href}>
-                <span>{item.label}</span>
-                <h3>
-                  <Link href={item.href}>{item.description}</Link>
-                </h3>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Section tone="tint" title={`Continue planning your ${market.country} order.`}>
+          <LinkPills items={market.relatedLinks.map((item) => ({ href: item.href, label: item.description }))} />
+        </Section>
       ) : null}
 
       {otherMarkets.length ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>Other export markets.</h2>
-            <p>Shipping to more than one destination? Every market page carries its own customs, MOQ, and Incoterms notes.</p>
-          </div>
-          <div className={styles.grid}>
-            {otherMarkets.map((sibling) => (
-              <article className={styles.card} key={sibling.slug}>
-                <span>Export market</span>
-                <h3>
-                  <Link href={`/export/${sibling.slug}`}>{sibling.country}</Link>
-                </h3>
-              </article>
-            ))}
-          </div>
-        </section>
+        <Section
+          tone={market.relatedLinks?.length ? undefined : "tint"}
+          title="Other export markets."
+          intro="Shipping to more than one destination? Every market page carries its own customs, MOQ, and Incoterms notes."
+        >
+          <LinkPills
+            items={otherMarkets.map((sibling) => ({ href: `/export/${sibling.slug}`, label: sibling.country }))}
+          />
+        </Section>
       ) : null}
-
-      {market.faqs && market.faqs.length ? (
-        <section className={styles.section}>
-          <div className={styles.sectionHead}>
-            <h2>{market.country} silica gel supply FAQ.</h2>
-          </div>
-          <div className={styles.grid}>
-            {market.faqs.map((faq) => (
-              <article className={styles.card} key={faq.question}>
-                <h3>{faq.question}</h3>
-                <p>{faq.answer}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-      ) : null}
-
-      <section className={styles.section}>
-        <div className={styles.sectionHead}>
-          <h2>
-            {market.slug === "fob-karachi" ? "Request a FOB Karachi quote." : `Request an export quote for ${place}.`}
-          </h2>
-          <p>
-            Send your format, quantity, destination port or city, and Incoterms - and the factory export
-            desk returns a documented quote with MOQ, lead time, and shipping options.
-          </p>
-        </div>
-        <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center" }}>
-          <Link className={styles.cta} href={rfqHref}>
-            Request {market.country} Export Quote
-          </Link>
-          <Link
-            className={styles.secondaryCta}
-            href="/samples"
-            style={{ display: "inline-flex", alignItems: "center", padding: "12px 20px", borderRadius: "10px" }}
-          >
-            Order Free Evaluation Samples
-          </Link>
-        </div>
-      </section>
 
       <script
         type="application/ld+json"
@@ -503,6 +409,6 @@ export default async function ExportMarketPage({ params }: ExportMarketPageProps
           ),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

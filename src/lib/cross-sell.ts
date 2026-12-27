@@ -15,6 +15,7 @@ const CROSS_SELL: Record<string, string[]> = {
   "calcium-chloride-container-strip": ["calcium-chloride-container-bulk", "container-strips", "dry-clay-desiccant"],
   "calcium-chloride-container-bulk": ["calcium-chloride-container-strip", "container-strips", "bulk-industrial"],
   "dry-clay-desiccant": ["container-strips", "calcium-chloride-container-strip", "bulk-industrial"],
+  "humidity-indicator-cards": ["retail-sachets", "dry-clay-desiccant"],
   "hair-nets": ["beard-covers", "powder-free-blue-nitrile-gloves"],
   "beard-covers": ["hair-nets", "powder-free-blue-nitrile-gloves"],
   "powder-free-blue-nitrile-gloves": ["hair-nets", "beard-covers", "powdered-nitrile-examination-gloves"],

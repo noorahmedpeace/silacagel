@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
 import Link from "next/link";
+import base from "@/components/catalog/base.module.css";
+import type { Metadata } from "next";
 import { absoluteUrl, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { seoImages } from "@/lib/seo-images";
 import { supplierComparisons } from "@/lib/supplier-compare-data";
-import styles from "./supplier-compare.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Closing, LinkCards, PageShell, Section } from "@/components/site/sections";
 
 // "Supplier Comparisons" is not what buyers type. The queries that reach this
 // cluster are "<brand> alternatives" and "best <product> suppliers", so the
 // title carries both words a shopper actually uses.
 const pageTitle = "Silica Gel & Desiccant Supplier Alternatives Compared";
 const pageDescription =
-  "Side-by-side comparisons of DryGelWorld against Clariant, W. R. Grace, Multisorb, Absortech and other desiccant suppliers: formats, MOQ, documents, and what each one is actually best at.";
+  "DryGelWorld compared with Clariant, W. R. Grace, Multisorb, Absortech and other desiccant suppliers: formats, MOQ, documents and what each one is best at.";
 
 export const metadata: Metadata = {
   title: pageTitle,
@@ -42,72 +44,53 @@ export const metadata: Metadata = {
 
 export default function SupplierCompareHub() {
   return (
-    <main className={styles.page}>
-      <header className={styles.hero}>
-        <span className={styles.kicker}>Supplier comparison hub</span>
-        <h1>
-          Compare silica gel suppliers before you place the <mark className={styles.hl}>RFQ</mark>.
-        </h1>
-        <p>
-          A practical comparison of product scope, documentation, export workflow, container
-          expertise, and public evidence. No supplier is best for every application; use the
-          page that matches your cargo and buying requirement.
-        </p>
-        <p className={styles.sourceNote}>
-          Comparisons use publicly visible supplier pages checked on August 12, 2026. Prices,
-          capacities, certifications, and stock must still be confirmed in writing before an
-          order.
-        </p>
-      </header>
-
-      <section aria-labelledby="supplier-list">
-        <h2 id="supplier-list" className={styles.sectionTitle}>Supplier matchups</h2>
-        <div className={styles.grid}>
-          {supplierComparisons.map((comparison) => (
-            <Link key={comparison.slug} href={`/compare/suppliers/${comparison.slug}`} className={styles.card}>
-              <span
-                className={`${styles.evidenceTag} ${styles[`evidence_${comparison.confidence}`]}`}
-              >
-                {comparison.confidence} evidence
-              </span>
-              <h3 className={styles.matchup}>
-                DryGelWorld <span className={styles.vsGlyph}>vs</span> {comparison.name}
-              </h3>
-              <p className={styles.cardMeta}>
-                {comparison.region} · {comparison.category}
-              </p>
-              <p className={styles.blurb}>
-                <strong>Best for:</strong> {comparison.bestFor}
-              </p>
-              <span className={styles.cardCta}>
-                Open comparison
-                <span className={styles.ctaArrow} aria-hidden="true">
-                  →
-                </span>
-              </span>
-            </Link>
-          ))}
+    <PageShell>
+      <PageHero
+        scene="jar"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Compare", href: "/compare" },
+          { name: "Supplier comparisons", href: "/compare/suppliers" },
+        ]}
+        title="Compare silica gel suppliers before you place the RFQ."
+        lead="A practical comparison of product scope, documentation, export workflow, container expertise, and public evidence. No supplier is best for every application; use the page that matches your cargo and buying requirement."
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/request-a-quote" className={`${base.button} ${base.primary}`}>
+            Request a quote
+          </Link>
+          <Link href="/documentation" className={`${base.button} ${base.ghost}`}>
+            Open the documents
+          </Link>
         </div>
-      </section>
-
-      <section className={styles.section}>
-        <h2 className={styles.sectionTitle}>What this comparison is designed to answer</h2>
-        <p className={styles.intro}>
-          Which supplier is a better fit for your format, quantity, destination, documentation,
-          and moisture-risk profile? Use the detailed pages to separate direct competitors from
-          adjacent specialty-chemical companies, then request like-for-like quotations from the
-          same specification.
+        <p className={heroStyles.note}>
+          Comparisons use publicly visible supplier pages checked on August 12, 2026. Prices, capacities, certifications,
+          and stock must still be confirmed in writing before an order.
         </p>
-      </section>
+      </PageHero>
 
-      <footer className={styles.footer}>
-        <p>
-          Need a quote rather than a general comparison? Send the product format, weight or
-          quantity, packing, destination, Incoterm, and required documents to the DryGelWorld
-          export desk.
-        </p>
-        <Link href="/request-a-quote" className={styles.button}>Request a quote</Link>
-      </footer>
+      <Section title="Supplier matchups">
+        <LinkCards
+          items={supplierComparisons.map((comparison) => ({
+            href: `/compare/suppliers/${comparison.slug}`,
+            title: `DryGelWorld vs ${comparison.name}`,
+            text: `Best for: ${comparison.bestFor.replace(/\.$/, "")}. ${comparison.region}, ${comparison.category}. Public evidence: ${comparison.confidence.toLowerCase()}.`,
+          }))}
+        />
+      </Section>
+
+      <Section
+        tone="white"
+        title="What this comparison is designed to answer"
+        intro="Which supplier is a better fit for your format, quantity, destination, documentation, and moisture-risk profile? Use the detailed pages to separate direct competitors from adjacent specialty-chemical companies, then request like-for-like quotations from the same specification."
+      />
+
+      <Closing
+        title="Need a quote rather than a comparison?"
+        text="Send the product format, weight or quantity, packing, destination, Incoterm, and required documents to the DryGelWorld export desk."
+        primary={{ href: "/request-a-quote", label: "Request a quote" }}
+        secondary={{ href: "/compare", label: "Compare materials" }}
+      />
 
       <script
         type="application/ld+json"
@@ -142,6 +125,6 @@ export default function SupplierCompareHub() {
           }).replace(/</g, "\\u003c"),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

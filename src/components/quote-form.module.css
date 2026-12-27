@@ -576,3 +576,21 @@
     line-height: 1.22;
   }
 }
+
+/* Field only bots fill in: off the page, out of the tab order. */
+.form .trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+/* Inside a column the form can be narrow at tablet widths: let the pairs shrink
+   instead of poking out of the card. */
+@media (min-width: 641px) {
+  .compact .formMain,
+  .compact .moreFieldsGrid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  }
+}

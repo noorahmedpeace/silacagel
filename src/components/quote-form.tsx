@@ -35,6 +35,9 @@ type QuoteFormProps = {
   /** Render the WhatsApp button inside the form. Off where the page already
    *  offers WhatsApp next to the form (homepage), so it is not shown twice. */
   instantChannel?: boolean;
+  /** Options picked elsewhere on the page (size, colour). They start the
+   *  quantity field and follow the pick until the buyer edits that field. */
+  pickedOption?: string;
 };
 
 type FormFields = {
@@ -92,7 +95,7 @@ function initialState({
     country: "",
     currency: "USD",
     destination: "",
-    incoterm: "FOB",
+    incoterm: "FOB Karachi",
     packaging: "",
     documents: "",
     application: "",
@@ -112,6 +115,7 @@ export function QuoteForm({
   defaultQuantity = "",
   defaultMessage = "",
   instantChannel = true,
+  pickedOption = "",
 }: QuoteFormProps) {
   const hasDefaultProductOption =
     defaultProduct.length > 0 && productCatalog.some((item) => item.name === defaultProduct);
@@ -120,6 +124,8 @@ export function QuoteForm({
     { defaultProduct, defaultDepartment, defaultQuantity, defaultMessage },
     initialState,
   );
+  const [quantityEdited, setQuantityEdited] = useState(false);
+  const quantity = !quantityEdited && pickedOption ? `${pickedOption}, ` : state.quantity;
   const [pending, setPending] = useState(false);
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -138,7 +144,7 @@ export function QuoteForm({
     [
       "Hi DryGelWorld, I'd like a quote.",
       state.product ? `Product: ${state.product}` : "",
-      state.quantity ? `Quantity: ${state.quantity}` : "",
+      quantity ? `Quantity: ${quantity}` : "",
       state.country ? `Destination: ${state.country}` : "",
     ]
       .filter(Boolean)
@@ -179,7 +185,7 @@ export function QuoteForm({
       `Point of Contact: ${state.phone || "Not provided"}`,
       `Country / Market: ${state.country || "Not provided"}`,
       `Preferred Currency: ${state.currency}`,
-      `Quantity (Tons/Kgs): ${state.quantity || "Not provided"}`,
+      `Quantity (Tons/Kgs): ${quantity || "Not provided"}`,
       `Destination Port or City: ${state.destination || "Not provided"}`,
       `Incoterms: ${state.incoterm}`,
       `Application / Industry: ${state.application || "Not provided"}`,
@@ -205,7 +211,7 @@ export function QuoteForm({
       country: state.country,
       city: "",
       productName: state.product,
-      quantity: state.quantity,
+      quantity,
       unit: "",
       packaging: state.packaging,
       application: state.application,
@@ -370,8 +376,11 @@ export function QuoteForm({
         <label className={styles.field}>
           <span>Quantity or monthly volume</span>
           <input
-            value={state.quantity}
-            onChange={(event) => dispatch({ type: "set", field: "quantity", value: event.target.value })}
+            value={quantity}
+            onChange={(event) => {
+              setQuantityEdited(true);
+              dispatch({ type: "set", field: "quantity", value: event.target.value });
+            }}
             placeholder="e.g. 500 kg, 2 tons, 100k sachets monthly"
             type="text"
             name="quantity"
@@ -465,11 +474,8 @@ export function QuoteForm({
                 value={state.incoterm}
                 onChange={(event) => dispatch({ type: "set", field: "incoterm", value: event.target.value })}
               >
-                <option value="FOB">FOB - Free On Board</option>
-                <option value="CIF">CIF - Cost, Insurance &amp; Freight</option>
-                <option value="EXW">EXW - Ex Works</option>
-                <option value="DAP">DAP - Delivered At Place</option>
-                <option value="Not sure">Not sure - advise best option</option>
+                <option value="FOB Karachi">FOB Karachi (international orders)</option>
+                <option value="Pakistan delivery">Delivery inside Pakistan</option>
               </select>
             </label>
 
@@ -561,7 +567,7 @@ export function QuoteForm({
           onChange={(event) => {
             website2.current = event.target.value;
           }}
-          style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
+          className={styles.trap}
         />
 
         <button className={styles.submit} type="submit" disabled={pending}>

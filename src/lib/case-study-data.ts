@@ -35,11 +35,11 @@ export const caseStudies: CaseStudy[] = [
       "UAE container case study: sizing cargo desiccant strips for electronics moving Karachi to Jebel Ali, with route humidity, MOQ, Incoterms, SDS, and COA.",
     image: "/applications/export-logistics.webp",
     context:
-      "A UAE importer moving boxed electronics on the Karachi-Jebel Ali route needed a defensible container desiccant plan before confirming CIF terms.",
+      "A UAE importer moving boxed electronics on the Karachi-Jebel Ali route needed a defensible container desiccant plan before confirming terms.",
     challenge:
       "The buyer asked only for a strip price, but container size, ~3-5 day transit plus warehouse dwell, Gulf humidity, and electronics sensitivity all changed the real requirement.",
     approach:
-      "The RFQ was reframed around 40ft container size, voyage and dwell time, subtropical route humidity, and sensitive-cargo loading - the same inputs as the container desiccant dosage calculator - then matched to MOQ, Incoterms (FOB Karachi / CIF Jebel Ali / DAP UAE), SDS, and COA.",
+      "The RFQ was reframed around 40ft container size, voyage and dwell time, subtropical route humidity, and sensitive-cargo loading - the same inputs as the container desiccant dosage calculator - then matched to MOQ, FOB Karachi terms, SDS, and COA.",
     proof:
       "The buyer received a documented strip allocation, ceiling-placement guidance, and a clear UAE supply-terms summary (MOQ, lead time, currency) before pricing - the supporting metrics and dated loading photos are added from the buyer's own shipment records.",
     outcome:
@@ -58,7 +58,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     faqs: [
       { q: "How was the UAE container dosage estimated?", a: "From container size, voyage and dwell time, Gulf route humidity, and electronics sensitivity - the same factors in the container desiccant dosage calculator - then confirmed by the export desk." },
-      { q: "What UAE commercial terms were confirmed before pricing?", a: "MOQ, lead time, currency, and Incoterms (FOB Karachi, CIF Jebel Ali, DAP UAE), plus SDS and COA document support." },
+      { q: "What UAE commercial terms were confirmed before pricing?", a: "MOQ, lead time, currency, and FOB Karachi terms, plus SDS and COA document support." },
       { q: "Does this case claim specific damage-reduction figures?", a: "No. It describes the planning and RFQ workflow. Quantified results, client names, and loading photos are supplied from the buyer's own shipment records." },
     ],
   },
@@ -75,7 +75,7 @@ export const caseStudies: CaseStudy[] = [
     challenge:
       "Volume, destination city, packing format, and document needs shifted between orders, so the distributor needed a fixed MOQ, lead-time, and Incoterm baseline to plan against.",
     approach:
-      "DryGelWorld set a recurring template: bulk-bead MOQ, production and Karachi → Jeddah/Dammam transit windows, Incoterms (FOB Karachi / CIF Jeddah / CIF Dammam / DAP Saudi Arabia), SDS, COA, and DMF-free support - so repeat orders only update volume and destination.",
+      "DryGelWorld set a recurring template: bulk-bead MOQ, production and Karachi → Jeddah/Dammam transit windows, FOB Karachi terms, SDS, COA, and DMF-free support - so repeat orders only update volume and destination.",
     proof:
       "The distributor compared each new order against one consistent commercial and documentation baseline; pricing and quantity histories come from the buyer's own purchase records.",
     outcome:
@@ -93,7 +93,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     faqs: [
       { q: "What is the bulk silica gel MOQ for Saudi Arabia?", a: "There is no minimum order quantity. Every format, from 0.5 g sachets to 5 kg container strips, can be supplied as a trial or sample quantity first, and the per-unit rate improves as volume grows. Send the format, quantity, and destination and the quote comes back on that basis." },
-      { q: "Which Saudi ports and Incoterms were used?", a: "Jeddah Islamic Port and King Abdulaziz Port Dammam, with FOB Karachi, CIF Jeddah, CIF Dammam, and DAP Saudi Arabia terms available." },
+      { q: "Which Saudi ports and Incoterms were used?", a: "Jeddah Islamic Port and King Abdulaziz Port Dammam, quoted FOB Karachi." },
       { q: "How does a recurring supply template help?", a: "A fixed MOQ, lead-time, Incoterm, and document baseline means repeat orders only need volume and destination updates, making quotes faster and more predictable." },
     ],
   },
@@ -141,7 +141,7 @@ export const caseStudies: CaseStudy[] = [
       "Container export moisture case study covering desiccant strips, route humidity, container rain risk, SDS, COA, and RFQ planning.",
     image: "/applications/export-logistics.webp",
     context:
-      "A cargo team needed to evaluate desiccant strips before confirming FOB/CIF terms for long-haul sea freight.",
+      "A cargo team needed to evaluate desiccant strips before confirming terms for long-haul sea freight.",
     challenge:
       "Container size, route, dispatch window, commodity type, and humidity exposure were all affecting the final requirement, but the initial inquiry asked only for a unit price.",
     approach:

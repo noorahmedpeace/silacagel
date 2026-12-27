@@ -1,5 +1,15 @@
 import { describe, it, expect } from "vitest";
-import { generateInquiryId, isCalendarDate } from "./rfq-store";
+import { bounded, generateInquiryId, isCalendarDate } from "./rfq-store";
+
+describe("bounded", () => {
+  it("passes a prompt answer through", async () => {
+    await expect(bounded(Promise.resolve(7), 50, "quick")).resolves.toBe(7);
+  });
+
+  it("gives up on work that never answers, so a lead is not held hostage", async () => {
+    await expect(bounded(new Promise(() => {}), 20, "stuck")).rejects.toThrow("stuck timed out");
+  });
+});
 
 describe("generateInquiryId", () => {
   it("keeps the legacy DGW-YYYY-NNNNNN shape so every existing validator still passes", () => {

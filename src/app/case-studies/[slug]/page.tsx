@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ShieldCheck } from "lucide-react";
 import { caseStudies, getCaseStudy } from "@/lib/case-study-data";
 import { absoluteUrl, breadcrumbJsonLd, siteName, brandName, sitemapLastModified } from "@/lib/seo";
-import styles from "../case-studies.module.css";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import base from "@/components/catalog/base.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { Questions } from "@/components/site/questions";
+import { Closing, LinkPills, PageShell, PhotoSplit, Points, Section } from "@/components/site/sections";
+import { sceneFor } from "@/lib/page-scenes";
 
 type CaseStudyPageProps = {
   params: Promise<{
@@ -56,134 +57,87 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
   }
 
   return (
-    <main className={styles.page}>
-      <section className={`${styles.hero} ${styles.detailHero}`}>
-        <div>
-          <Breadcrumbs
-            items={[
-              { name: "Home", href: "/" },
-              { name: "Case Studies", href: "/case-studies" },
-              { name: study.title, href: `/case-studies/${study.slug}` },
-            ]}
-          />
-          <span className={styles.kicker}>{study.label} / {study.industry}</span>
-          <h1>{study.title}</h1>
-          <p>{study.context}</p>
-          <div className={styles.heroActions}>
-            <Link href="/request-a-quote" className={styles.primaryBtn}>Discuss Similar Requirement</Link>
-            <Link href="/case-studies" className={styles.secondaryBtn}>All Case Studies</Link>
-          </div>
+    <PageShell>
+      <PageHero
+        scene={sceneFor(study.slug, "cargo")}
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Case Studies", href: "/case-studies" },
+          { name: study.title, href: `/case-studies/${study.slug}` },
+        ]}
+        title={study.title}
+        lead={study.context}
+      >
+        <div className={heroStyles.actions}>
+          <Link href="/request-a-quote" className={`${base.button} ${base.primary}`}>
+            Discuss Similar Requirement
+          </Link>
+          <Link href="/case-studies" className={`${base.button} ${base.ghost}`}>
+            All Case Studies
+          </Link>
         </div>
-        <div className={styles.detailImage}>
-          <Image
-            src={study.image}
-            alt={`${study.industry} moisture protection case study`}
-            fill
-            className={styles.image}
-            sizes="(max-width: 1000px) 100vw, 40vw"
-            priority
-          />
-        </div>
-      </section>
+      </PageHero>
 
-      {study.metric ? (
-        <div className={styles.metricStrip}>
-          <strong className={study.metric.value.includes("PLACEHOLDER") ? styles.metricPlaceholder : ""}>
-            {study.metric.value}
-          </strong>
-          <span>{study.metric.label}</span>
-        </div>
-      ) : null}
+      <PhotoSplit
+        image={{ src: study.image, alt: `${study.industry} moisture protection case study` }}
+        title="The challenge"
+        intro={study.challenge}
+      >
+        {study.metric ? (
+          <p>
+            <strong>{study.metric.value}</strong> {study.metric.label}
+          </p>
+        ) : null}
+      </PhotoSplit>
 
-      <article className={styles.caseCard}>
-        <div className={styles.caseCopy}>
-          <span>Challenge</span>
-          <p className={styles.caseChallenge}>{study.challenge}</p>
-        </div>
-        <div className={styles.caseCopy}>
-          <div className={styles.caseDetails}>
-            <div>
-              <strong>Approach</strong>
-              <p>{study.approach}</p>
-            </div>
-            <div>
-              <strong>Proof Path</strong>
-              <p>{study.proof}</p>
-            </div>
-            <div>
-              <strong>Outcome</strong>
-              <p>{study.outcome}</p>
-            </div>
-            <div>
-              <strong>Buyer-safe note</strong>
-              <p>
-                This anonymous case study describes the procurement workflow and RFQ structure.
-                Client names, shipment references, and private commercial details are not shown.
-              </p>
-            </div>
-          </div>
-        </div>
-      </article>
+      <Section tone="white" title="How it was solved">
+        <Points
+          wide
+          points={[
+            { title: "Approach", text: study.approach },
+            { title: "Proof path", text: study.proof },
+            { title: "Outcome", text: study.outcome },
+            {
+              title: "Buyer-safe note",
+              text: "This anonymous case study describes the procurement workflow and RFQ structure. Client names, shipment references, and private commercial details are not shown.",
+            },
+          ]}
+        />
+      </Section>
 
       {study.attribution ? (
-        <figure className={styles.attribution}>
-          {study.attribution.quote ? (
-            <blockquote>&ldquo;{study.attribution.quote}&rdquo;</blockquote>
-          ) : null}
-          <figcaption>
-            <span className={styles.attrName}>{study.attribution.name}</span>
-            <span className={styles.attrMeta}>
-              {study.attribution.title} · {study.attribution.company}
-            </span>
-          </figcaption>
-        </figure>
+        <Section
+          title={`${study.attribution.name}, ${study.attribution.company}`}
+          intro={
+            <>
+              {study.attribution.title}.
+              {study.attribution.quote ? <> &ldquo;{study.attribution.quote}&rdquo;</> : null}
+            </>
+          }
+        />
       ) : study.anonymizedRef ? (
-        <figure className={styles.anonRef}>
-          <span className={styles.anonRefBadge}>
-            <ShieldCheck size={14} strokeWidth={2} aria-hidden="true" /> Anonymized reference
-          </span>
-          <figcaption>
-            <span className={styles.anonRefName}>{study.anonymizedRef}</span>
-            <span className={styles.attrMeta}>
-              This buyer is referenced anonymously. A named reference will replace this
-              once written permission is granted.
-            </span>
-          </figcaption>
-        </figure>
+        <Section
+          title={study.anonymizedRef}
+          intro="This buyer is referenced anonymously. A named reference will replace this once written permission is granted."
+        />
       ) : null}
 
-      <section className={styles.rulesSection}>
-        <div>
-          <span className={styles.kicker}>Related Products</span>
-          <h2>Move from case study to quote path.</h2>
-          <p>
-            These links connect the case study to product pages, comparison pages, documents,
-            and RFQ routes so buyers can continue from proof into procurement.
-          </p>
-        </div>
-        <div>
-          <div className={styles.linkGrid}>
-            {[...study.products, ...study.nextLinks].map((link) => (
-              <Link href={link.href} key={link.href}>{link.label}</Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Questions title="Questions this case helps answer." faqs={study.faqs.map((faq) => ({ question: faq.q, answer: faq.a }))} />
 
-      <section className={`${styles.rulesSection} ${styles.faqSection}`}>
-        <div>
-          <span className={styles.kicker}>Buyer FAQ</span>
-          <h2>Questions this case helps answer.</h2>
-        </div>
-        <div className={styles.faqList}>
-          {study.faqs.map((faq) => (
-            <details className={styles.faqItem} key={faq.q}>
-              <summary>{faq.q}</summary>
-              <p>{faq.a}</p>
-            </details>
-          ))}
-        </div>
-      </section>
+      <Section
+        tone="tint"
+        title="Move from case study to quote path."
+        intro="These links connect the case study to product pages, comparison pages, documents, and RFQ routes so buyers can continue from proof into procurement."
+      >
+        <LinkPills items={[...study.products, ...study.nextLinks]} />
+      </Section>
+
+      <Closing
+        title="Have a similar shipment?"
+        text="Send the cargo, quantity and destination. The factory desk replies with a dosage and a price."
+        primary={{ href: "/request-a-quote", label: "Request a Quote" }}
+        secondary={{ href: "/samples", label: "Order free samples" }}
+      />
 
       <script
         type="application/ld+json"
@@ -236,6 +190,6 @@ export default async function CaseStudyDetailPage({ params }: CaseStudyPageProps
           }),
         }}
       />
-    </main>
+    </PageShell>
   );
 }

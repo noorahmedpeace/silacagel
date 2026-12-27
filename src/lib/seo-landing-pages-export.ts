@@ -96,7 +96,7 @@ export const silicaGelExporterPage: SeoLandingPage = {
   kicker: "Silica gel exporter",
   h1: "Silica gel exporter for importers and distributors.",
   lead:
-    "DryGelWorld, the export brand of Kamran Enterprises in Karachi, ships silica gel sachets, carton packs, container strips and loose beads to buyers abroad. Quotes come in US dollars, FOB Karachi unless you ask for EXW or CIF, with no minimum order, and every shipment carries an SDS, a batch COA and a DMF-free statement.",
+    "DryGelWorld, the export brand of Kamran Enterprises in Karachi, ships silica gel sachets, carton packs, container strips and loose beads to buyers abroad. Quotes come in US dollars, FOB Karachi, with no minimum order, and every shipment carries an SDS, a batch COA and a DMF-free statement.",
   searchIntent:
     "For importers, distributors and packaging buyers outside Pakistan who need a desiccant source with export paperwork, a dollar price and a fixed port of loading.",
   primaryCta: "Request Export Quote",
@@ -137,7 +137,7 @@ export const silicaGelExporterPage: SeoLandingPage = {
   specs: [
     {
       label: "Price basis",
-      value: "US dollars per piece, per 1,000 or per kg. FOB Karachi by default; EXW factory and CIF your port on request.",
+      value: "US dollars per piece, per 1,000 or per kg. FOB Karachi on every international order.",
     },
     {
       label: "Reference prices",
@@ -229,30 +229,15 @@ export const silicaGelExporterPage: SeoLandingPage = {
     ],
   },
   comparison: {
-    title: "EXW, FOB or CIF",
-    intro: "FOB Karachi is the default quote. This is who does what under each term.",
-    columns: ["EXW Karachi factory", "FOB Karachi", "CIF your port"],
+    title: "FOB Karachi: who does what",
+    intro: "Every international order is quoted FOB Karachi. We take the goods to the port, and your forwarder takes them from there.",
+    columns: ["Who does it", "Where", "In our price"],
     rows: [
-      {
-        label: "Who books the sea freight",
-        values: ["You, through your forwarder", "You, through your forwarder", "We do, to your named port"],
-      },
-      {
-        label: "Who moves the goods to the port",
-        values: ["Your forwarder collects at the plant", "We deliver to Karachi Port or Port Qasim", "We do"],
-      },
-      {
-        label: "Who clears Pakistan export customs",
-        values: ["Your forwarder", "We do", "We do"],
-      },
-      {
-        label: "Best for",
-        values: [
-          "Buyers whose forwarder already consolidates in Karachi",
-          "Most importers with their own forwarder",
-          "First orders where you want one landed price to the port",
-        ],
-      },
+      { label: "Goods and export packing", values: ["DryGelWorld", "Factory, Karachi", "Yes"] },
+      { label: "Transport to the port", values: ["DryGelWorld", "Karachi Port or Port Qasim", "Yes"] },
+      { label: "Export customs clearance", values: ["DryGelWorld", "Pakistan", "Yes"] },
+      { label: "Freight and insurance", values: ["Your forwarder", "Karachi to your port", "No, paid by you"] },
+      { label: "Import duty and clearance", values: ["You or your forwarder", "Your port", "No, paid by you"] },
     ],
   },
   quoteChecklist: {
@@ -264,7 +249,7 @@ export const silicaGelExporterPage: SeoLandingPage = {
       "Product and size: sachet grams, pack size, strip weight or loose beads",
       "Quantity per order and the expected monthly or yearly volume",
       "Destination country and port",
-      "Incoterm: EXW Karachi, FOB Karachi or CIF your port",
+      "Your forwarder's details, for handover at Karachi",
       "Plain or private-label printed, with artwork if printed",
       "Documents your customs or customer needs beyond the standard set",
     ],
@@ -321,12 +306,12 @@ export const silicaGelExporterPage: SeoLandingPage = {
     {
       question: "Is DryGelWorld a silica gel exporter?",
       answer:
-        "Yes. DryGelWorld is the export brand of Kamran Enterprises, Karachi, in the silica gel desiccant business since 1983. It exports sachets, carton packs, container strips and loose beads on FOB Karachi, EXW and CIF terms.",
+        "Yes. DryGelWorld is the export brand of Kamran Enterprises, Karachi, in the silica gel desiccant business since 1983. It exports sachets, carton packs, container strips and loose beads on FOB Karachi terms.",
     },
     {
       question: "Do you quote in US dollars?",
       answer:
-        "Yes. Export quotes are in US dollars, FOB Karachi unless you ask for EXW factory or CIF your port. Reference prices for every sachet, pack and strip size are published on the price list.",
+        "Yes. Export quotes are in US dollars, FOB Karachi. Reference prices for every sachet, pack and strip size are published on the price list.",
     },
     {
       question: "What is the minimum order for export?",
@@ -497,7 +482,7 @@ export const silicaGelSachetsPage: SeoLandingPage = {
       "Size in grams, and PP or paper",
       "Quantity per order and per month",
       "Plain, or printed with your artwork",
-      "Destination country and Incoterm (EXW, FOB Karachi or CIF)",
+      "Destination country and port",
       "What the sachet protects, so the size can be checked",
     ],
   },
@@ -589,7 +574,7 @@ export const silicaGelSachetsPage: SeoLandingPage = {
     {
       question: "Can you ship sachets abroad?",
       answer:
-        "Yes. Sachets ship worldwide from Karachi Port or Port Qasim on FOB, EXW or CIF terms, quoted in US dollars. Ports, transit times and paperwork are on the export page.",
+        "Yes. Sachets ship worldwide from Karachi Port or Port Qasim on FOB Karachi terms, quoted in US dollars. Ports, transit times and paperwork are on the export page.",
     },
   ],
 };

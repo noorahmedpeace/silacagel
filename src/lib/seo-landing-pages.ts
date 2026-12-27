@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import {
   absoluteUrl,
+  brandAlternateNames,
   brandDomain,
   brandName,
   compactMetaDescription,
@@ -8,10 +9,16 @@ import {
   defaultSeoImage,
   siteName,
 } from "@/lib/seo";
-import { beadSourcingStatement, looseBeadPricesPkr, moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
+import { beadSourcingStatement, displayPhone, looseBeadPricesPkr, moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
 import {
+  buyPriceColumns,
+  buyPriceRows,
+  buyPriceStats,
+  looseBeadFrom,
+  looseBeadSpan,
   pakistanPriceBasis,
   pakistanPriceColumns,
+  pakistanPriceFrom,
   pakistanPriceRows,
   pakistanPriceSpan,
   pakistanPriceSpanFor,
@@ -462,6 +469,7 @@ const highIntentSeoLandingPages = {
     },
     quoteChecklist: desiccantQuoteChecklist("Silica Gel"),
     relatedLinks: [
+      { label: "Where to buy silica gel, with prices", href: "/buy-silica-gel" },
       { label: "White (non-indicating) silica gel", href: "/white-silica-gel" },
       { label: "Orange indicating silica gel", href: "/orange-silica-gel-supplier" },
       { label: "Non-indicating silica gel", href: "/non-indicating-silica-gel" },
@@ -480,124 +488,144 @@ const highIntentSeoLandingPages = {
       { question: "Where can I buy industrial silica gel in bulk?", answer: "DryGelWorld is a Karachi, Pakistan silica gel manufacturer and exporter supplying packets, loose beads, and 25kg bulk bags to buyers in 190+ countries (company figure), with SDS, COA, and ISO 9001:2015 support. Send your type, format, quantity, and destination for an export quote." },
     ],
   }),
-  "buy-silica-gel": keywordClusterPage({
-    slug: "buy-silica-gel",
-    title: "Buy Silica Gel in Bulk | Manufacturer-Direct Supply",
-    metaDescription:
-      "Buy silica gel in bulk direct from a Karachi supplier: packets, beads and container strips. No minimum order, SDS and COA, shipped worldwide.",
-    kicker: "Buy silica gel",
-    h1: "Buy silica gel in bulk, direct from the manufacturer.",
-    lead:
-      "Buy silica gel desiccant at wholesale, manufacturer-direct prices: packets, loose beads, 25kg bulk bags, and container strips. No minimum order, fast quotes, SDS and COA on request, and export shipping to 190+ countries (company figure). Tell us the format and quantity and get an indicative price the same day.",
-    searchIntent: "Transactional: buy silica gel online, purchase silica gel, order silica gel, and request bulk pricing",
-    primaryCta: "Get Silica Gel Price",
-    secondaryCta: "View Product Range",
-    secondaryHref: "/products",
-    proofPoints: ["Manufacturer-direct since 1983", "No minimum order", "SDS / COA per shipment", "Worldwide export shipping"],
-    image: "/products/product-range-export-showcase.webp",
-    imageAlt: "Buy silica gel in bulk - desiccant sachets, beads, and container strips from DryGelWorld",
-    imageCaption: "Buy silica gel by the format you need - packets, loose beads, bulk bags, or container strips - at manufacturer-direct prices.",
-    chips: ["Buy bulk", "Wholesale price", "No minimum order", "Worldwide shipping"],
-    fitTitle: "Ways to buy silica gel from DryGelWorld",
-    useCases: [
-      { label: "Packets", title: "Buy desiccant sachets by the carton", text: "Order silica gel packets (0.5g-100g) for product boxes, electronics, pharma, leather, and food packaging - priced by size and quantity." },
-      { label: "Bulk", title: "Buy bulk beads & 25kg bags", text: "Buy loose silica gel beads and 25kg bulk bags for repackers, warehouses, and distributors - quoted by kg, pallet, or monthly volume." },
-      { label: "Cargo", title: "Buy container desiccant strips", text: "Buy container desiccant strips for 20ft and 40ft ocean freight to stop container rain on long-haul export routes." },
-    ],
-    targetKeywords: "Buy silica gel, buy silica gel online, purchase silica gel, order silica gel, silica gel for sale, buy silica gel bulk",
-    formats: "Silica gel packets (0.5g-100g), loose beads, 25kg bulk bags, container strips, private-label sachets",
-    buyerTypes: "Importers, distributors, packagers, exporters, warehouses, OEM and private-label buyers",
-    documents: "SDS, COA, ISO 9001:2015 support, DMF-free statement, labeling where valid",
-    buyerRisk: "Paying retail or middleman markups, or buying the wrong type/dosage for a humid export route",
-    quoteBasis: "Format, gram or kg quantity, application, destination, Incoterms, and documents",
-    buyerGuide: {
-      title: "How to buy silica gel: a quick buyer's checklist",
-      intro:
-        "Buying silica gel at the right price starts with knowing the format, quantity, and documents you need. Manufacturer-direct supply removes the middleman markup that inflates retail and marketplace prices, especially on bulk and export orders.",
-      sections: [
-        {
-          label: "Format",
-          title: "Decide packets, beads, bulk, or strips",
-          text: "Buy sachets for product/carton-level protection, loose beads or 25kg bags for repacking and warehouse use, and container strips for ocean freight. The format drives the unit price and MOQ.",
-        },
-        {
-          label: "Price",
-          title: "What moves the silica gel price",
-          text: "Unit price depends on order volume, packet size and material, indicating vs non-indicating type, packing/labeling, destination, and Incoterms. Larger and repeat orders earn lower per-kg pricing.",
-        },
-        {
-          label: "Trust",
-          title: "What to confirm before you pay",
-          text: "Confirm MOQ, lead time, sample availability, SDS/COA, ISO 9001:2015 support, and shipping terms. DryGelWorld is a Karachi manufacturer and exporter that confirms these details on every order.",
-        },
+  // Rewritten 26 Dec 2026. This is the page for "where can I buy silica gel":
+  // it had no price on it, and only /industries and a few blog posts linked to
+  // it, so Google never picked it (0 clicks in 90 days). Prices come from
+  // priceGroups and looseBeadPricesPkr, never typed here.
+  "buy-silica-gel": {
+    ...keywordClusterPage({
+      slug: "buy-silica-gel",
+      title: "Where to Buy Silica Gel: Packets, Beads & Bulk Prices",
+      metaDescription: `Buy silica gel direct from Karachi. Packets from ${pakistanPriceFrom}, loose beads from ${looseBeadFrom} per kg in Pakistan, USD quotes FOB Karachi. No minimum order.`,
+      kicker: "Buy silica gel",
+      h1: "Where to buy silica gel, with prices.",
+      lead:
+        "Buy silica gel direct from DryGelWorld in Karachi: sachets from 0.5 g, bulk packs, container strips and loose beads by the kilo. In Pakistan, order on WhatsApp. From any other country, ask for a USD quote FOB Karachi.",
+      searchIntent: "Transactional: where to buy silica gel, buy silica gel online, silica gel for sale",
+      primaryCta: "Get a silica gel price",
+      secondaryCta: "View all products",
+      secondaryHref: "/products",
+      proofPoints: ["No minimum order", "Prices on this page", "Packed in Karachi since 1983", "SDS and COA with the order"],
+      image: "/products/product-range-export-showcase.webp",
+      imageAlt: "Silica gel sachets, loose beads and container strips to buy from DryGelWorld in Karachi",
+      imageCaption: "Sachets, loose beads, bulk packs and container strips, all packed in Karachi.",
+      chips: ["Packets", "Loose beads", "Bulk packs", "Container strips"],
+      fitTitle: "Three ways to buy",
+      useCases: [
+        { label: "Pakistan", title: "WhatsApp or call the factory", text: `Message ${displayPhone} with the size and quantity. Collect from Karachi, or we send it by courier to any city in Pakistan.` },
+        { label: "Small packs", title: "Order on Daraz", text: "Our DryGelWorld store on Daraz sells small ready packs for homes, shops and small businesses in Pakistan." },
+        { label: "Export", title: "Ask for a USD quote", text: "Send the format, quantity and destination port. We quote FOB Karachi in US dollars, with the export documents listed." },
       ],
-    },
-    sizeGuide: silicaGelCommercialSizeGuide,
-    comparison: {
-      title: "Where to buy silica gel: manufacturer-direct vs marketplaces vs retail",
-      intro: "For bulk and export orders, buying manufacturer-direct is usually cheaper and better-documented than marketplaces or retail packs.",
-      columns: ["Manufacturer-direct (DryGelWorld)", "B2B marketplace", "Retail / online pack"],
-      rows: [
-        { label: "Best for", values: ["Bulk, wholesale & export orders", "Comparing many sellers", "Tiny quantities, home use"] },
-        { label: "Typical price", values: ["Lowest at volume (no middleman)", "Marked up by platform & traders", "Highest per gram"] },
-        { label: "Documents (SDS/COA)", values: ["Provided per shipment", "Varies by seller", "Rarely available"] },
-        { label: "MOQ & private label", values: ["No minimum order, OEM supported", "Often high MOQ", "Not available"] },
+      targetKeywords: "Where to buy silica gel, buy silica gel, silica gel for sale, buy silica gel online",
+      formats: "Sachets 0.5 g to 20 g, bulk packs 25 g to 500 g, container strips 1 kg to 5 kg, loose beads by the kilo",
+      buyerTypes: "Homes and shops, packers, factories, distributors, importers and private-label brands",
+      documents: "SDS, the bead producer's COA, ISO 9001:2015 certificate and a DMF-free statement",
+      buyerRisk: "Comparing prices per pack instead of per gram, or buying a size too small for the box",
+      quoteBasis: "Format, size, quantity, and delivery city or destination port",
+      buyerGuide: {
+        title: "Which silica gel should you buy?",
+        intro: "Start from what you are protecting. The size and the format decide the price.",
+        sections: [
+          {
+            label: "A box or a bag",
+            title: "Buy sachets",
+            text: "Use 1 g to 5 g sachets inside shoe boxes, electronics, bags and medicine cartons, and 10 g or 20 g for larger cartons. They are priced per piece and per 1,000.",
+          },
+          {
+            label: "Storage or refilling",
+            title: "Buy loose beads by the kilo",
+            text: "White beads are the standard choice. Blue beads change colour when they are full of moisture, so you can see when to dry or replace them. Blue gel contains cobalt chloride, so keep it away from food.",
+          },
+          {
+            label: "A shipping container",
+            title: "Buy hanging strips",
+            text: "Strips of 1 kg to 5 kg hang from the container walls and hold moisture during the voyage. The container calculator gives the number for your route.",
+          },
+        ],
+      },
+      comparison: {
+        title: "Factory, marketplace or shop: where silica gel costs less",
+        intro: "All three can be the right place to buy. It depends on how much you need.",
+        columns: ["Direct from the factory", "Online marketplace", "Local shop"],
+        rows: [
+          { label: "Best for", values: ["Cartons, kilos, monthly supply and export", "A few small packs", "One pack today"] },
+          { label: "Price", values: ["Lower as quantity rises", "Pack price plus delivery", "Usually the highest per gram"] },
+          { label: "SDS and COA", values: ["Supplied with the order", "Ask the seller first", "Rarely available"] },
+          { label: "Your own printing", values: ["Yes, on private-label sachets", "Depends on the seller", "No"] },
+        ],
+      },
+      quoteChecklist: desiccantQuoteChecklist("Silica Gel"),
+      contentBlock: {
+        heading: "Go straight to what you need",
+        parts: [
+          { text: "See " },
+          { href: "/silica-gel-packets", label: "silica gel packets with PKR prices" },
+          { text: ", " },
+          { href: "/silica-gel-sachets", label: "sachets priced in USD per 1,000" },
+          { text: ", " },
+          { href: "/silica-gel-per-kg", label: "loose silica gel per kg" },
+          { text: ", " },
+          { href: "/silica-gel-beads", label: "silica gel beads" },
+          { text: " or " },
+          { href: "/container-desiccant-strips", label: "container desiccant strips" },
+          { text: ". Buying in a city? We supply " },
+          { href: "/silica-gel-supplier-karachi", label: "Karachi" },
+          { text: ", " },
+          { href: "/silica-gel-supplier-lahore", label: "Lahore" },
+          { text: ", " },
+          { href: "/silica-gel-supplier-islamabad", label: "Islamabad" },
+          { text: ", " },
+          { href: "/silica-gel-supplier-faisalabad", label: "Faisalabad" },
+          { text: " and the rest of " },
+          { href: "/silica-gel-manufacturer-pakistan", label: "Pakistan" },
+          { text: "." },
+        ],
+      },
+      relatedLinks: [
+        { label: "Silica gel packets", href: "/silica-gel-packets" },
+        { label: "Silica gel sachets, USD prices", href: "/silica-gel-sachets" },
+        { label: "Silica gel per kg", href: "/silica-gel-per-kg" },
+        { label: "Silica gel beads", href: "/silica-gel-beads" },
+        { label: "What silica gel is", href: "/silica-gel" },
+        { label: "Full price list", href: "/pricing" },
+        { label: "Silica gel exporter terms", href: "/silica-gel-exporter" },
       ],
-    },
-    quoteChecklist: desiccantQuoteChecklist("Silica Gel (bulk / wholesale)"),
-    contentBlock: {
-      heading: "Buy the exact silica gel format you need",
-      parts: [
-        { text: "Ready to buy? Jump straight to " },
-        { href: "/silica-gel-packets", label: "silica gel packets" },
-        { text: ", " },
-        { href: "/bulk-silica-gel-desiccant", label: "bulk silica gel beads" },
-        { text: ", or " },
-        { href: "/container-desiccant-strips", label: "container desiccant strips" },
-        { text: ". Not sure on quantity? Use the " },
-        { href: "/tools/container-desiccant-calculator", label: "container desiccant calculator" },
-        { text: " to size your order before you request a price." },
+      faqs: [
+        { question: "Where can I buy silica gel?", answer: `You can buy silica gel direct from DryGelWorld in Karachi, Pakistan. Message or call ${displayPhone} for sachets, bulk packs, container strips or loose beads. Buyers in other countries can request a USD quote FOB Karachi through the form on this page.` },
+        { question: "Where can I buy silica gel in Pakistan?", answer: "Order from DryGelWorld on WhatsApp, collect from Karachi, or have it sent by courier to Lahore, Islamabad, Faisalabad, Sialkot, Multan, Peshawar and other cities. Small packs are also sold in the DryGelWorld store on Daraz." },
+        { question: "Silica gel kahan se milega?", answer: `Silica gel DryGelWorld se milta hai, Karachi mein. WhatsApp ya call karein: ${displayPhone}. Packets, khule dane aur container strips sab dastyab hain, aur courier poore Pakistan mein jata hai. Koi minimum order nahi.` },
+        { question: "How much does silica gel cost?", answer: `In Pakistan, packed silica gel runs from ${pakistanPriceSpan}. Loose beads cost ${looseBeadSpan}. Delivery and sales tax are extra, and larger quantities are quoted lower. Export prices are quoted in US dollars, FOB Karachi.` },
+        { question: "Can I buy a small quantity of silica gel?", answer: "Yes. There is no minimum order on standard sachets, packs, strips or loose beads. Only custom-printed sachets need a minimum run, because of the printing." },
+        { question: "Does DryGelWorld make the silica gel?", answer: beadSourcingStatement },
+        { question: "Can I buy silica gel from outside Pakistan?", answer: "Yes. The standard export offer is FOB Karachi: we pack the goods, prepare the export documents and deliver to Karachi port, and your forwarder books the freight. Send your quantity and destination port for a USD quote." },
       ],
+    }),
+    priceTable: {
+      title: "Silica gel prices",
+      intro: "The sizes buyers ask for most, with the price in Pakistan and the export price side by side.",
+      columns: buyPriceColumns,
+      rows: buyPriceRows(),
+      basis:
+        "Pakistan prices are before sales tax and delivery. Export prices are indicative, before freight, and the firm quote is in USD, FOB Karachi. Larger quantities are quoted lower, and there is no minimum order.",
+      productName: "Silica gel sachets, packs, strips and loose beads",
+      offer: buyPriceStats(),
     },
-    relatedLinks: [
-      { label: "Silica gel packets", href: "/silica-gel-packets" },
-      { label: "Bulk silica gel desiccant", href: "/bulk-silica-gel-desiccant" },
-      { label: "Container desiccant strips", href: "/container-desiccant-strips" },
-      { label: "Silica gel beads", href: "/silica-gel-beads" },
-      { label: "Silica gel manufacturer", href: "/silica-gel-manufacturer" },
-      { label: "Export markets", href: "/export" },
-      { label: "Dosage calculator", href: "/tools/container-desiccant-calculator" },
-    ],
-    faqs: [
-      { question: "Where can I buy silica gel in bulk?", answer: "You can buy silica gel in bulk directly from DryGelWorld, a Karachi, Pakistan manufacturer and exporter supplying packets, loose beads, 25kg bulk bags, and container strips to buyers in 190+ countries by our own count. Buying manufacturer-direct avoids middleman markups on wholesale and export orders. Send your format, quantity, and destination for an indicative price." },
-      { question: "How much does silica gel cost?", answer: "Silica gel price depends on order volume, packet size and material, type (white vs indicating), packing/labeling, destination, and Incoterms. Bulk and repeat orders earn lower per-kg pricing than small retail packs. Share your quantity and format for an exact quote." },
-      // Was "MOQ depends on the format ... supports low MOQs ... we confirm
-      // MOQ and lead time", which contradicted moqShort ("No minimum order
-      // quantity") used everywhere else. A buyer in Casablanca quoted both
-      // lines back at us on 29 Oct 2026 and asked which one was true, so this
-      // now matches the owner's confirmed position (4 Sep 2026): no minimum on
-      // any standard format, printed private label the only real exception.
-      { question: "What is the minimum order quantity (MOQ) to buy silica gel?", answer: "There is no minimum order quantity on any standard format - sachets, bulk beads, or container strips - and trial quantities are supplied in every one of them. Pricing scales with monthly or container volume. Printed private label is the single exception, because a print run has a practical floor. Tell us your target quantity and format and we quote it as it stands." },
-      { question: "Can I buy wholesale silica gel for resale or private label?", answer: "Yes. DryGelWorld supplies wholesale silica gel and private-label/OEM desiccant packets with custom packet text, artwork, and carton labels for distributors and brands. Confirm packet size, material, labeling, and MOQ in your RFQ." },
-      { question: "Do you ship silica gel worldwide?", answer: "Yes. DryGelWorld exports silica gel worldwide (USA, UK, Germany, Canada, GCC, and more) on FOB, CIF, EXW, and DAP terms, with SDS and COA provided per shipment. Share your destination port or city for a landed quote." },
-      { question: "How do I buy the right silica gel for my product?", answer: "Match the format to the job: packets for product/carton protection, bulk beads for repacking and warehouses, and container strips for ocean freight. Send the product you're protecting, carton or container size, route, and quantity, and we recommend the type and dosage before you buy." },
-    ],
-  }),
+  },
   "silica-gel-manufacturer": keywordClusterPage({
     slug: "silica-gel-manufacturer",
     // "Exporter" left this title and H1 on 28 Nov 2026: /silica-gel-exporter is
     // a page of its own again, and two pages titled for one query split it.
     title: "Silica Gel Manufacturer | Factory-Direct Since 1983",
     metaDescription:
-      "Factory-direct silica gel manufacturer since 1983: packets, beads and bulk desiccant with ISO 9001:2015 quality control, SDS and COA, shipped from Karachi.",
+      "Silica gel sachet and container strip manufacturer in Karachi since 1983, filling sourced beads on our own line. ISO 9001:2015, SDS, COA, bulk supply.",
     kicker: "Silica gel manufacturer",
     h1: "Silica gel manufacturer since 1983.",
     lead:
-      "Buy direct from the producer: in-house manufacturing of silica gel packets, beads, and bulk desiccant with ISO 9001:2015 quality control, full export documentation, and FOB/CIF/EXW dispatch from Karachi to worldwide destinations.",
+      "Buy direct from the plant that packs it. Silica gel sachets, bulk packs and container strips are filled and sealed on our own line in Karachi from sourced beads, under ISO 9001:2015, and shipped FOB Karachi with export documents.",
     searchIntent:
       "For importers and procurement teams comparing factory-direct silica gel production, export documents, formats, MOQ, and repeat supply.",
     primaryCta: "Request Manufacturer Quote",
-    proofPoints: ["Manufacturer since 1983", "In-house production & QC", "ISO 9001:2015 certified", "FOB / CIF / EXW export"],
+    proofPoints: ["Manufacturer since 1983", "In-house production & QC", "ISO 9001:2015 certified", "FOB Karachi export"],
     image: "/products/product-range-export-showcase.webp",
     imageAlt: "Silica gel manufacturer product range with sachets and export packaging",
     imageCaption: "A manufacturer RFQ should identify format, quantity, destination, documentation, and repeat-volume needs.",
@@ -761,7 +789,7 @@ const highIntentSeoLandingPages = {
         {
           label: "Delivery",
           title: "Can the quote match the destination and Incoterm?",
-          text: "A usable export quote identifies destination, FOB/CIF/EXW/DAP preference, dispatch timing, packing, and required customs or shipment documents.",
+          text: "A usable export quote identifies destination, FOB Karachi handover, dispatch timing, packing, and required customs or shipment documents.",
         },
       ],
     },
@@ -1092,7 +1120,7 @@ const highIntentSeoLandingPages = {
     primaryCta: "Plan Container Quote",
     secondaryCta: "Container Rain Guide",
     secondaryHref: "/blog/container-rain-prevention",
-    proofPoints: ["20ft / 40ft planning", "Cargo strips", "Route humidity", "FOB / CIF support"],
+    proofPoints: ["20ft / 40ft planning", "Cargo strips", "Route humidity", "FOB Karachi export"],
     image: "/products/premium-cargo-strips.webp",
     imageAlt: "Container desiccant strips for cargo moisture control",
     imageCaption: "Container desiccant RFQs should include route, cargo type, transit days, and planned container size.",
@@ -2726,7 +2754,7 @@ const highIntentSeoLandingPages = {
         {
           label: "Commercial terms",
           title: "No minimum, quoted by pack and volume",
-          text: "There is no minimum order quantity. A trial quantity of any pack size can be supplied before a bulk commitment, and the rate improves with volume. Export pricing starts from about USD 2.00 per kilogram packed and moves with pack size, carton packing, destination, and Incoterm. Terms are EXW, FOB Karachi, CIF, or DAP.",
+          text: "There is no minimum order quantity. A trial quantity of any pack size can be supplied before a bulk commitment, and the rate improves with volume. Export pricing starts from about USD 2.00 per kilogram packed and moves with pack size, carton packing, destination, and Incoterm. Export terms are FOB Karachi.",
         },
       ],
     },
@@ -3585,7 +3613,7 @@ export const seoLandingPages = {
         "Monthly or shipment quantity",
         "Product category and packaging type",
         "Destination country, port, or city",
-        "Incoterms preference: FOB, CIF, EXW, or DAP",
+        "Your forwarder's details, for FOB Karachi handover",
         "SDS, COA, ISO, DMF-free, or private-label requirements",
       ],
     },
@@ -3813,7 +3841,7 @@ export const seoLandingPages = {
         "Required weight: kg, tons, pallet count, or monthly volume",
         "Pack size target: 25kg, 25g-100g, 250g, 500g, or custom",
         "Destination country, port, or city",
-        "Incoterms preference: FOB, CIF, EXW, DAP, or buyer pickup",
+        "FOB Karachi for export, or buyer pickup in Pakistan",
         "SDS, COA, ISO, labeling, or private-pack requirements",
       ],
     },
@@ -3894,7 +3922,7 @@ export const seoLandingPages = {
     primaryCta: "Plan Cargo Strips",
     secondaryCta: "Read Container Rain Guide",
     secondaryHref: "/blog/container-rain-prevention",
-    proofPoints: ["500g-5kg strip formats", "20ft / 40ft planning", "FOB / CIF support", "SDS / COA on request"],
+    proofPoints: ["500g-5kg strip formats", "20ft / 40ft planning", "FOB Karachi export", "SDS / COA on request"],
     fitTitle: "Where cargo desiccant strips matter most",
     fitItems: [
       {
@@ -4015,7 +4043,7 @@ export const seoLandingPages = {
       },
       {
         question: "Can Dry Gel World quote by Incoterms?",
-        answer: "Yes. FOB, CIF, EXW, and other commercial paths can be discussed once destination, quantity, and dispatch schedule are clear.",
+        answer: "Yes. International orders are quoted FOB Karachi once quantity and dispatch schedule are clear.",
       },
       {
         question: "What are container desiccant strips used for?",
@@ -4872,7 +4900,7 @@ export const seoLandingPages = {
       { question: "Can I collect from the factory instead of paying freight?", answer: "Yes. Factory pickup is available during working hours, Monday to Saturday, once the order is confirmed. For a Hyderabad buyer that is often the cheapest route." },
       { question: "Can silica gel go inside a rice or food pack?", answer: "Not on our documentation. Food-contact certification is not held, so packs belong in the carton or outer packaging. Confirm your buyer's specification before ordering if it requires food-contact material." },
       { question: "Is there a minimum order?", answer: "No. There is no minimum order quantity, and a trial quantity can be supplied before any bulk commitment." },
-      { question: "Do you quote exports leaving through Karachi Port?", answer: "Yes. Goods packed in Hyderabad and exported through Karachi Port or Port Qasim are quoted in USD on EXW, FOB Karachi, CIF, or DAP terms, with SDS, COA, and the destination document set." },
+      { question: "Do you quote exports leaving through Karachi Port?", answer: "Yes. Goods packed in Hyderabad and exported through Karachi Port or Port Qasim are quoted in USD, FOB Karachi, with SDS, COA, and the destination document set." },
       { question: "What do textile buyers in Hyderabad usually order?", answer: "0.5g to 2g sachets for polybags and 10g to 50g packs for master cartons, sized by the air volume in the pack rather than the weight of the goods." },
     ],
   },
@@ -4884,7 +4912,7 @@ export const seoLandingPages = {
     kicker: "Lahore silica gel supply",
     h1: "Silica gel supplier for Lahore packaging lines, warehouses, and exporters.",
     lead:
-      "Sachets, carton packs, and bulk beads dispatched to Lahore straight from our Karachi factory, with no trader in between. PKR prices, no minimum order, and a quote on WhatsApp once you say the size and quantity.",
+      "Sachets, carton packs, and bulk beads dispatched to Lahore straight from our Karachi factory. PKR prices, no minimum order, and a quote on WhatsApp once you say the size and quantity.",
     searchIntent: "Local buyer intent: silica gel supplier in Lahore, silica gel Lahore, desiccant supplier Lahore, silica gel price Lahore",
     primaryCta: "Get a Lahore PKR Quote",
     secondaryCta: "See published PKR rates",
@@ -5021,6 +5049,9 @@ export const seoLandingPages = {
       { label: "Silica gel supplier in Sialkot", href: "/silica-gel-supplier-sialkot" },
       { label: "Silica gel supplier in Hyderabad", href: "/silica-gel-supplier-hyderabad" },
       { label: "Silica gel supplier in Multan", href: "/silica-gel-supplier-multan" },
+      { label: "Silica gel supplier in Islamabad", href: "/silica-gel-supplier-islamabad" },
+      { label: "Silica gel supplier in Gujranwala", href: "/silica-gel-supplier-gujranwala" },
+      { label: "Silica gel supplier in Peshawar", href: "/silica-gel-supplier-peshawar" },
       { label: "Silica gel packets (all sizes)", href: "/silica-gel-packets" },
       { label: "Loose silica gel beads (25kg bags)", href: "/silica-gel-beads" },
       { label: "Activated clay desiccant", href: "/clay-desiccant-supplier" },
@@ -5050,7 +5081,7 @@ export const seoLandingPages = {
       },
       {
         question: "Can Lahore buyers get silica gel for export cartons?",
-        answer: "Yes, and it is a large part of what leaves this factory. Goods packed in Lahore and exported through Karachi Port or Port Qasim are quoted in USD on EXW, FOB Karachi, CIF, or DAP terms, with the SDS, COA, and destination documents prepared for the shipment.",
+        answer: "Yes, and it is a large part of what leaves this factory. Goods packed in Lahore and exported through Karachi Port or Port Qasim are quoted in USD, FOB Karachi, with the SDS, COA, and destination documents prepared for the shipment.",
       },
       {
         question: "Do you supply indicating silica gel in Lahore?",
@@ -5531,7 +5562,7 @@ export const seoLandingPages = {
         {
           label: "Export",
           title: "From a Karachi packing line to Karachi port",
-          text: "Many local buyers are themselves exporters who need silica gel inside cartons leaving through Karachi Port or Port Qasim. The same factory quotes EXW, FOB Karachi, CIF, and DAP terms in USD for buyers abroad, and can add a desiccant line to an existing export program with HS code 2811.22 and the document set already prepared. Container strips for the shipment itself can be quoted alongside the carton sachets.",
+          text: "Many local buyers are themselves exporters who need silica gel inside cartons leaving through Karachi Port or Port Qasim. The same factory quotes FOB Karachi in USD for buyers abroad, and can add a desiccant line to an existing export program with HS code 2811.22 and the document set already prepared. Container strips for the shipment itself can be quoted alongside the carton sachets.",
         },
       ],
     },
@@ -5602,7 +5633,7 @@ export const seoLandingPages = {
       },
       {
         question: "Can export orders be quoted from Karachi?",
-        answer: "Yes. Export buyers are quoted in USD on EXW, FOB Karachi, CIF, or DAP terms under HS code 2811.22, with SDS, COA, and the destination document set prepared before dispatch. Karachi-based exporters can add carton sachets and container strips to an existing shipment program.",
+        answer: "Yes. Export buyers are quoted in USD, FOB Karachi under HS code 2811.22, with SDS, COA, and the destination document set prepared before dispatch. Karachi-based exporters can add carton sachets and container strips to an existing shipment program.",
       },
     ],
   },
@@ -6548,7 +6579,7 @@ export const seoLandingPages = {
       },
       {
         question: "Can orange silica gel be quoted in bulk?",
-        answer: "Yes. Loose beads ship in 25kg bags, with jars or drums for smaller lots and sachets for packaging use. Quotes are issued in PKR for buyers in Pakistan and in USD on EXW, FOB Karachi, CIF, or DAP terms for export, under HS code 2811.22.",
+        answer: "Yes. Loose beads ship in 25kg bags, with jars or drums for smaller lots and sachets for packaging use. Quotes are issued in PKR for buyers in Pakistan and in USD on FOB Karachi terms for export, under HS code 2811.22.",
       },
       {
         question: "Where is orange silica gel used?",
@@ -6720,7 +6751,7 @@ export const seoLandingPages = {
       },
       {
         question: "What details are needed for moisture absorber pricing?",
-        answer: "Send the use case, product sensitivity, package or container size, storage or transit time, format, quantity, destination, Incoterms, and any documents required. Buyers in Pakistan are quoted in PKR; export buyers in USD on EXW, FOB Karachi, CIF, or DAP terms.",
+        answer: "Send the use case, product sensitivity, package or container size, storage or transit time, format, quantity, destination, Incoterms, and any documents required. Buyers in Pakistan are quoted in PKR; export buyers in USD on FOB Karachi terms.",
       },
       {
         question: "Does DryGelWorld manufacture these absorbers or trade them?",
@@ -6962,7 +6993,7 @@ export const seoLandingPages = {
     // Lead with the term that is actually winning impressions.
     title: "Shipping Container Desiccant Supplier | Sea Freight",
     metaDescription:
-      "Hanging silica gel and calcium chloride strips plus bulk floor bags for 20ft and 40ft sea freight, sized to your route and transit days. Factory-direct from Karachi, no minimum order, ISO 9001:2015, FOB or CIF.",
+      "Hanging silica gel and calcium chloride strips plus bulk floor bags for 20ft and 40ft sea freight, sized to your route and transit days. Factory-direct from Karachi, no minimum order, ISO 9001:2015, FOB Karachi.",
     kicker: "VoyaSorb container system",
     h1: "Shipping container desiccant supplier for sea freight.",
     lead:
@@ -6972,7 +7003,7 @@ export const seoLandingPages = {
     // A buyer with a live shipment needs the dosage tool, not a blog post.
     secondaryCta: "Size My Container Charge",
     secondaryHref: "/tools/container-desiccant-calculator",
-    proofPoints: ["Silica + calcium chloride formats", "20ft / 40ft planning", "Stops container rain", "FOB / CIF support"],
+    proofPoints: ["Silica + calcium chloride formats", "20ft / 40ft planning", "Stops container rain", "FOB Karachi export"],
     heroImage: {
       src: "/products/premium-cargo-strips.webp",
       alt: "Container desiccant strips and cargo moisture control for shipping containers",
@@ -7093,7 +7124,7 @@ export const seoLandingPages = {
     faqs: [
       {
         question: "What makes a good shipping container desiccant supplier?",
-        answer: "A reliable shipping container desiccant supplier ships factory-direct, sizes strip quantity to your route and container, and supports export RFQs with MOQ, lead time, Incoterms (FOB/CIF), and SDS/COA paperwork. Dry Gel World is an ISO 9001:2015, DMF-free desiccant exporter quoting cargo strips for 20ft and 40ft sea-freight shipments.",
+        answer: "A reliable shipping container desiccant supplier ships factory-direct, sizes strip quantity to your route and container, and supports export RFQs with MOQ, lead time, FOB Karachi terms, and SDS/COA paperwork. Dry Gel World is an ISO 9001:2015, DMF-free desiccant exporter quoting cargo strips for 20ft and 40ft sea-freight shipments.",
       },
       {
         question: "What is a shipping container desiccant?",
@@ -7172,7 +7203,7 @@ export const seoLandingPages = {
       { label: "Manufacturing since", value: "1983" },
       { label: "Certification", value: "ISO 9001:2015, certificate 9101225 (QMEC Group Intl), valid to 09 Dec 2028; DMF-free statement" },
       { label: "Core products", value: "Silica gel sachets 0.5g-20g, carton packs 25g-500g, loose beads, bulk desiccants, container desiccant strips (silica, clay, calcium chloride), private-label sachets" },
-      { label: "Export", value: "Worldwide; company reports shipments to 190+ countries; EXW, FOB Karachi, CIF, DAP" },
+      { label: "Export", value: "Worldwide; company reports shipments to 190+ countries; FOB Karachi" },
       { label: "Documents", value: "SDS, batch COA, ISO 9001:2015 reference, DMF-free statement, Certificate of Origin" },
     ],
     buyerGuide: {
@@ -7381,7 +7412,7 @@ export function landingPageJsonLd(page: SeoLandingPage) {
           "@type": "WebSite",
           "@id": `${absoluteUrl()}#website`,
           name: brandName,
-          alternateName: [siteName, "DryGelWorld.com", brandDomain],
+          alternateName: brandAlternateNames,
           url: absoluteUrl(),
         },
       },
@@ -7394,7 +7425,7 @@ export function landingPageJsonLd(page: SeoLandingPage) {
           "@type": "Organization",
           "@id": `${absoluteUrl()}#organization`,
           name: brandName,
-          alternateName: [siteName, "DryGelWorld.com", brandDomain],
+          alternateName: brandAlternateNames,
           url: absoluteUrl(),
         },
         areaServed: "Worldwide",

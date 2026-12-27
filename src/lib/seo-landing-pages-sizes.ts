@@ -55,7 +55,7 @@ const exportFaqs: SeoLandingPage["faqs"] = [
   {
     question: "Can you export silica gel sachets worldwide?",
     answer:
-      "Yes. DryGelWorld manufactures in Karachi, Pakistan and exports sachets to importers, distributors, and packagers on EXW, FOB Karachi, CIF, and DAP terms. Country-specific routing, customs, and document notes are on the export pages for the UAE, Saudi Arabia, USA, UK, Germany, India, Australia, and other markets.",
+      "Yes. DryGelWorld manufactures in Karachi, Pakistan and exports sachets to importers, distributors, and packagers on FOB Karachi terms. Country-specific routing, customs, and document notes are on the export pages for the UAE, Saudi Arabia, USA, UK, Germany, India, Australia, and other markets.",
   },
   {
     question: "What is the HS code for silica gel sachets?",
@@ -195,7 +195,7 @@ export const gramSizeLandingInputs = {
         "Sachet outer: breathable paper, technical fibre, or non-woven",
         "Plain sachets, or custom print (send artwork or exact text and languages)",
         "Application and pack volume so dosage can be sanity-checked",
-        "Destination country, port or city, and preferred Incoterm (EXW, FOB Karachi, CIF, DAP)",
+        "Destination country, port or city, for an FOB Karachi quote",
         "Documents needed: SDS, COA, ISO 9001:2015 reference, DMF-free statement, or buyer-specific paperwork",
       ],
     },
@@ -685,7 +685,7 @@ export const gramSizeLandingInputs = {
     buyerGuide: {
       title: "How silica gel is priced per kg",
       intro:
-        "Per-kg pricing for loose silica gel is simpler than sachet pricing: there is no paper, no filling, and no print. The price moves with bead grade, bead size, bag size, order volume, and whether the buyer is in Pakistan (PKR, ex-factory or delivered) or abroad (USD, FOB Karachi, CIF, or DAP).",
+        "Per-kg pricing for loose silica gel is simpler than sachet pricing: there is no paper, no filling, and no print. The price moves with bead grade, bead size, bag size, order volume, and whether the buyer is in Pakistan (PKR, ex-factory or delivered) or abroad (USD, FOB Karachi).",
       sections: [
         {
           label: "Indicative reference",
@@ -818,7 +818,7 @@ export const gramSizeLandingInputs = {
       {
         question: "Does DryGelWorld export silica gel by the kg?",
         answer:
-          "Yes. 25 kg bags, drums, and jumbo bags ship from Karachi on EXW, FOB Karachi, CIF, or DAP terms in USD, with SDS, COA, ISO 9001:2015 reference, and Certificate of Origin. Country pages cover ports, customs codes, and lead times.",
+          "Yes. 25 kg bags, drums, and jumbo bags ship from Karachi on FOB Karachi terms in USD, with SDS, COA, ISO 9001:2015 reference, and Certificate of Origin. Country pages cover ports, customs codes, and lead times.",
       },
       {
         question: "How many times can bulk silica gel be reused?",

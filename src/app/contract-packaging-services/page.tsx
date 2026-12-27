@@ -1,11 +1,14 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { FaqBlock } from "@/components/faq-block";
-import { MachineShowcase } from "@/components/machine-showcase";
-import { PackagingPlanner } from "@/components/packaging-planner";
 import { absoluteUrl, breadcrumbJsonLd, siteName } from "@/lib/seo";
 import { whatsappNumber } from "@/lib/product-data";
-import styles from "./page.module.css";
+import { MachineShowcase } from "@/components/machine-showcase";
+import { PackagingPlanner } from "@/components/packaging-planner";
+import base from "@/components/catalog/base.module.css";
+import kit from "@/components/site/kit.module.css";
+import { heroStyles, PageHero } from "@/components/site/page-hero";
+import { FaqLd, Questions } from "@/components/site/questions";
+import { DetailRow, DetailRows } from "@/components/catalog/detail-rows";
+import { Beside, Cards, LinkPills, PageShell, Points, Section } from "@/components/site/sections";
 
 // HONESTY RULES for this page: ISO 9001:2015 and DMF-free are the only
 // credentials that may be claimed. No food-safety certifications (FSSC 22000,
@@ -131,24 +134,23 @@ export default function ContractPackagingPage() {
   };
 
   return (
-    <main className={styles.page}>
+    <PageShell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      <header className={styles.hero}>
-        <p className={styles.kicker}>Export-Grade Contract Packing · Since 1983</p>
-        <h1>Contract packaging &amp; sachet filling services in Pakistan.</h1>
-        <p className={styles.lead}>
-          The machinery that fills millions of our own desiccant sachets is now available for your
-          product. Automatic flow-wrap (pillow pack) and sachet lines in Karachi, co-packing and
-          toll packing with precision weights, airtight sealing, and printed or plain film, run
-          under ISO 9001:2015 by a manufacturer exporting since 1983.
-        </p>
-        <div className={styles.heroActions}>
-          <a href="#packaging-quote" className={styles.primaryCta}>
+      <PageHero
+        scene="packing"
+        crumbs={[
+          { name: "Home", href: "/" },
+          { name: "Contract Packaging Services", href: "/contract-packaging-services" },
+        ]}
+        title={<>Contract packaging &amp; sachet filling services in Pakistan.</>}
+        lead="The machinery that fills millions of our own desiccant sachets is now available for your product: automatic flow-wrap (pillow pack) and sachet lines in Karachi, run under ISO 9001:2015 by a manufacturer exporting since 1983."
+      >
+        <div className={heroStyles.actions}>
+          <a href="#packaging-quote" className={`${base.button} ${base.primary}`}>
             Request Packaging Quote
           </a>
           <a
@@ -157,48 +159,53 @@ export default function ContractPackagingPage() {
             )}`}
             target="_blank"
             rel="noopener noreferrer"
-            className={styles.ghostCta}
+            className={`${base.button} ${base.ghost}`}
           >
             WhatsApp the packing desk
           </a>
         </div>
-        <div className={styles.proofRow}>
-          <span className={styles.proofChip}>ISO 9001:2015 · Cert #9101225</span>
-          <span className={styles.proofChip}>Manufacturer since 1983</span>
-          <span className={styles.proofChip}>Karachi port, export ready</span>
-        </div>
-      </header>
+      </PageHero>
 
-      <section aria-label="Packaging services">
-        <div className={styles.sectionHead}>
-          <h2>What we pack</h2>
-          <p>
-            Group your requirement by problem, not machine: retail-ready flow wraps, filled sachets,
-            branded OEM packs, or bulk stock converted into sellable units.
-          </p>
-        </div>
-        <div className={styles.serviceGrid}>
-          {services.map((s) => (
-            <article className={styles.serviceCard} key={s.title}>
-              <strong>{s.title}</strong>
-              <p>{s.text}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <Section
+        title="What we pack"
+        intro="Group your requirement by problem, not machine: retail-ready flow wraps, filled sachets, branded OEM packs, or bulk stock converted into sellable units."
+      >
+        <Cards points={services} />
+      </Section>
 
-      <section className={styles.facility} aria-label="Our packaging facility">
-        <h2>Our packaging facility</h2>
-        <p>
-          Our Karachi facility runs modern automatic packaging machinery, a horizontal flow-wrap
-          (pillow-pack) line alongside the sachet lines that fill our own desiccant production,
-          for accurate weights, airtight sealing, and consistent presentation, operated under the
-          same ISO 9001:2015 quality system as our manufacturing.
-        </p>
-        <ul className={styles.facilityList}>
+      <Section tone="white" title="Two ways to work with us">
+        <Points
+          wide
+          points={[
+            {
+              title: "Toll packing, you supply the product",
+              text: "Ship us your bulk product (and film if you have it); we run the machines and return sealed, finished packs. Your formula, brand, and IP stay entirely yours, an NDA is available before you share specs.",
+            },
+            {
+              title: "Turnkey, we arrange the packaging",
+              text: "We source the film, custom printed or plain, pack your product, and hand over retail- or export-ready cartons. One supplier, one quotation, one point of responsibility.",
+            },
+          ]}
+        />
+      </Section>
+
+      <Beside
+        title="Not sure it fits?"
+        text="Send the product and pack size. We say so plainly if our line is the wrong one."
+        primary={{ href: "#packaging-quote", label: "Request a quote" }}
+        secondary={{ href: "/contact", label: "Contact the desk" }}
+      >
+        <DetailRows>
+          <DetailRow title="Our packaging facility" answer="Flow-wrap and sachet lines, with the sizes and films they take">
+            <p>
+              Our Karachi facility runs modern automatic packaging machinery, a horizontal flow-wrap (pillow-pack) line
+              alongside the sachet lines that fill our own desiccant production, for accurate weights, airtight sealing,
+              and consistent presentation, operated under the same ISO 9001:2015 quality system as our manufacturing.
+            </p>
+            <ul className={kit.bullets}>
           <li>
-            <strong>Flow-wrap line capability:</strong> pack (cut) length 60–200&nbsp;mm, pack width
-            25–100&nbsp;mm, product height up to ~45&nbsp;mm, single items or grouped multipacks
+            <strong>Flow-wrap line capability:</strong> pack (cut) length 60-200&nbsp;mm, pack width
+            25-100&nbsp;mm, product height up to ~45&nbsp;mm, single items or grouped multipacks
           </li>
           <li>
             <strong>Films handled:</strong> heat-sealable laminates, OPP/CPP, BOPP (incl. pearlized),
@@ -208,26 +215,58 @@ export default function ContractPackagingPage() {
           <li>Trial/sample runs before volume commitment</li>
           <li>In-house export documentation from Karachi port</li>
         </ul>
-        <p className={styles.honesty}>
-          Exact throughput and tolerance figures are quoted per product after a trial run, not
-          claimed generically. Real photos and footage from our own floor are shown below.
-        </p>
-      </section>
+            <p>
+              Exact throughput and tolerance figures are quoted per product after a trial run, not claimed generically.
+            </p>
+          </DetailRow>
+          <DetailRow title="How it works" answer="Spec, trial, production, dispatch">
+            <div className={kit.blocks}>
+              <div>
+                <h3>Send your spec</h3>
+                <p>Product, pack weight, monthly volume, printed or plain, via the form or WhatsApp.</p>
+              </div>
+              <div>
+                <h3>Sample / trial run</h3>
+                <p>We confirm feasibility on the actual line and send you the trial pack for approval.</p>
+              </div>
+              <div>
+                <h3>Production</h3>
+                <p>Approved spec goes into scheduled production under ISO 9001:2015 controls.</p>
+              </div>
+              <div>
+                <h3>Dispatch or export</h3>
+                <p>Local delivery, or full export handling with documents from Karachi port.</p>
+              </div>
+            </div>
+          </DetailRow>
+          <DetailRow title={"What we don't pack"} answer="Food, medicine, cosmetics, liquids and gels">
+            <p>
+              Not packed: food and beverage, pharmaceuticals, nutraceuticals, and
+          skin-contact cosmetics, those require food-safety and GMP certifications (FSSC 22000,
+          HACCP, FDA registration) that we do not currently hold. We also don&apos;t fill liquids,
+          pastes, or gels, that is a different machine class, and we&apos;ll tell you so instead of
+          quoting badly. Our quality system is ISO 9001:2015, and we say so plainly rather than
+          imply otherwise. Solid items for flow wrap, industrial powders and granules for sachets,
+          hardware kits, and non-food consumer goods are exactly our lane.
+            </p>
+          </DetailRow>
+        </DetailRows>
+      </Beside>
 
       <MachineShowcase
         heading="Modern automatic packaging machinery"
-        intro="Our horizontal flow-wrap line and sachet machines, on our own floor in Karachi, for accurate weights, airtight sealing, and consistent presentation under ISO 9001:2015."
+        intro="Horizontal flow wrapping and sachet filling for accurate weights, airtight sealing, and consistent presentation under ISO 9001:2015."
         video="/videos/packaging-line.mp4"
         feature={{
-          src: "/images/packaging/new-packaging-machine-wide-shot.webp",
-          alt: "DryGelWorld automatic flow-wrap packaging machine, wide shot",
-          caption: "Horizontal flow-wrap (pillow pack) line",
+          src: "/images/packaging/contract-packaging-line.webp",
+          alt: "Contract packaging flow-wrap line with infeed conveyor",
+          caption: "Flow-wrap line with infeed conveyor",
         }}
         gallery={[
           {
-            src: "/images/packaging/contract-packaging-line.webp",
-            alt: "Contract packaging flow-wrap line with infeed conveyor",
-            caption: "Flow-wrap line with infeed conveyor",
+            src: "/images/packaging/new-packaging-machine-wide-shot.webp",
+            alt: "Automatic flow-wrap packaging machine, wide shot",
+            caption: "Horizontal flow-wrap (pillow pack) line",
           },
           {
             src: "/images/packaging/soap-packing-machine-hero.webp",
@@ -242,87 +281,30 @@ export default function ContractPackagingPage() {
         ]}
         stats={[
           { label: "Line format", value: "Horizontal flow wrap" },
-          { label: "Pack length", value: "60–200 mm" },
+          { label: "Pack length", value: "60-200 mm" },
           { label: "Films", value: "OPP / BOPP / metalized" },
           { label: "Quality system", value: "ISO 9001:2015" },
         ]}
       />
 
-      <section aria-label="Ways to work with us">
-        <div className={styles.sectionHead}>
-          <h2>Two ways to work with us</h2>
-        </div>
-        <div className={styles.serviceGrid}>
-          <article className={styles.serviceCard}>
-            <strong>Toll packing, you supply the product</strong>
-            <p>
-              Ship us your bulk product (and film if you have it); we run the machines and return
-              sealed, finished packs. Your formula, brand, and IP stay entirely yours, an NDA is
-              available before you share specs.
-            </p>
-          </article>
-          <article className={styles.serviceCard}>
-            <strong>Turnkey, we arrange the packaging</strong>
-            <p>
-              We source the film, custom printed or plain, pack your product, and hand over
-              retail- or export-ready cartons. One supplier, one quotation, one point of
-              responsibility.
-            </p>
-          </article>
-        </div>
-        <p className={styles.honesty} style={{ marginTop: 18 }}>
-          What we don&apos;t pack: food and beverage, pharmaceuticals, nutraceuticals, and
-          skin-contact cosmetics, those require food-safety and GMP certifications (FSSC 22000,
-          HACCP, FDA registration) that we do not currently hold. We also don&apos;t fill liquids,
-          pastes, or gels, that is a different machine class, and we&apos;ll tell you so instead of
-          quoting badly. Our quality system is ISO 9001:2015, and we say so plainly rather than
-          imply otherwise. Solid items for flow wrap, industrial powders and granules for sachets,
-          hardware kits, and non-food consumer goods are exactly our lane.
-        </p>
-      </section>
+      <Section tone="tint" title="Plan your run, then send it">
+        <PackagingPlanner />
+      </Section>
 
-      <PackagingPlanner />
+      <Questions title="Contract packaging FAQs" faqs={faqs} />
+      <FaqLd faqs={faqs} />
 
-      <section aria-label="How it works">
-        <div className={styles.sectionHead}>
-          <h2>How it works</h2>
-        </div>
-        <div className={styles.steps}>
-          <div className={styles.step}>
-            <strong>Send your spec</strong>
-            <p>Product, pack weight, monthly volume, printed or plain, via the form or WhatsApp.</p>
-          </div>
-          <div className={styles.step}>
-            <strong>Sample / trial run</strong>
-            <p>We confirm feasibility on the actual line and send you the trial pack for approval.</p>
-          </div>
-          <div className={styles.step}>
-            <strong>Production</strong>
-            <p>Approved spec goes into scheduled production under ISO 9001:2015 controls.</p>
-          </div>
-          <div className={styles.step}>
-            <strong>Dispatch or export</strong>
-            <p>Local delivery, or full export handling with documents from Karachi port.</p>
-          </div>
-        </div>
-      </section>
-
-      <FaqBlock
-        title="Contract packaging FAQs"
-        faqs={faqs}
-      />
-
-      <section className={styles.sectionHead} aria-label="Related services">
-        <p>
-          Packing soap bars? See the dedicated{" "}
-          <Link href="/soap-packing-services">soap packing &amp; flow-wrapping service</Link>, or
-          the full <Link href="/flow-wrap-packing-services">flow wrap &amp; pillow-pack co-packing</Link>{" "}
-          spec page. Or
-          for our own products: <Link href="/private-label">private-label desiccant packets</Link>,{" "}
-          <Link href="/products">the product range</Link>, and{" "}
-          <Link href="/bulk-silica-gel-desiccant">bulk supply</Link>.
-        </p>
-      </section>
-    </main>
+      <Section title="Related services">
+        <LinkPills
+          items={[
+            { href: "/soap-packing-services", label: "Soap packing and flow-wrapping service" },
+            { href: "/flow-wrap-packing-services", label: "Flow wrap and pillow-pack co-packing" },
+            { href: "/private-label", label: "Private-label desiccant packets" },
+            { href: "/products", label: "The product range" },
+            { href: "/bulk-silica-gel-desiccant", label: "Bulk supply" },
+          ]}
+        />
+      </Section>
+    </PageShell>
   );
 }

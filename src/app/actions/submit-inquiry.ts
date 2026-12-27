@@ -130,15 +130,22 @@ async function quarantineHoneypotHit(input: InquiryFormInput, ip: string, userAg
 async function sendEmail(to: string[], subject: string, text: string, replyTo?: string) {
   const apiKey = process.env.RESEND_API_KEY?.trim();
   const from = process.env.RFQ_FROM?.trim();
-  if (!apiKey || !from) return false;
+  if (!apiKey || !from) {
+    // Names only, never values.
+    console.error(`[RFQ] email not set up: ${[!apiKey && "RESEND_API_KEY", !from && "RFQ_FROM"].filter(Boolean).join(", ")} empty`);
+    return false;
+  }
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from, to, subject, text, reply_to: replyTo }),
+      signal: AbortSignal.timeout(10_000),
     });
+    if (!res.ok) console.error(`[RFQ] email refused, status ${res.status}`);
     return res.ok;
-  } catch {
+  } catch (err) {
+    console.error(`[RFQ] email failed: ${err instanceof Error ? err.name : "unknown"}`);
     return false;
   }
 }

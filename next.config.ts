@@ -59,6 +59,12 @@ const SECURITY_HEADERS = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    // Most visits are one first visit from search. As separate files the styles
+    // shared a slow phone connection with the scripts and held the first paint
+    // back past 4 seconds; inside the page they arrive with it.
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
     // Cap the largest generated width at 1920: the default ladder goes to
@@ -82,6 +88,9 @@ const nextConfig: NextConfig = {
   },
   turbopack: {
     root: path.join(__dirname),
+    // See src/lib/undici-fetch.ts: lead storage could not reach its server from
+    // Cloudflare Workers without this.
+    resolveAlias: { undici: "./src/lib/undici-fetch.ts" },
   },
   async redirects() {
     return [

@@ -1,108 +1,125 @@
 /*
- * Site footer - dark "Precision Dry" bookend (2026 redesign).
- * Near-black cobalt field, light type. Link area is plain text columns
- * (SaaS-footer style): no pills, no chip borders, no group boxes.
+ * Site footer: the last scene of every page. A sachet tips over and its beads
+ * heap up on the line above the emails: white silica gel on the dark blue.
+ * No boxes: contacts and links are plain text on the field.
  */
 
 .footer {
+  --edge: max(clamp(20px, 4vw, 48px), calc((100% - 1344px) / 2));
   position: relative;
   overflow: hidden;
-  width: min(1400px, calc(100% - 64px));
-  margin: 0 auto 34px;
-  padding: clamp(36px, 5vw, 64px) clamp(24px, 4vw, 52px);
-  border: 1px solid var(--ds-hairline-dark);
-  border-radius: 24px;
-  background:
-    radial-gradient(90% 60% at 88% 0%, rgba(45, 91, 255, 0.26), transparent 60%),
-    radial-gradient(70% 50% at 8% 100%, rgba(34, 211, 238, 0.1), transparent 60%),
-    var(--ds-bg-deep);
-  box-shadow: 0 50px 120px -60px rgba(6, 10, 24, 0.9);
+  padding: clamp(72px, 8vw, 128px) var(--edge) 30px;
+  background: var(--ds-bg-deep);
   color: var(--ds-text-on-dark);
   isolation: isolate;
 }
 
-/* Fine engineered grid, fading in from the top edge. */
-.footer::before {
-  content: "";
+/* The scene is drawn live: see footer-pour.tsx. */
+.scene {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-image:
-    linear-gradient(rgba(120, 150, 255, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(120, 150, 255, 0.06) 1px, transparent 1px);
-  background-size: 52px 52px;
-  mask-image: radial-gradient(120% 80% at 80% 0%, #000 20%, transparent 72%);
-  -webkit-mask-image: radial-gradient(120% 80% at 80% 0%, #000 20%, transparent 72%);
-  pointer-events: none;
+  background:
+    radial-gradient(58% 520px at 74% 460px, rgba(45, 91, 255, 0.42), transparent),
+    radial-gradient(64% 620px at 92% 0, rgba(45, 91, 255, 0.4), transparent 76%),
+    linear-gradient(#0a1440, #080d26 640px, var(--ds-bg-deep) 1000px);
+}
+
+.beads {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: clamp(640px, 46vw, 900px);
+}
+
+/* Hung upside down past the top edge; its printed end is the mouth. */
+.sachet {
+  position: absolute;
+  top: -150px;
+  left: 71%;
+  width: clamp(170px, 12.5vw, 236px);
+  transform: rotate(196deg);
+  filter: drop-shadow(0 -18px 26px rgba(2, 4, 12, 0.65));
+}
+
+.sachet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sachet {
+    transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1);
+  }
+
+  .footer:not([data-pour]) .sachet {
+    transform: translateY(-78%) rotate(168deg);
+  }
+
+  .footer[data-pour="on"] .sachet img {
+    animation: shake 0.34s 0.7s ease-in-out infinite;
+  }
+
+  @keyframes shake {
+    25% {
+      transform: translate(2px, -6px) rotate(1.2deg);
+    }
+    75% {
+      transform: translate(-2px, 5px) rotate(-1.2deg);
+    }
+  }
 }
 
 .top {
   display: grid;
-  grid-template-columns: minmax(320px, 1.05fr) minmax(340px, 0.95fr);
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
+  justify-items: start;
+  gap: 18px;
 }
 
-.brandBlock {
-  display: grid;
-  gap: 16px;
-}
-
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  width: fit-content;
-  padding: 7px 13px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.06);
-  color: rgba(233, 238, 247, 0.9);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.brandBlock h2 {
-  max-width: 16ch;
+.top h2 {
+  max-width: 13ch;
   color: #ffffff;
   font-family: var(--font-display), var(--font-body);
-  font-weight: 600;
-  font-size: clamp(1.9rem, 1.2rem + 3vw, 3.4rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: clamp(2.1rem, 1.2rem + 3.4vw, 4.4rem);
+  letter-spacing: -0.035em;
+  word-spacing: 0.04em;
+  line-height: 1.04;
 }
 
-.brandBlock p {
-  max-width: 48ch;
-  color: rgba(233, 238, 247, 0.66);
-  line-height: 1.7;
+.top p {
+  margin-top: 6px;
+  max-width: 44ch;
+  color: rgba(238, 242, 250, 0.86);
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+  line-height: 1.6;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 10px;
 }
 
 .primary,
-.secondary,
-.whatsapp {
+.whatsapp,
+.textLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 46px;
-  border-radius: var(--ds-cta-radius);
-  padding: 0 20px;
+  gap: 8px;
+  min-height: 52px;
+  border-radius: 999px;
+  padding: 0 26px;
   font-family: var(--font-display), var(--font-body);
-  font-size: 0.9rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-size: 1rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
   transition: transform var(--ds-dur-base) var(--ds-ease-out),
-    box-shadow var(--ds-dur-base) var(--ds-ease-out),
     background var(--ds-dur-base) var(--ds-ease-out),
     border-color var(--ds-dur-base) var(--ds-ease-out);
 }
@@ -110,265 +127,191 @@
 .primary {
   background: var(--ds-grad-cta);
   color: #ffffff;
-  box-shadow: var(--ds-shadow-cta), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-}
-
-.secondary {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  color: #ffffff;
 }
 
 .whatsapp {
-  border: 1px solid rgba(37, 211, 102, 0.32);
-  background: rgba(37, 211, 102, 0.12);
-  color: #7ff0a8;
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  background: rgba(6, 7, 13, 0.28);
+  color: #ffffff;
+}
+
+.textLink {
+  padding-inline: 16px;
+  color: #ffffff;
+}
+
+.textLink svg {
+  transition: transform var(--ds-dur-base) var(--ds-ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 22px 46px -18px rgba(255, 107, 61, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  }
-  .secondary:hover {
-    transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(255, 255, 255, 0.32);
-  }
+  .primary:hover,
   .whatsapp:hover {
     transform: translateY(-2px);
-    background: rgba(37, 211, 102, 0.2);
-    border-color: rgba(37, 211, 102, 0.5);
+  }
+
+  .whatsapp:hover {
+    border-color: #ffffff;
+    background: rgba(6, 7, 13, 0.5);
+  }
+
+  .textLink:hover svg {
+    transform: translateX(4px);
   }
 }
 
 .primary:active,
-.secondary:active,
 .whatsapp:active {
-  transform: translateY(0) scale(0.98);
-  transition-duration: var(--ds-dur-quick);
+  transform: scale(0.98);
 }
 
-.emailDesk {
+.footer a:focus-visible {
+  outline: 2px solid #9db7ff;
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.footer .primary:focus-visible,
+.footer .whatsapp:focus-visible,
+.footer .textLink:focus-visible {
+  border-radius: 999px;
+}
+
+/* ---- Emails: one line, no boxes ---- */
+
+.emails {
   display: grid;
-  gap: 10px;
-  padding: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  grid-template-columns: minmax(0, 1fr) repeat(4, auto);
+  align-items: end;
+  gap: 24px clamp(28px, 2.8vw, 52px);
+  margin-top: clamp(96px, 11vw, 200px);
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-.emailDeskLabel {
-  color: var(--ds-brand-bright);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.mainEmailRoute {
+.mainEmail,
+.email {
   display: grid;
-  gap: 5px;
-  padding: 15px;
-  border: 1px solid rgba(91, 134, 255, 0.28);
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(45, 91, 255, 0.16) 0%, rgba(18, 22, 34, 0.4) 100%);
-  text-decoration: none;
-  transition: transform var(--ds-dur-base) var(--ds-ease-out),
-    box-shadow var(--ds-dur-base) var(--ds-ease-out),
-    border-color var(--ds-dur-base) var(--ds-ease-out);
-}
-
-.mainEmailRoute span {
-  color: var(--ds-brand-bright);
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  font-weight: 600;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.mainEmailRoute strong {
+  gap: 6px;
+  min-width: 0;
   color: #ffffff;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.2;
-  word-break: break-word;
+  text-decoration: none;
 }
 
-.mainEmailRoute small {
-  color: rgba(233, 238, 247, 0.6);
-  font-size: 0.78rem;
+.mainEmail span,
+.email span {
+  color: rgba(233, 238, 247, 0.7);
+  font-size: 0.9rem;
   font-weight: 500;
-  line-height: 1.45;
 }
 
-.emailDirectory {
+.mainEmail strong {
+  font-family: var(--font-display), var(--font-body);
+  font-size: clamp(1.15rem, 0.9rem + 0.4vw, 1.36rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.email strong {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mainEmail strong,
+.email strong {
+  width: fit-content;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size 0.35s var(--ds-ease-out);
+}
+
+.mainEmail:hover strong,
+.email:hover strong {
+  background-size: 100% 1.5px;
+}
+
+/* ---- Link folders: closed rows that open into plain columns ---- */
+
+.folders {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.emailRoute {
-  display: grid;
-  gap: 4px;
-  min-width: 0;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.03);
-  text-decoration: none;
-  transition:
-    border-color var(--ds-dur-base) var(--ds-ease-out),
-    background-color var(--ds-dur-base) var(--ds-ease-out),
-    transform var(--ds-dur-base) var(--ds-ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .emailRoute:hover {
-    border-color: rgba(91, 134, 255, 0.4);
-    background: rgba(45, 91, 255, 0.1);
-    transform: translateY(-2px);
-  }
-  .mainEmailRoute:hover {
-    transform: translateY(-2px);
-    border-color: rgba(91, 134, 255, 0.5);
-    box-shadow: 0 22px 44px -24px rgba(45, 91, 255, 0.6);
-  }
-}
-
-.emailRoute span {
-  color: rgba(233, 238, 247, 0.56);
-  font-family: var(--font-mono);
-  font-size: 0.63rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.emailRoute strong {
-  min-width: 0;
-  color: #eaf0ff;
-  /* Slightly smaller + tighter so full addresses fit their column instead of
-   * breaking mid-word ("…world.co m"). */
-  font-size: 0.76rem;
-  letter-spacing: -0.01em;
-  font-weight: 600;
-  line-height: 1.25;
-  word-break: break-word;
-}
-
-.emailRoute small {
-  color: rgba(233, 238, 247, 0.52);
-  font-size: 0.74rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-/* ---- Link columns: plain text, SaaS-footer style ---- */
-
-/* Eight groups in four columns: two full rows, no half-empty row.
- *
- * This used to be six columns holding seven groups, so "Company" dropped onto
- * a row of its own and left five empty cells - a hole the width of the footer
- * sitting above the supplier strip. Any column count that leaves a remainder of
- * one does that (7 in 6, 7 in 3, 7 in 2), so the fix is a group count and a
- * column count that divide: 8 in 4, 8 in 2, 8 in 1.
- *
- * The groups are also ordered tallest-first, so the long lists (Products,
- * Resources, Industries, Export Markets) fill row one and the short ones
- * (Desiccant Range, Supply in Pakistan, Manufacturing, Company) sit together in
- * row two. The bottom edge of the grid then reads level instead of stepping
- * down under one short column. */
-.linkGrid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
   align-items: start;
-  gap: 36px 30px;
+  gap: 0 40px;
   margin-top: clamp(36px, 5vw, 56px);
 }
 
-.column h3 {
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(122, 156, 255, 0.16);
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+.folder {
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
-/* ---- Supplier versus strip: a full-width band under the link grid.
- * "DryGelWorld vs Name" needs a horizontal line, not a 150px column - the
- * brand sits quiet, the blue mono "vs" (same glyph the compare pages carry)
- * marks the bout, and each matchup wraps as one whole unit. ---- */
-
-.vsStrip {
-  margin-top: clamp(30px, 4vw, 44px);
-  padding-top: 22px;
-  border-top: 1px solid rgba(122, 156, 255, 0.14);
-}
-
-.vsStripHead {
-  margin: 0 0 14px;
-  color: #ffffff;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.vsList {
+.folder summary {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 28px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.vsList a {
-  display: inline-block;
-  white-space: nowrap;
-  color: rgba(233, 238, 247, 0.6);
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.6;
-  text-decoration: none;
-}
-
-.vsList a:hover {
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 60px;
   color: #ffffff;
-}
-
-.vsList a.viewAll {
-  color: var(--ds-accent);
+  font-size: 1rem;
   font-weight: 600;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
 }
 
-.vsList a.viewAll:hover {
-  color: #ff8a63;
+.folder summary::-webkit-details-marker {
+  display: none;
 }
 
-.brandMark {
-  margin-right: 7px;
-  color: rgba(233, 238, 247, 0.42);
-  font-weight: 600;
+.folder summary:hover {
+  color: #b9caff;
 }
 
-.vsMark {
-  margin-right: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
+.folder summary:focus-visible {
+  outline: 2px solid var(--ds-brand-bright);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.folder summary svg {
+  flex: none;
+  transition: transform var(--ds-dur-base) var(--ds-ease-out);
+}
+
+.folder[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.groups {
+  columns: 2;
+  column-gap: 32px;
+  padding: 10px 0 14px;
+}
+
+.column {
+  break-inside: avoid;
+  padding-bottom: 28px;
+}
+
+.column h3 {
+  margin-bottom: 6px;
+  color: #ffffff;
+  font-size: 0.95rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(122, 156, 255, 0.85);
+  letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folder[open] .groups {
+    animation: unfold 0.35s var(--ds-ease-out);
+  }
+
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
 }
 
 .linkList {
@@ -380,8 +323,8 @@
 
 .linkList a {
   display: inline-block;
-  color: rgba(233, 238, 247, 0.6);
-  font-size: 0.84rem;
+  color: rgba(233, 238, 247, 0.74);
+  font-size: 0.92rem;
   font-weight: 500;
   line-height: 1.5;
   padding: 5px 0;
@@ -404,37 +347,44 @@
   color: #ff8a63;
 }
 
-/* ---- Trust badges ---- */
+/* ---- Trust line and social links ---- */
 
 .trustRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 12px;
-  margin-top: clamp(30px, 4vw, 44px);
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 14px 22px;
+  padding-top: 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .trustBadge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 11px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.04);
-  color: rgba(233, 238, 247, 0.68);
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  gap: 9px;
+  color: rgba(233, 238, 247, 0.8);
+  font-size: 0.92rem;
+  font-weight: 500;
 }
 
 .trustBadge svg {
   flex-shrink: 0;
   color: var(--ds-brand-bright);
+}
+
+.trustBadge a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(233, 238, 247, 0.4);
+  text-underline-offset: 4px;
+}
+
+.trustBadge a:hover {
+  color: #ffffff;
+}
+
+.trustRow .social {
+  margin: 0 0 0 auto;
 }
 
 /* ---- Bottom bar ---- */
@@ -445,11 +395,9 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px 24px;
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  color: rgba(233, 238, 247, 0.5);
-  font-size: 0.78rem;
+  margin-top: 18px;
+  color: rgba(233, 238, 247, 0.62);
+  font-size: 0.82rem;
   font-weight: 500;
 }
 
@@ -488,57 +436,116 @@
 
 /* ---- Responsive ---- */
 
-@media (max-width: 1080px) {
+/* Room for the chat button, so it never sits on the phone number. */
+@media (max-width: 1700px) {
   .footer {
-    width: min(100% - 32px, 1400px);
-    padding: 32px 22px;
+    padding-bottom: 92px;
+  }
+}
+
+@media (max-width: 1439px) {
+  .trustRow .social {
+    flex-basis: 100%;
+    margin: 6px 0 0;
+  }
+}
+
+@media (max-width: 1300px) {
+  .emails {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .mainEmail {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 1180px) {
+  .sachet {
+    top: -120px;
+    left: 76%;
+  }
+}
+
+/* Stacked: the heap rests on a line above the heading. */
+@media (max-width: 1100px) {
+  .footer {
+    padding-top: 330px;
   }
 
   .top {
-    grid-template-columns: 1fr;
+    padding-top: 30px;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
+  .emails {
+    margin-top: 56px;
   }
 }
 
-/* Four columns hold until the labels would start wrapping twice; then two,
- * which still divides eight exactly (four rows), and finally one. */
 @media (max-width: 860px) {
-  .linkGrid {
+  .folders {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .emails {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px 22px;
   }
 }
 
+/* Phones: the beads on top, the words under them, then one tidy row per inbox. */
 @media (max-width: 640px) {
   .footer {
-    margin-bottom: 20px;
-    padding: 26px 16px;
-    border-radius: 18px;
+    padding-top: 262px;
+    padding-bottom: 88px;
   }
 
-  .emailDirectory {
-    grid-template-columns: 1fr;
+  .sachet {
+    top: -96px;
+    left: 56%;
+    width: 128px;
   }
 
   .actions {
-    display: grid;
-    grid-template-columns: 1fr;
+    align-self: stretch;
+    justify-self: stretch;
   }
 
   .primary,
-  .secondary,
   .whatsapp {
-    width: 100%;
+    flex: 1 1 auto;
+    padding-inline: 18px;
+  }
+
+  .textLink {
+    padding-inline: 0;
+  }
+
+  .emails {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 44px;
+  }
+
+  .mainEmail {
+    padding-bottom: 14px;
+  }
+
+  .mainEmail strong {
+    font-size: clamp(1rem, 5.1vw, 1.35rem);
+  }
+
+  .email {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    min-height: 46px;
   }
 
   .trustRow {
-    gap: 8px;
-  }
-
-  .trustBadge {
-    width: 100%;
-    justify-content: flex-start;
-    padding: 9px 10px;
-    font-size: 0.66rem;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .bottomBar {
@@ -548,40 +555,26 @@
 }
 
 @media (max-width: 460px) {
-  .linkGrid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-
-  .vsList {
-    gap: 8px 20px;
+  .groups {
+    columns: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .primary,
-  .secondary,
   .whatsapp,
-  .mainEmailRoute,
-  .emailRoute,
+  .textLink svg,
+  .mainEmail strong,
+  .email strong,
   .linkList a,
+  .folder summary svg,
   .bottomMeta a {
     transition: none !important;
   }
-  .primary:hover,
-  .secondary:hover,
-  .whatsapp:hover,
-  .mainEmailRoute:hover,
-  .emailRoute:hover {
-    transform: none !important;
-  }
-}
 
-/* Touch screens: the comparison links were 22px tall, under the 24px WCAG 2.2
-   AA target size. A few px of padding clears it without lengthening the
-   footer on desktop. */
-@media (pointer: coarse) {
-  .vsList a {
-    padding: 4px 0;
+  .primary:hover,
+  .whatsapp:hover,
+  .textLink:hover svg {
+    transform: none !important;
   }
 }

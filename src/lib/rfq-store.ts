@@ -8,6 +8,22 @@ import { createHash, randomBytes, randomInt } from "node:crypto";
 // stall for many minutes and burn the Server Action deadline before the
 // caller's email/mailto fallback runs. Bound every write with this timeout.
 const WRITE_TIMEOUT_MS = 8000;
+const READ_TIMEOUT_MS = 3000;
+
+// The Blob SDK retries a failing call ten times with growing pauses, and its
+// abort signal is only checked between tries. Without a hard limit a storage
+// outage kept a buyer on "Sending..." for over a minute, before the sales email
+// was even tried. This gives up on time whatever the SDK is doing.
+export function bounded<T>(work: Promise<T>, ms: number, what: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      console.error(`[RFQ] ${what} gave no answer in ${ms} ms`);
+      reject(new Error(`${what} timed out`));
+    }, ms);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
+}
 
 // Real calendar date (rejects 2026-02-31 / 9999-99-99 that pass a shape regex).
 export function isCalendarDate(v: string): boolean {
@@ -158,18 +174,25 @@ export async function createInquiry(
       // id collision, so look for the id first. A failed lookup must not cost
       // the lead: if list() errors, write anyway (a 1-in-10^6 duplicate id is
       // far cheaper than a lost buyer).
-      const taken = await findRecord(id).catch(() => null);
+      const taken = await bounded(findRecord(id), READ_TIMEOUT_MS, "lead id lookup").catch(() => null);
       if (taken) continue;
-      await put(recordPath(id), JSON.stringify({ ...data, id }), {
-        access: "public",
-        addRandomSuffix: false,
-        allowOverwrite: false, // never overwrite a lead
-        contentType: "application/json",
-        abortSignal: AbortSignal.timeout(WRITE_TIMEOUT_MS),
-      });
+      await bounded(
+        put(recordPath(id), JSON.stringify({ ...data, id }), {
+          access: "public",
+          addRandomSuffix: false,
+          allowOverwrite: false, // never overwrite a lead
+          contentType: "application/json",
+          abortSignal: AbortSignal.timeout(WRITE_TIMEOUT_MS),
+        }),
+        WRITE_TIMEOUT_MS,
+        "lead save",
+      );
       return { id, stored: true };
     } catch (err) {
-      if (!(err instanceof BlobPreconditionFailedError)) break; // not a collision → stop
+      if (!(err instanceof BlobPreconditionFailedError)) {
+        console.error(`[RFQ] lead save failed: ${err instanceof Error ? err.name + " " + err.message.slice(0, 160) : "unknown"}`);
+        break; // not a collision → stop
+      }
     }
   }
   return { id, stored: false };
@@ -312,6 +335,10 @@ export async function deleteInquiry(id: string): Promise<boolean> {
 // fails open, so it slows abuse rather than guaranteeing a ceiling.
 export async function rateLimitOk(ip: string, limit = 5, scope = "rfq"): Promise<boolean> {
   if (!hasBlob()) return true;
+  return bounded(countHit(ip, limit, scope), READ_TIMEOUT_MS, "rate limit").catch(() => true);
+}
+
+async function countHit(ip: string, limit: number, scope: string): Promise<boolean> {
   try {
     const hour = new Date().toISOString().slice(0, 13);
     const key = createHash("sha256").update(`${scope}|${ip}|${hour}`).digest("hex").slice(0, 16);
