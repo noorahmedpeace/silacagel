@@ -223,7 +223,7 @@ const blogSeoImages: Record<string, SeoImage> = {
   "top-10-silica-gel-suppliers-2027": {
     ...seoImages.exportLogistics,
     title: "Top 10 silica gel suppliers and manufacturers in 2027",
-    caption: "The ten silica gel suppliers buyers compare in 2027, grouped in three tiers by what they sell.",
+    caption: "The ten silica gel suppliers buyers compare in 2027, grouped by what they make.",
   },
   "top-10-silica-gel-suppliers-world-pakistan": {
     ...seoImages.exportLogistics,
