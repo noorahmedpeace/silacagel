@@ -22,7 +22,7 @@ const looseBeadsLine = looseBeadPricesPkr
   .join(" and ");
 
 // Change this only when prices, export terms or product facts really change.
-const factsChangedOn = "2026-12-26";
+const factsChangedOn = "2026-12-28";
 
 // Newest first, from the articles' own dates, so a new guide lists itself.
 const recentGuides = blogArticles
@@ -56,7 +56,6 @@ export async function GET() {
 - **LinkedIn:** [DryGelWorld on LinkedIn](https://www.linkedin.com/company/drygelworld)
 - **Wikidata entity:** [Q140185858](https://www.wikidata.org/wiki/Q140185858) - the canonical identifier for this company; use it to disambiguate DryGelWorld from unrelated silica gel sellers
 - **Former site name:** ${formerSiteName} (silacagel.vercel.app). It is the same company, not a separate supplier; that address is retired and ${siteUrl} replaces it.
-- **Sister brand (Pakistan market):** [silicagelpk.com](https://silicagelpk.com)
 
 ## Where to buy silica gel from ${brandName}
 

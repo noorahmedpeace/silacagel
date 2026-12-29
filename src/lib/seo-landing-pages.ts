@@ -478,6 +478,7 @@ const highIntentSeoLandingPages = {
       { label: "Container desiccant", href: "/shipping-container-desiccant-supplier" },
       { label: "Silica gel manufacturer", href: "/silica-gel-manufacturer" },
       { label: "Dosage calculator", href: "/tools/container-desiccant-calculator" },
+      { label: "Silica gel in Pakistan, PKR prices", href: "/silica-gel-manufacturer-pakistan" },
     ],
     faqs: [
       { question: "What is silica gel?", answer: "Silica gel is a porous, granular form of silicon dioxide (SiO₂) used as a desiccant. Its microscopic pores give it a very large internal surface area that adsorbs and holds water vapour, keeping packaged or stored goods dry. Despite the name it is a solid bead, not a liquid gel." },
@@ -728,6 +729,7 @@ const highIntentSeoLandingPages = {
       { label: "Manufacturer documents", href: "/documentation" },
       { label: "Silica gel pricing", href: "/pricing" },
       { label: "Manufacturer case studies", href: "/case-studies" },
+      { label: "Silica gel in Pakistan, PKR prices", href: "/silica-gel-manufacturer-pakistan" },
     ],
     faqs: [
       { question: "What should I ask a silica gel manufacturer before ordering?", answer: "Ask about product format, size range, MOQ, repeat capacity, documents, packing, destination support, and private-label options." },
@@ -854,6 +856,7 @@ const highIntentSeoLandingPages = {
       { label: "Supplier pricing", href: "/pricing" },
       { label: "Supplier documents", href: "/documentation" },
       { label: "Supplier checklist", href: "/blog/bulk-silica-gel-supplier-checklist" },
+      { label: "Silica gel in Pakistan, PKR prices", href: "/silica-gel-manufacturer-pakistan" },
     ],
     faqs: [
       { question: "What silica gel formats can a supplier quote?", answer: "Common RFQs include small packets, bulk silica gel, indicating gel, non-indicating gel, cargo strips, and private-label sachets." },
@@ -1061,6 +1064,7 @@ const highIntentSeoLandingPages = {
     relatedLinks: [
       { label: "Silica gel packets", href: "/silica-gel-packets" },
       { label: "Private label program", href: "/private-label" },
+      { label: "Silica gel in Pakistan, PKR prices", href: "/silica-gel-manufacturer-pakistan" },
     ],
     faqs: [
       { question: "What sizes can silica gel packet buyers request?", answer: "Common sizes include 0.5g, 1g, 2g, 3g, 5g, 10g, and 20g, with custom options discussed by MOQ." },
@@ -1251,7 +1255,7 @@ const highIntentSeoLandingPages = {
     quoteBasis: "Target format, quantity, destination, Incoterms, documents, lead time, repeat volume",
     relatedLinks: [
       { label: "Export markets", href: "/export" },
-      { label: "Pakistan manufacturer", href: "/silica-gel-manufacturer-pakistan" },
+      { label: "Silica gel in Pakistan, PKR prices", href: "/silica-gel-manufacturer-pakistan" },
       { label: "Private label and OEM", href: "/private-label" },
     ],
     faqs: [
@@ -3884,6 +3888,7 @@ export const seoLandingPages = {
       { label: "Indicative pricing", href: "/pricing" },
       { label: "Bulk supplier checklist", href: "/blog/bulk-silica-gel-supplier-checklist" },
       { label: "Technical documents", href: "/documentation" },
+      { label: "Silica gel in Pakistan, PKR prices", href: "/silica-gel-manufacturer-pakistan" },
     ],
     faqs: [
       {
@@ -4194,7 +4199,10 @@ export const seoLandingPages = {
     // 22 Dec 2026 SEO audit: this page is the one Google shows for "silica gel
     // price in pakistan" (84 of the query's 99 impressions in 90 days, position
     // ~7), so the title now names the price list the page finally prints.
-    title: "Silica Gel in Pakistan: PKR Price List, Packets & Bulk",
+    // 28 Dec 2026: "silica gel pakistan" sat at position 6 behind an exact-match
+    // domain, so the title opens with that phrase and still names the price list.
+    // Previous title: "Silica Gel in Pakistan: PKR Price List, Packets & Bulk".
+    title: "Silica Gel Pakistan: Karachi Manufacturer, PKR Price List",
     // 152 chars, under the 158 limit so nothing truncates. The old source was
     // 183, so the compactor kept only its 84-char first sentence and half the
     // SERP space went unused. City, year, currency, paperwork - the four
@@ -4203,9 +4211,9 @@ export const seoLandingPages = {
     // table below and /pricing.
     metaDescription: `Silica gel price list in PKR: ${pakistanPriceSpan}. Packed in Karachi, no minimum order, ISO 9001:2015, SDS and COA.`,
     kicker: "Silica gel in Pakistan",
-    h1: "Silica gel packets and bulk desiccants in Pakistan, factory-direct.",
+    h1: "Silica gel in Pakistan, packets and bulk, packed in Karachi.",
     lead:
-      "Buy silica gel in Pakistan straight from the manufacturer, packets from 0.5g to 20g, carton packs to 500g, and bulk beads by the drum. Get a quick PKR price by phone, WhatsApp, or email; we ship across Pakistan and worldwide, or you can collect from our Karachi factory.",
+      "DryGelWorld has filled and packed silica gel in Karachi since 1983, at our own factory in North Karachi. Buy packets from 0.5g to 20g, carton packs to 500g, and loose beads in bulk. Get a PKR price by phone, WhatsApp, or email, with delivery across Pakistan or pickup from the factory.",
     searchIntent: "Local buyer intent: silica gel in Pakistan, silica gel packets in Pakistan, silica gel price in Pakistan, silica gel manufacturer Pakistan",
     primaryCta: "Get a PKR Price Quote",
     secondaryCta: "View Product Range",

@@ -524,7 +524,6 @@ export default function RootLayout({
                     // Organization's own tells Google the two are one entity.
                     "https://www.linkedin.com/company/drygelworld",
                     "https://www.daraz.pk/shop/6ttbbzu2/",
-                    "https://silicagelpk.com",
                     "https://www.wikidata.org/wiki/Q140185858",
                   ],
                   hasOfferCatalog: {

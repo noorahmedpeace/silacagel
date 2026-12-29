@@ -212,7 +212,7 @@ export default function Home() {
               </Link>
               <p className={styles.aside}>
                 Buying inside Pakistan?{" "}
-                <Link href="/silica-gel-manufacturer-pakistan">Silica gel supply in Pakistan</Link>. Not sure where to
+                <Link href="/silica-gel-manufacturer-pakistan">Silica gel in Pakistan, PKR prices</Link>. Not sure where to
                 start? <Link href="/buy-silica-gel">Where to buy silica gel, with prices</Link>
               </p>
             </div>

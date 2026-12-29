@@ -357,7 +357,6 @@ export default function AboutPage() {
                     "https://www.youtube.com/@DryGelWorld",
                     "https://www.linkedin.com/company/drygelworld",
                     "https://www.daraz.pk/shop/6ttbbzu2/",
-                    "https://silicagelpk.com",
                     "https://www.wikidata.org/wiki/Q140185858",
                   ],
                 },
