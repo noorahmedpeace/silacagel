@@ -144,6 +144,40 @@ export function perKgPriceStats() {
 }
 
 
+// One colour each (29 Dec 2026): /blue-silica-gel-manufacturer and
+// /white-silica-gel were the pages meant for "blue / white silica gel price"
+// but printed no rupee figure, so Google had nothing to show for a price search.
+const looseByGrade = (grade: (typeof looseBeadPricesPkr)[number]["grade"]) =>
+  looseBeadPricesPkr.find((bead) => bead.grade === grade)!;
+export const blueBeadPrice = formatPkr(looseByGrade("blue").pkrPerKg);
+export const whiteBeadPrice = formatPkr(looseByGrade("white").pkrPerKg);
+
+export const blueGelPriceColumns: [string, string, string] = ["Price per kg", "Sold as", "Colour, dry to wet"];
+
+export function blueGelPriceRows(): PakistanPriceRow[] {
+  return [
+    { label: looseByGrade("blue").label, values: [blueBeadPrice, "By the kilo, from 1 kg", "Blue to pink"] },
+    { label: looseByGrade("white").label, values: [whiteBeadPrice, "By the kilo, from 1 kg", "No colour change"] },
+    { label: "Orange indicating beads, cobalt-free", values: ["On request", "Larger orders only", "Orange to green"] },
+  ];
+}
+
+/** Blue only: the white and orange rows are there to compare, not to sell as blue gel. */
+export function blueGelPriceStats() {
+  const price = looseByGrade("blue").pkrPerKg;
+  return { low: price, high: price, count: 1 };
+}
+
+export function whiteGelPriceRows(): PakistanPriceRow[] {
+  return perKgPriceRows().filter((row) => row.label !== looseByGrade("blue").label);
+}
+
+export function whiteGelPriceStats() {
+  const packed = pakistanPriceStats((group) => group === "Bulk & Strip");
+  const loose = looseByGrade("white").pkrPerKg;
+  return { low: Math.min(packed.low, loose), high: Math.max(packed.high, loose), count: packed.count + 1 };
+}
+
 // The /buy-silica-gel table. That page answers "where can I buy silica gel"
 // for a shopper in Pakistan and an importer abroad at once, so it shows the
 // rupee price and the export band side by side for the sizes people ask for

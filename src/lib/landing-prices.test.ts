@@ -144,3 +144,29 @@ describe("the buy page", () => {
     expect(allText(page)).toContain("do not synthesise");
   });
 });
+
+// 29 Dec 2026: one page per Pakistani price search, each with its own figure.
+describe("the per-kg, blue and white price pages", () => {
+  const slugs = ["silica-gel-per-kg", "blue-silica-gel-manufacturer", "white-silica-gel"] as const;
+
+  it("show a priced table, title and snippet that are not cut short", () => {
+    for (const slug of slugs) {
+      const page = seoLandingPages[slug];
+      expect(page.title.length).toBeLessThanOrEqual(60);
+      expect(page.metaDescription.length).toBeLessThanOrEqual(META_DESCRIPTION_LIMIT);
+      expect(page.metaDescription.length).toBeGreaterThanOrEqual(140);
+      expect(page.metaDescription).toMatch(/PKR \d/);
+      expect(allText(page)).not.toMatch(/Infinity|NaN|undefined/);
+    }
+  });
+
+  it("price each colour at its own loose-bead rate", () => {
+    const blue = seoLandingPages["blue-silica-gel-manufacturer"].priceTable;
+    expect(blue?.rows[0].values[0]).toBe("PKR 1,000");
+    expect(blue?.offer).toEqual({ low: 1000, high: 1000, count: 1 });
+    const white = seoLandingPages["white-silica-gel"].priceTable;
+    expect(white?.rows[0].values[0]).toBe("PKR 750");
+    expect(allText(white?.rows)).not.toMatch(/blue/i);
+    expect(white?.offer.count).toBe(white?.rows.length);
+  });
+});

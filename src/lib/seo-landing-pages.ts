@@ -11,6 +11,10 @@ import {
 } from "@/lib/seo";
 import { beadSourcingStatement, displayPhone, looseBeadPricesPkr, moqStatement, packSizeRange, priceGroups, sachetSizeRange, stripSizeRange } from "@/lib/product-data";
 import {
+  blueBeadPrice,
+  blueGelPriceColumns,
+  blueGelPriceRows,
+  blueGelPriceStats,
   buyPriceColumns,
   buyPriceRows,
   buyPriceStats,
@@ -26,6 +30,9 @@ import {
   perKgPriceColumns,
   perKgPriceRows,
   perKgPriceStats,
+  whiteBeadPrice,
+  whiteGelPriceRows,
+  whiteGelPriceStats,
 } from "@/lib/pakistan-price-table";
 import { getLandingSeoImage } from "@/lib/seo-images";
 import { gramSizeLandingInputs } from "@/lib/seo-landing-pages-sizes";
@@ -1550,11 +1557,11 @@ const highIntentSeoLandingPages = {
       { question: "What documents can accompany OEM packets?", answer: "Request SDS, COA, ISO support, packing specification, and any buyer-specific statement when submitting the application and destination details." },
     ],
   }),
-  "white-silica-gel": keywordClusterPage({
+  "white-silica-gel": {
+    ...keywordClusterPage({
     slug: "white-silica-gel",
     title: "White Silica Gel | Clean Desiccant Packets & Bulk",
-    metaDescription:
-      "White silica gel packets and bulk beads - clean, odorless, non-toxic moisture control for packaging, storage, and product cartons. SDS, COA, B2B RFQ.",
+    metaDescription: `White silica gel: loose 2-4 mm beads ${whiteBeadPrice} per kg in Pakistan, packs and strips priced per piece. Clean, odourless, reusable. SDS and COA, no minimum order.`,
     kicker: "White silica gel",
     h1: "White silica gel packets and bulk beads.",
     lead:
@@ -1624,7 +1631,17 @@ const highIntentSeoLandingPages = {
       { question: "When should I use white silica gel instead of orange silica gel?", answer: "Use white silica gel when the buyer does not need a visible moisture signal. Use orange indicating gel when inspection teams need a color-based humidity indication." },
       { question: "What should I include in a white silica gel RFQ?", answer: "Include packet size or bulk format, monthly quantity, application, carton size, destination country, Incoterms, required documents, and whether private-label packing is needed." },
     ],
-  }),
+    }),
+    priceTable: {
+      title: "White silica gel price in Pakistan (PKR)",
+      intro: "Loose white beads by the kilo, then the packs and strips we fill with them.",
+      columns: perKgPriceColumns,
+      rows: whiteGelPriceRows(),
+      basis: pakistanPriceBasis,
+      productName: "White silica gel: loose beads, packs and strips",
+      offer: whiteGelPriceStats(),
+    },
+  },
   "indicating-silica-gel": keywordClusterPage({
     slug: "indicating-silica-gel",
     title: "Indicating Silica Gel Supplier | Blue & Orange Desiccant",
@@ -3369,17 +3386,16 @@ const highIntentSeoLandingPages = {
   "silica-gel-beads": keywordClusterPage({
     slug: "silica-gel-beads",
     title: "Silica Gel Beads | Bulk Beads for Re-Packers",
-    metaDescription:
-      "Silica gel beads for industrial re-packers, distributors, and high-volume packaging operations. Bulk 25kg bags of loose amorphous silicon dioxide beads, 1-3mm uniform size, B2B export supply from Karachi.",
+    metaDescription: `Loose silica gel beads, 2-4 mm: ${looseBeadSpan} in Pakistan, from 1 kg to 25 kg bags and pallets. USD quotes FOB Karachi. SDS and COA.`,
     kicker: "Silica Gel Beads",
     h1: "Silica gel beads for re-packers and bulk wholesale.",
     lead:
-      "Loose silica gel beads in 25kg bulk bags - amorphous silicon dioxide with uniform 1-3mm bead size, designed for industrial re-packers, distributors, and high-volume packaging operations that fill their own sachets and sell to downstream customers.",
+      `Loose 2-4 mm silica gel beads by the kilogram or in 25 kg bags, for packers and distributors who fill their own sachets and for workshops and labs refilling dryers. In Pakistan: ${looseBeadSpan}, from the Karachi factory. Buyers abroad are quoted in USD, FOB Karachi.`,
     searchIntent: "B2B buyer keyword: silica gel beads, bulk silica gel beads, silica gel bead supplier, loose silica beads",
     primaryCta: "Request Bead Quote",
     proofPoints: [
       "Amorphous silicon dioxide (SiO₂)",
-      "Uniform 1-3mm bead size",
+      "2-4 mm beads in stock",
       "25kg bulk bag standard",
       "ISO 9001:2015, SDS, COA documentation",
     ],
@@ -3394,7 +3410,7 @@ const highIntentSeoLandingPages = {
       { label: "Industrial", title: "High-volume industrial users", text: "Bulk beads for industrial dryers, custom packaging lines, and large-scale moisture control programs." },
     ],
     targetKeywords: "silica gel beads, bulk silica gel beads, silica gel bead supplier, loose silica beads",
-    formats: "Loose beads in 25kg bulk bags; uniform 1-3mm size; white non-indicating standard",
+    formats: "Loose beads in 25kg bulk bags; 2-4 mm; white non-indicating or blue indicating",
     buyerTypes: "Industrial re-packers, distributors, large-scale industrial users, custom packaging lines",
     documents: "ISO 9001:2015, SDS, COA, DMF-free statement on request",
     buyerRisk: "Buying non-uniform bead size - irregular bead size causes inconsistent adsorption performance and sachet-filling complications",
@@ -3406,9 +3422,9 @@ const highIntentSeoLandingPages = {
       { label: "What is silica gel (blog)", href: "/blog/what-is-silica-gel-and-how-does-it-work" },
     ],
     faqs: [
-      { question: "What are silica gel beads?", answer: "Silica gel beads are loose pellets of amorphous silicon dioxide - the raw material that goes inside sachets and packets. Sold in 25kg bulk bags for industrial re-packers who fill their own sachets. DryGelWorld supplies uniform 1-3mm bead size for consistent adsorption performance." },
-      { question: "What's the typical bead size?", answer: "Industrial-grade silica gel beads are typically 1-3mm uniform. Irregular bead size causes inconsistent adsorption performance and complicates sachet-filling lines. Always specify uniform bead size in the RFQ." },
-      { question: "Are these beads indicating or non-indicating?", answer: "Standard supply is white non-indicating silica gel. Orange and blue indicating beads (color change when saturated) are on the DryGelWorld expansion roadmap. Confirm at RFQ stage if indicating is required." },
+      { question: "What are silica gel beads?", answer: "Silica gel beads are loose, porous beads of amorphous silicon dioxide, the material that goes inside sachets and packets. DryGelWorld sells 2-4 mm beads by the kilogram, in 1 to 25 kg bags, to workshops, labs and packers who fill their own sachets." },
+      { question: "What's the typical bead size?", answer: "The beads we stock are 2-4 mm. Buyers filling sachets on their own machines should say so in the enquiry, so we can confirm the size suits the filling line." },
+      { question: "Are these beads indicating or non-indicating?", answer: `Both. White non-indicating beads are ${whiteBeadPrice} per kg and blue indicating beads are ${blueBeadPrice} per kg in Pakistan. Cobalt-free orange beads are supplied on larger orders.` },
     ],
   }),
   // Gram-size sachet pages (1g / 2g / 5g / 10g). Content lives in
@@ -6265,13 +6281,23 @@ export const seoLandingPages = {
   },
   "blue-silica-gel-manufacturer": {
     slug: "blue-silica-gel-manufacturer",
-    title: "Blue Silica Gel Manufacturer | Indicating Desiccant Supplier",
-    metaDescription:
-      "Blue silica gel manufacturer, indicating desiccant for humidity monitoring and lab storage. Blue uses cobalt chloride (restricted in the EU); we help you pick blue or a cobalt-free orange alternative. Quick PKR quotes, worldwide shipping.",
+    // Priced (29 Dec 2026): "blue silica gel price" and "silica gel blue price
+    // per kg" are Pakistani searches, and this page quoted no figure.
+    title: "Blue Silica Gel Price in Pakistan | Indicating Supplier",
+    metaDescription: `Blue silica gel price in Pakistan: ${blueBeadPrice} per kg for loose 2-4 mm indicating beads, from 1 kg. Turns pink when wet. Karachi pickup or courier, SDS and COA.`,
     kicker: "Blue indicating silica gel",
-    h1: "Blue silica gel manufacturer for indicating gel buyers.",
+    h1: "Blue silica gel, priced by the kilo.",
     lead:
-      "Blue indicating silica gel that shifts from blue to pink as it absorbs moisture, for humidity monitoring and lab storage. Note that blue uses cobalt chloride, which is restricted in the EU under REACH, we will help you confirm whether blue or a cobalt-free orange alternative fits your market before ordering. Quick PKR quotes for buyers in Pakistan, worldwide shipping or factory pickup.",
+      `In Pakistan, loose blue silica gel is ${blueBeadPrice} per kg from the Karachi factory, starting at one kilogram. The beads turn from blue to pink as they take up moisture, so you can see when to dry or replace them. The colour comes from cobalt chloride, which is restricted in the EU and UK; for those markets we supply cobalt-free orange gel instead.`,
+    priceTable: {
+      title: "Blue silica gel price per kg in Pakistan (PKR)",
+      intro: "Blue indicating beads, with the plain white and cobalt-free orange beads beside them to compare.",
+      columns: blueGelPriceColumns,
+      rows: blueGelPriceRows(),
+      basis: pakistanPriceBasis,
+      productName: "Blue indicating silica gel beads, loose, per kg",
+      offer: blueGelPriceStats(),
+    },
     searchIntent: "Indicating gel intent: blue silica gel manufacturer, blue silica gel supplier, indicating silica gel",
     primaryCta: "Request Blue Gel Quote",
     secondaryCta: "Compare Orange Gel",
@@ -6361,7 +6387,7 @@ export const seoLandingPages = {
         {
           label: "RFQ",
           title: "What to state when asking for blue gel",
-          text: "Give the country of use first, because it decides whether blue can be supplied at all. Then state bead size (1-3mm or 2-5mm), quantity in kg or number of breather charges, packing (25kg bags, jars, or sachets), and whether you need an SDS, batch COA, and composition statement. If the answer to the country question is the EU or the UK, the quote will come back for cobalt-free orange instead.",
+          text: "Give the country of use first, because it decides whether blue can be supplied at all. Then state quantity in kg or number of breather charges, packing (1 to 25 kg bags; the beads we stock are 2-4 mm), and whether you need an SDS, batch COA, and composition statement. If the answer to the country question is the EU or the UK, the quote will come back for cobalt-free orange instead.",
         },
       ],
     },
@@ -6396,6 +6422,10 @@ export const seoLandingPages = {
     ],
     faqs: [
       {
+        question: "What is the price of blue silica gel in Pakistan?",
+        answer: `Loose blue indicating silica gel is ${blueBeadPrice} per kg from the DryGelWorld factory in Karachi, from a single kilogram. Courier and sales tax are extra, and larger quantities are quoted lower. Plain white beads are ${whiteBeadPrice} per kg.`,
+      },
+      {
         question: "What is blue silica gel used for?",
         answer: "Blue silica gel is an indicating desiccant used where someone needs to see the moisture state at a glance: transformer breather refills read through a sight glass, laboratory desiccator jars, and instrument or equipment cases. It is supplied only into markets where cobalt-chloride gel is still permitted.",
       },
@@ -6405,7 +6435,7 @@ export const seoLandingPages = {
       },
       {
         question: "Does DryGelWorld manufacture blue silica gel?",
-        answer: "DryGelWorld supplies cobalt-chloride blue gel only for destinations where it remains permitted, and asks for the country of use on every RFQ. For all other buyers, and for anyone without a hard specification for blue, the recommendation is cobalt-free orange indicating gel.",
+        answer: "No. DryGelWorld packs and supplies sourced beads; it does not synthesise the gel. It supplies cobalt-chloride blue gel only for destinations where it remains permitted, and asks for the country of use on every RFQ. For all other buyers, and for anyone without a hard specification for blue, the recommendation is cobalt-free orange indicating gel.",
       },
       {
         question: "What colour change does blue silica gel show?",

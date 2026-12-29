@@ -25,7 +25,7 @@
  */
 
 import type { KeywordClusterInput, SeoLandingPage } from "./seo-landing-pages";
-import { formatPkr, packedPerKgSpan } from "./pakistan-price-table";
+import { formatPkr, looseBeadFrom, packedPerKgSpan } from "./pakistan-price-table";
 import { looseBeadPricesPkr } from "./product-data";
 
 // "white PKR 750, blue PKR 1,000 per kg", for the per-kg page.
@@ -633,15 +633,17 @@ export const gramSizeLandingInputs = {
   // intent is the per-kg price basis, not the bag size.
   "silica-gel-per-kg": {
     slug: "silica-gel-per-kg",
-    title: "Silica Gel per kg | Bags, Bulk Price Basis & Export Supply",
+    // Names the search it answers (29 Dec 2026): "silica gel price per kg in
+    // pakistan" was landing on /pricing at position ~8 instead of here.
+    title: `Silica Gel Price per kg in Pakistan: from ${looseBeadFrom}`,
     // Priced (SEO audit, 22 Dec 2026): the old snippet said "PKR quotes" with
     // no figure while competitors showed one. Loose-bead rates approved for
     // publishing by the owner the same day.
     metaDescription: `Silica gel price per kg in Pakistan: loose beads ${looseBeadMeta}; packs ${packedPerKgSpan}. Courier extra; USD for export.`,
     kicker: "Silica gel per kg",
-    h1: "Silica gel by the kilogram, in bags and bulk.",
+    h1: "Silica gel price per kg in Pakistan, loose or packed.",
     lead:
-      "DryGelWorld packs silica gel in Karachi from sourced beads and sells it by weight as well as in sachets: 1 kg, 5 kg, 10 kg, and 25 kg bags, drums, and jumbo bags of loose white beads. This page explains how per-kg pricing is built, what the indicative USD and PKR references are, who buys by the kilo, and what to send for a firm quote.",
+      `Loose 2-4 mm beads cost ${looseBeadMeta} in Pakistan, from the Karachi factory, starting at one kilogram. Courier and sales tax are extra. We pack sourced beads into 1, 5, 10 and 25 kg bags, drums and jumbo bags; larger orders get a lower rate, and buyers abroad are quoted in USD, FOB Karachi.`,
     searchIntent:
       "Transactional and B2B: silica gel per kg, silica gel price per kg, silica gel price per kg in Pakistan, buy silica gel by kg, silica gel 25kg bag, bulk silica gel price, silica gel kg rate",
     primaryCta: "Request per-kg Quote",
@@ -785,6 +787,8 @@ export const gramSizeLandingInputs = {
       { label: "Bulk silica gel desiccant", href: "/bulk-silica-gel-desiccant" },
       { label: "Bulk product page", href: "/products/bulk-industrial" },
       { label: "Silica gel in Pakistan (PKR)", href: "/silica-gel-manufacturer-pakistan" },
+      { label: "Blue silica gel price in Pakistan", href: "/blue-silica-gel-manufacturer" },
+      { label: "White silica gel price in Pakistan", href: "/white-silica-gel" },
       { label: "Orange indicating silica gel", href: "/orange-silica-gel-supplier" },
       { label: "Silica gel sachets by size (1g-10g)", href: "/1g-silica-gel-sachets" },
       { label: "Export hub", href: "/export" },
