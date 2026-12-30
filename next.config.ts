@@ -411,6 +411,14 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: SECURITY_HEADERS,
       },
+      // Google Business Profile adds a unique rwg_token to the contact link.
+      // Those copies stay out of the index; /contact itself is unaffected.
+      // scripts/export-static-pages.mjs passes this rule on to the Worker.
+      {
+        source: "/contact",
+        has: [{ type: "query", key: "rwg_token" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+      },
     ];
   },
 };

@@ -15,13 +15,21 @@ const OUT = ".open-next/assets/cdn-cgi/_pages";
 const MANIFEST = ".open-next/static-pages.json";
 
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
-const routes = json(".next/prerender-manifest.json").routes;
+const { routes, dynamicRoutes } = json(".next/prerender-manifest.json");
 const { headers, redirects, rewrites } = json(".next/routes-manifest.json");
 
-// The Worker applies one set of headers to every page and knows no rewrites or
-// middleware. Stop the build if that is no longer true, instead of serving wrongly.
-if (headers.length !== 1 || headers[0].source !== "/:path*" || headers[0].has || headers[0].missing)
-  throw new Error("next.config headers() has more than the site-wide rule: teach custom-worker.js about it first");
+// The Worker knows one site-wide header rule, plus rules for one exact path with
+// one query key. It knows no rewrites or middleware. Stop the build on anything
+// else, instead of serving wrongly.
+const [siteWide, ...special] = headers;
+if (siteWide.source !== "/:path*" || siteWide.has || siteWide.missing) throw new Error("the first headers() rule must be site-wide");
+const pairs = (rule) => rule.headers.map(({ key, value }) => [key, value]);
+const queryRules = special.map((rule) => {
+  const [need] = rule.has ?? [];
+  if (/[:*(]/.test(rule.source) || rule.missing || rule.has?.length !== 1 || need.type !== "query" || need.value)
+    throw new Error(`static-pages.js cannot apply the headers() rule for ${rule.source}`);
+  return { path: rule.source, query: need.key, headers: pairs(rule) };
+});
 if ([rewrites].flat().some((r) => r?.source) || Object.values(rewrites).flat().length)
   throw new Error("next.config has rewrites: teach custom-worker.js about them first");
 if (["middleware.ts", "proxy.ts", "src/middleware.ts", "src/proxy.ts"].some(existsSync))
@@ -65,7 +73,25 @@ for (const [path, route] of Object.entries(routes)) {
   pages[path] = { id: id++, segments, headers: extra };
 }
 
+// Every slug is prerendered, so an address that fits a [slug] route but is not in
+// the build does not exist. Rendering that 404 also went over the CPU limit.
+cpSync(join(APP, "_not-found.html"), join(OUT, "missing.page"));
+const missing = Object.values(dynamicRoutes).map((route) => route.routeRegex);
+const known = Object.keys(routes);
+
+// A sitemap page outside the build would be rendered on every visit, or answer 404.
+const listed = [...readFileSync(join(APP, "sitemap.xml.body"), "utf8").matchAll(/<loc>(.*?)<\/loc>/g)];
+const absent = listed.map(([, loc]) => new URL(loc).pathname).filter((path) => !pages[path]);
+if (!listed.length || absent.length) throw new Error(`sitemap pages missing from the build: ${absent.join(", ") || "all"}`);
+
 const count = Object.keys(pages).length;
 if (count < 200) throw new Error(`only ${count} pages exported, expected more than 200`);
-writeFileSync(MANIFEST, JSON.stringify({ headers: headers[0].headers.map(({ key, value }) => [key, value]), pages }));
+writeFileSync(MANIFEST, JSON.stringify({
+    headers: pairs(siteWide),
+    queryRules,
+    pages,
+    missing,
+    known: known.filter((path) => !pages[path]),
+    moved: moved.map((regex) => regex.source),
+  }));
 console.log(`static pages: ${count} of ${Object.keys(routes).length} prerendered routes`);

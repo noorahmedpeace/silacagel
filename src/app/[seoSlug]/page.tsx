@@ -6,6 +6,7 @@ import {
   highIntentSeoLandingSlugs,
   isSeoLandingSlug,
   landingPageMetadata,
+  type SeoLandingSlug,
 } from "@/lib/seo-landing-pages";
 
 type SeoSlugPageProps = {
@@ -14,8 +15,24 @@ type SeoSlugPageProps = {
   }>;
 };
 
+// Pages outside the high-intent group that have no folder of their own. Left out
+// of the build until 31 Dec 2026, they were rendered on every visit and failed.
+const OTHER_SLUGS = [
+  "silica-gel-supplier-faisalabad",
+  "silica-gel-supplier-gujranwala",
+  "silica-gel-supplier-hyderabad",
+  "silica-gel-supplier-islamabad",
+  "silica-gel-supplier-lahore",
+  "silica-gel-supplier-multan",
+  "silica-gel-supplier-peshawar",
+  "silica-gel-supplier-sialkot",
+  "grain-storage-desiccant-supplier",
+  "rice-export-container-desiccant",
+  "spice-dry-fruit-desiccant-supplier",
+] satisfies SeoLandingSlug[];
+
 export function generateStaticParams() {
-  return highIntentSeoLandingSlugs.map((seoSlug) => ({ seoSlug }));
+  return [...highIntentSeoLandingSlugs, ...OTHER_SLUGS].map((seoSlug) => ({ seoSlug }));
 }
 
 export async function generateMetadata({ params }: SeoSlugPageProps): Promise<Metadata> {
