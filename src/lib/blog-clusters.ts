@@ -107,6 +107,8 @@ export const blogClusters: Record<string, BlogCluster> = {
     ],
     products: [PRODUCT_CLAY, PRODUCT_PAPER, PRODUCT_BULK],
     compare: COMPARE_CLAY,
+    tool: TOOL_DIN,
+    commercial: COMMERCIAL_CLAY,
   },
   "calcium-chloride-vs-silica-gel-desiccant": {
     guides: [
@@ -325,6 +327,8 @@ export const blogClusters: Record<string, BlogCluster> = {
       guide("reusable-vs-disposable-desiccants", "Reusable vs disposable desiccants"),
     ],
     products: [PRODUCT_RETAIL, PRODUCT_BULK],
+    tool: TOOL_SACHET,
+    commercial: COMMERCIAL_BUY,
   },
   "how-exporters-protect-cargo-from-humidity": {
     guides: [
@@ -432,6 +436,8 @@ export const blogClusters: Record<string, BlogCluster> = {
       guide("relative-humidity-and-adsorption-isotherms-explained", "Relative humidity and adsorption isotherms"),
     ],
     products: [PRODUCT_PAPER, PRODUCT_CONTAINER],
+    tool: TOOL_DIN,
+    commercial: COMMERCIAL_CLAY,
   },
   "how-many-desiccant-packets-per-box-calculation-guide": {
     guides: [
@@ -442,6 +448,7 @@ export const blogClusters: Record<string, BlogCluster> = {
     ],
     products: [PRODUCT_RETAIL, PRODUCT_PAPER],
     commercial: COMMERCIAL_BUY,
+    tool: TOOL_SACHET,
   },
   "desiccant-placement-best-practices-in-packaging": {
     guides: [

@@ -43,9 +43,9 @@ export const blogArticles: BlogArticle[] = [
     slug: "what-is-clay-desiccant-and-how-does-it-work",
     label: "Technical Basics",
     title: "What is clay desiccant and how does it actually work?",
-    metaTitle: "What Is Clay Desiccant & How Does It Work? Bentonite Guide",
+    metaTitle: "Clay Desiccant (Bentonite): How It Works, Units & Uses",
     metaDescription:
-      "Clay desiccant is activated bentonite or montmorillonite that adsorbs moisture into layered platelets. How it works, DIN 55473 units, and vs silica gel.",
+      "Clay desiccant is activated bentonite that costs about 30-40% less than silica gel. See how it adsorbs moisture, DIN 55473 units, limits and best uses.",
     description:
       "A comprehensive technical guide to clay desiccant - what it is, how bentonite clay adsorbs moisture at the mineral level, DIN 55473 desiccant units, cost comparisons against silica gel, and why eco-conscious brands choose FSC-certified clay packets.",
     readTime: "13 min read",
@@ -1233,9 +1233,9 @@ export const blogArticles: BlogArticle[] = [
     slug: "what-is-silica-gel-and-how-does-it-work",
     label: "Technical Basics",
     title: "What is silica gel and how does it actually work?",
-    metaTitle: "What Is a Silica Gel Packet? How Silica Gel Works",
+    metaTitle: "What Is a Silica Gel Packet? Uses, Safety & How It Works",
     metaDescription:
-      "A silica gel packet holds porous silicon dioxide beads that pull moisture from the air around them. What is inside, why it says Do Not Eat, and how it works.",
+      "A silica gel packet holds dry, porous silica beads that adsorb moisture. See what is inside, what the packets are used for, and why they say Do Not Eat.",
     description:
       "A foundational technical guide to silica gel - what it is, how adsorption works at the bead level, why it controls moisture better than most alternatives, and how procurement teams should think about it for packaging, export shipping, and industrial moisture control programs.",
     readTime: "12 min read",
@@ -3021,9 +3021,9 @@ export const blogArticles: BlogArticle[] = [
     slug: "how-long-does-silica-gel-last",
     label: "Buyer FAQ",
     title: "How long does silica gel last? Shelf life and replacement",
-    metaTitle: "How Long Does Silica Gel Last? Lifespan and Replacement",
+    metaTitle: "How Long Does Silica Gel Last, and Does It Expire?",
     metaDescription:
-      "Silica gel's lifespan depends on the scenario: unopened storage, in-package working life, and regeneration cycles. Practical numbers for each case.",
+      "Silica gel does not expire chemically. Sealed pouches keep 24-36 months; a properly sized pack in a carton works 60-90 days. When to replace or reuse it.",
     description:
       "Silica gel has different lifespans depending on use case - unopened storage, in-package working capacity, and post-saturation regeneration timing. This guide breaks down each scenario with practical numbers for B2B procurement teams.",
     readTime: "7 min read",
@@ -3953,9 +3953,9 @@ export const blogArticles: BlogArticle[] = [
     slug: "is-silica-gel-toxic-safety-guide",
     label: "Safety Guide",
     title: "Is silica gel toxic? A safety guide for buyers, workers, and packers",
-    metaTitle: "Is Silica Gel Toxic or Poisonous? Safe If Swallowed?",
+    metaTitle: "Is Silica Gel Toxic or Poisonous? Beads, Pets, Blue Gel",
     metaDescription:
-      "Is silica gel poisonous if eaten? Plain silica gel is non-toxic amorphous silica. What to do if a child or pet swallows a packet, and the real risks.",
+      "Plain silica gel is not poisonous and is safe to touch; choking is the main risk. What to do if a child or pet swallows a packet, and why blue differs.",
     sources: [
       {
         label: "Silica gel: is it dangerous to eat?",
@@ -5205,14 +5205,14 @@ export const blogArticles: BlogArticle[] = [
     title: "How to regenerate silica gel: oven temperature and time guide",
     metaTitle: "How to Regenerate Silica Gel: Oven Temperature and Time",
     metaDescription:
-      "The oven temperatures and times that safely reactivate silica gel beads and packets, the mistakes that ruin them, and when regeneration pays off.",
+      "Dry silica gel in a vented oven at 120-150°C (250-300°F) for 2-4 hours, in a single layer. How to tell it is done, and the mistakes that ruin it.",
     description:
       "How to regenerate (reactivate) silica gel by driving off adsorbed moisture - the correct oven temperatures and times for bead and packet forms, what not to do, and when regeneration makes sense for industrial buyers versus single-use.",
     readTime: "9 min read",
     sections: [
       {
         heading: "What regeneration actually does",
-        body: "Regenerate silica gel at 120-150 °C for about two to three hours, in a shallow single layer, until the beads stop losing weight. Indicating gel is done when the colour returns. That works because adsorption is physical and reversible: heat drives the water back out of the pores and restores most of the original capacity. This is regeneration (or reactivation). It is one of silica gel's structural advantages over single-use deliquescent desiccants - the same beads can cycle many times in a closed-loop industrial system. The key is using enough heat to drive off the water without so much heat that you damage the pore structure or scorch any indicator dye. Done correctly, regenerated silica gel returns to near its original adsorption capacity; done with excess heat, capacity is permanently reduced.",
+        body: "Regenerate silica gel at 120-150 °C for two to four hours, in a shallow single layer, until the beads stop losing weight. Indicating gel is done when the colour returns. That works because adsorption is physical and reversible: heat drives the water back out of the pores and restores most of the original capacity. This is regeneration (or reactivation). It is one of silica gel's structural advantages over single-use deliquescent desiccants - the same beads can cycle many times in a closed-loop industrial system. The key is using enough heat to drive off the water without so much heat that you damage the pore structure or scorch any indicator dye. Done correctly, regenerated silica gel returns to near its original adsorption capacity; done with excess heat, capacity is permanently reduced.",
         bullets: [
           "Adsorption is reversible - heat drives the water back out of the pores.",
           "Restores most of the original capacity; beads can cycle many times.",

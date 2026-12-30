@@ -84,13 +84,11 @@ export const companyAddressRegion = "Sindh";
 export const companyPostalCode = "74000";
 export const companyAddressFull = `${companyStreet}, ${companyAddressLocality}, ${companyAddressRegion} ${companyPostalCode}, ${companyCountry}`;
 // = "A-488, Block 1, Gulshan-e-Iqbal, Karachi, Sindh 74000, Pakistan"
-// Approximate coordinates for Gulshan-e-Iqbal Block 1. REPLACE with the EXACT
-// lat/long from the verified Google Business Profile pin (open the GBP location
-// on Google Maps → right-click the pin → the top row is the coordinates) so the
-// LocalBusiness geo matches the GBP exactly.
-export const companyGeo = { latitude: 24.9215, longitude: 67.095 };
-export const googleMapsUrl =
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyAddressFull)}`;
+// Exact pin of the Google Business Profile, read from its Maps listing on
+// 31 Dec 2026. If the profile pin is ever moved, update these to match it.
+export const companyGeo = { latitude: 24.9205908, longitude: 67.0829491 };
+// The profile itself, by its permanent customer ID, not an address search.
+export const googleMapsUrl = "https://www.google.com/maps?cid=16604064144786581931";
 export const mapEmbedUrl =
   `https://www.google.com/maps?q=${encodeURIComponent(companyAddressFull)}&output=embed`;
 export const openingHoursDisplay = "Mon-Sat, 8:00 AM - 5:00 PM (PKT)";
