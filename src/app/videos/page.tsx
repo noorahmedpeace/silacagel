@@ -33,6 +33,8 @@ type SiteVideo = {
   description: string;
   file: string;
   poster: string;
+  /** https://www.youtube.com/embed/<id>, once this exact clip is on the channel. */
+  embedUrl?: string;
 };
 
 const videos: SiteVideo[] = [
@@ -145,6 +147,7 @@ export default function VideosPage() {
                 thumbnailUrl: absoluteUrl(v.poster),
                 uploadDate: UPLOAD_DATE,
                 contentUrl: absoluteUrl(v.file),
+                ...(v.embedUrl ? { embedUrl: v.embedUrl } : {}),
                 inLanguage: "en",
                 publisher: {
                   "@type": "Organization",

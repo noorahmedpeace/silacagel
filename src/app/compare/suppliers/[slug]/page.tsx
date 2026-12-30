@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       : `${baseTitle} | Supplier Comparison`.length <= 60
         ? `${baseTitle} | Supplier Comparison`
         : compactMetaTitle(baseTitle);
-  const description = compactMetaDescription(comparison.summary);
+  const description = comparison.metaDescription ?? compactMetaDescription(comparison.summary);
   return {
     title,
     description,

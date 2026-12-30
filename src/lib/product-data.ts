@@ -1,6 +1,8 @@
 import { seoImages } from "@/lib/seo-images";
 
 export type ProductItem = {
+  /** Complete search-result description; without it the page uses summary + priceBand. */
+  metaDescription?: string;
   slug: string;
   name: string;
   shortName: string;
@@ -188,6 +190,8 @@ export const productIndicativeUsd: Record<string, { lowPrice: number; highPrice:
 export const productCatalog: ProductItem[] = [
   {
     slug: "retail-sachets",
+    metaDescription:
+      "Silica gel sachets from 0.5g to 20g for electronics, leather goods and retail packs. Dispatched from Karachi under ISO 9001:2015, with SDS and COA.",
     name: "Silica Gel Sachets 0.5g-20g (Precision Grade)",
     shortName: "Precision Units",
     metaTitle: "Silica Gel Sachets | Retail & Unit-Pack Desiccant",
@@ -215,6 +219,8 @@ export const productCatalog: ProductItem[] = [
   },
   {
     slug: "paper-sachets",
+    metaDescription:
+      "Breathable paper silica gel sachets, 1g to 20g, for export cartons, textiles and machinery parts. Stock leaves Karachi within 24 hours, SDS and COA.",
     name: "Technical Bond Moisture Control",
     shortName: "Technical Bond",
     heroTitle: "Paper silica gel sachets, 1g–20g, factory-direct",
@@ -305,6 +311,8 @@ export const productCatalog: ProductItem[] = [
   },
   {
     slug: "calcium-chloride-container-strip",
+    metaDescription:
+      "VoyaSorb calcium chloride hanging strips, 1kg to 5kg, for 20ft and 40ft containers on humid sea routes. SDS and COA on request, quoted FOB Karachi.",
     name: "VoyaSorb Calcium Chloride Container Strip",
     rfqLabel: "Calcium chloride container strips (VoyaSorb)",
     shortName: "VoyaSorb CaCl₂ Strip",
@@ -344,6 +352,8 @@ export const productCatalog: ProductItem[] = [
   },
   {
     slug: "calcium-chloride-container-bulk",
+    metaDescription:
+      "VoyaSorb calcium chloride floor bags, 500g to 2kg, for pallets and containers on humid export routes. SDS and COA on request, quoted FOB Karachi.",
     name: "VoyaSorb Calcium Chloride Bulk Bags",
     rfqLabel: "Calcium chloride bulk floor bags (VoyaSorb)",
     shortName: "VoyaSorb CaCl₂ Bags",
@@ -383,6 +393,8 @@ export const productCatalog: ProductItem[] = [
   },
   {
     slug: "powder-free-blue-nitrile-gloves",
+    metaDescription:
+      "Powder-free blue nitrile examination gloves for medical, pharma, food handling and electronics work, where residue must not reach the product or skin.",
     name: "Powder-Free Nitrile Examination Gloves",
     shortName: "Powder-Free Nitrile Gloves",
     metaTitle: "Powder-Free Nitrile Examination Gloves | DryGelWorld",
@@ -428,6 +440,8 @@ export const productCatalog: ProductItem[] = [
   },
   {
     slug: "powdered-nitrile-examination-gloves",
+    metaDescription:
+      "Cornstarch-powdered nitrile gloves that slide on fast for busy industrial shifts. Supplied by the export carton. Not for patient exams in the US.",
     name: "Powdered Nitrile Examination Gloves",
     shortName: "Powdered Nitrile Gloves",
     metaTitle: "Powdered Nitrile Examination Gloves | DryGelWorld",
@@ -504,6 +518,8 @@ export const productCatalog: ProductItem[] = [
   },
   {
     slug: "beard-covers",
+    metaDescription:
+      "Disposable non-woven beard covers (beard nets) for food processing, healthcare and manufacturing lines that need facial hair contained. Carton packs.",
     name: "Disposable Beard Covers for Safety and PPE",
     shortName: "Beard Covers",
     metaTitle: "Disposable Beard Covers | Food-Industry PPE",

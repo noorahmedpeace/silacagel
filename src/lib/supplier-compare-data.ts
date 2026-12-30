@@ -12,6 +12,8 @@ export type SupplierComparison = {
   category: string;
   bestFor: string;
   summary: string;
+  /** Search-result description, when the visible summary is too long to fit one. */
+  metaDescription?: string;
   dryGelWorldStrengths: string[];
   competitorStrengths: string[];
   improvementPriorities: string[];
@@ -91,6 +93,7 @@ export const supplierComparisons: SupplierComparison[] = [
     region: "USA / global",
     category: "Desiccants, oxygen absorbers, and active packaging",
     bestFor: "Active-packaging programs where oxygen and moisture control must be designed together",
+    metaDescription: "Multisorb focuses on desiccants, oxygen absorbers and active packaging. Compare its public product range, ordering routes and fit for export buyers.",
     summary: "The public homepage positions Multisorb around desiccants, oxygen absorbers, and active-packaging products. The comparison is therefore about program breadth, not a claim that every listed product is directly interchangeable.",
     dryGelWorldStrengths: [
       "Straightforward silica gel and container-desiccant sourcing for export buyers",
@@ -122,6 +125,7 @@ export const supplierComparisons: SupplierComparison[] = [
     region: "Sweden / global",
     category: "Container and cargo desiccants",
     bestFor: "Container-rain prevention programs needing multiple calcium-chloride formats and installation choices",
+    metaDescription: "Absortech focuses on calcium chloride container desiccants. Compare its formats and testing information with our carton sachets and container strips.",
     summary: "Absortech has the clearest public container-moisture information in this set: calcium-chloride products, gel or liquid collection, vertical or horizontal installation, product families, testing, and moisture-damage education.",
     dryGelWorldStrengths: [
       "Can combine container strips with carton sachets or bulk silica gel in one export quote",

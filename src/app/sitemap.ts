@@ -15,6 +15,7 @@ import { blogArticles, getArticlePublication } from "./blog/articles";
 import { comparePages } from "@/lib/compare-data";
 import { supplierComparisons } from "@/lib/supplier-compare-data";
 import { caseStudies } from "@/lib/case-study-data";
+import { FACTORY_PHOTO_SLUGS, factoryPhotos } from "@/lib/facility-photos";
 
 // Industry slugs are mirrored from src/app/industries/[industry]/page.tsx - keep both in sync.
 // Exception: "container-shipping" still has page data there but is a 301
@@ -131,6 +132,18 @@ const staticRouteImages: Partial<Record<(typeof STATIC_ROUTES)[number], string[]
   "/blog": [seoImages.buyerGuideProcess.src, seoImages.desiccantSizing.src],
   "/export": [seoImages.exportRouteHumidity.src, seoImages.exportLogistics.src],
   "/worldwide-supply": ["/facility/warehouse-aisle-rolls-bags.webp", seoImages.containerDesiccant.src],
+  // Every photo listed for a page is one the page shows.
+  "/about": [
+    ...factoryPhotos.map((photo) => photo.src),
+    "/facility/warehouse-bulk-bags.webp",
+    "/facility/nonwoven-fabric-rolls.webp",
+    "/facility/bulk-stock-made-in-china.webp",
+  ],
+  "/certifications": [
+    "/facility/production-floor-sachet-line.webp",
+    "/facility/warehouse-bulk-bags.webp",
+    "/facility/finished-sachet-inventory.webp",
+  ],
   "/compare": [
     seoImages.silicaGelVsClay.src,
     seoImages.silicaGelVsMolecularSieve.src,
@@ -190,7 +203,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/${slug}`),
       changeFrequency: "monthly",
       priority: 0.8,
-      images: sitemapImages([image.src]),
+      images: sitemapImages([
+        image.src,
+        ...(FACTORY_PHOTO_SLUGS.includes(slug) ? factoryPhotos.map((photo) => photo.src) : []),
+      ]),
     });
   }
 

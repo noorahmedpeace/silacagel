@@ -28,7 +28,9 @@ export async function generateStaticParams() {
   }));
 }
 
-function compactProductDescription(product: { summary: string; priceBand: string }) {
+function compactProductDescription(product: { summary: string; priceBand: string; metaDescription?: string }) {
+  if (product.metaDescription) return product.metaDescription;
+
   const base = `${product.summary} ${product.priceBand}.`;
 
   if (base.length <= 155) return base;

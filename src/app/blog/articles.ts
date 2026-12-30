@@ -2219,7 +2219,7 @@ export const blogArticles: BlogArticle[] = [
     // saying "source" is a claim it can keep.
     metaTitle: "Best Desiccant for Shipping Containers: Choose & Source",
     metaDescription:
-      "Which desiccant protects a shipping container best - silica gel, clay, or calcium chloride? Sizing by route and cargo, plus the checklist to send a supplier.",
+      "Silica gel, clay or calcium chloride for a 20ft or 40ft container? Compare hanging strips from 1kg to 5kg, sizing by route, and what to ask a supplier.",
     description:
       "How export buyers pick the right desiccant program for 20-foot and 40-foot container shipments. Container-level strips vs carton-level sachets, silica gel vs clay, route-by-route sizing math, and the procurement checklist that prevents moisture-damage claims.",
     readTime: "11 min read",

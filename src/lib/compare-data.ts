@@ -149,7 +149,7 @@ export const comparePages: ComparePage[] = [
     productB: "Oxygen Absorber",
     h1: "Silica gel vs oxygen absorber: buyer comparison",
     description:
-      "Comparison of silica gel and oxygen absorbers - what each one protects against, when to use which, and the cases where buyers need both products in parallel inside the same package.",
+      "Silica gel removes moisture; oxygen absorbers remove O2. Compare what each protects against, when to use one or both, and how B2B buyers specify them.",
     introA:
       "Silica gel adsorbs water vapor (humidity). It protects against moisture-driven damage: corrosion, mold, mildew, condensation on cold surfaces, leather damage, electronics short-circuit risk.",
     introB:
@@ -276,7 +276,7 @@ export const comparePages: ComparePage[] = [
     productB: "Silica Gel Packets",
     h1: "Container desiccant vs silica gel packets: export moisture protection comparison",
     description:
-      "Comparison of container desiccant strips and silica gel packets for sea freight, cartons, product packaging, container rain risk, strip count, packet sizing, and RFQs.",
+      "Container desiccant strips vs silica gel packets for sea freight: protect cartons or container airspace, prevent container rain, and size orders right.",
     introA:
       "Container desiccants protect the container airspace during sea freight. They are planned by route, container size, transit days, cargo sensitivity, and strip count.",
     introB:

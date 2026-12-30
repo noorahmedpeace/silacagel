@@ -19,6 +19,8 @@ import { formatPkr } from "@/lib/pakistan-price-table";
 import { displayPhone, phoneHref, priceGroups, whatsappNumber } from "@/lib/product-data";
 import { getLandingSpec, SPEC_BRAND, SPEC_LABELS } from "@/lib/product-spec";
 import { absoluteUrl, breadcrumbJsonLd } from "@/lib/seo";
+import { Photos, Section } from "@/components/site/sections";
+import { FACTORY_PHOTO_SLUGS, factoryPhotos } from "@/lib/facility-photos";
 import { getLandingSeoImage } from "@/lib/seo-images";
 import { landingPageJsonLd, type SeoLandingPage as SeoLandingPageData } from "@/lib/seo-landing-pages";
 
@@ -230,6 +232,16 @@ export function SeoLandingPage({ page }: SeoLandingPageProps) {
             </div>
           </div>
         </section>
+
+        {FACTORY_PHOTO_SLUGS.includes(page.slug) ? (
+          <Section
+            tone="white"
+            title="Inside our Karachi factory"
+            intro="Unstaged photos from our own floor and store room, where the beads are packed into sachets, bags and strips."
+          >
+            <Photos items={factoryPhotos} />
+          </Section>
+        ) : null}
 
         <section className={kit.section}>
           <div className={`${base.wrap} ${kit.beside}`}>

@@ -211,7 +211,7 @@ export const exportMarkets: ExportMarket[] = [
     country: "Vietnam",
     title: "Silica gel desiccant supply for Vietnam packaging and export buyers.",
     description:
-      "Factory-direct silica gel sachets, bulk beads, and container moisture control formats for Vietnam garment, footwear, electronics, seafood, and logistics buyers.",
+      "Factory-direct silica gel sachets, bulk beads, and container strips for Vietnam garment, footwear, electronics, seafood, and export buyers.",
     buyerTypes: ["Garment and footwear exporters", "Electronics packaging teams", "Seafood and dry-goods packers", "Ho Chi Minh and Hanoi importers"],
     ports: ["Cat Lai", "Cai Mep-Thi Vai", "Hai Phong", "Da Nang logistics routing"],
     products: ["0.5g-20g sachets", "25g-500g carton packs", "25kg loose bulk", "1kg-5kg cargo strips"],
@@ -366,7 +366,7 @@ export const exportMarkets: ExportMarket[] = [
     updatedAt: "2026-07-09",
     title: "Silica gel supplier for Mexico packaging and industrial buyers.",
     description:
-      "Factory-direct silica gel packets, bulk beads, private-label sachets, and cargo strips for Mexican packaging distributors, electronics and automotive suppliers, warehouses, and importers.",
+      "Factory-direct silica gel packets, bulk beads, private-label sachets, and cargo strips for Mexico distributors, electronics, auto, and 3PL buyers.",
     buyerTypes: ["Packaging distributors", "Electronics and automotive suppliers", "Warehouse and 3PL teams", "Private-label desiccant buyers"],
     ports: ["Manzanillo", "Veracruz", "Lazaro Cardenas", "Altamira"],
     products: ["0.5g-20g silica gel sachets", "25g-500g carton packs", "25kg loose bulk beads", "Container desiccant strips"],
@@ -495,7 +495,7 @@ export const exportMarkets: ExportMarket[] = [
     country: "India",
     title: "Silica gel supplier for buyers in India.",
     description:
-      "Silica gel sachets, bulk beads, container strips, and private-label desiccant support for Indian distributors, exporters, pharma packaging, and electronics buyers.",
+      "Silica gel sachets, bulk beads, container strips, and private-label packs for India distributors, pharma packagers, electronics, and exporters.",
     buyerTypes: ["Packaging distributors", "Pharma and healthcare packagers", "Electronics packaging teams", "Leather and textile exporters"],
     ports: ["Nhava Sheva", "Mundra", "Chennai", "Kolkata"],
     products: ["0.5g-20g sachets", "25g-500g packs", "25kg loose bulk", "Private-label sachets"],
@@ -622,7 +622,7 @@ export const exportMarkets: ExportMarket[] = [
     country: "Pakistan",
     title: "Silica gel manufacturer in Pakistan, since 1983.",
     description:
-      "Karachi-origin silica gel sachets, bulk beads, cargo strips, and private-label desiccant support for Pakistan manufacturers, warehouses, exporters, and distributors.",
+      "Karachi silica gel manufacturer since 1983: sachets, bulk beads, cargo strips, and private-label supply for Pakistan factories, warehouses, and exporters.",
     buyerTypes: ["Karachi manufacturers", "Lahore and Faisalabad exporters", "Packaging distributors", "Warehouse and textile buyers"],
     ports: ["Karachi", "Port Qasim", "Lahore / Faisalabad inland routing", "Domestic courier samples"],
     products: ["0.5g-20g sachets", "25g-500g carton packs", "Bulk silica gel", "Private-label sachets"],

@@ -4425,7 +4425,7 @@ export const seoLandingPages = {
     slug: "silica-gel-supplier-islamabad",
     title: "Silica Gel Supplier Islamabad & Rawalpindi | PKR Price",
     metaDescription:
-      "Silica gel supplier for Islamabad and Rawalpindi: pharma sachets, electronics packs, bulk beads. Dispatched factory-direct from Karachi, PKR prices, no minimum order.",
+      "Silica gel supplier for Islamabad and Rawalpindi: pharma sachets, electronics packs, and bulk beads from Karachi. PKR prices, no minimum order.",
     kicker: "Islamabad & Rawalpindi",
     h1: "Silica gel supplier for Islamabad and Rawalpindi buyers.",
     lead:
@@ -4731,7 +4731,7 @@ export const seoLandingPages = {
     slug: "silica-gel-supplier-peshawar",
     title: "Silica Gel Supplier Peshawar | Dry Fruit, Marble & Furniture",
     metaDescription:
-      "Silica gel for Peshawar dry-fruit traders, marble exporters and furniture makers. Sachets and bulk packs dispatched factory-direct from Karachi, PKR prices, no minimum order.",
+      "Silica gel for Peshawar dry-fruit, marble, and furniture exporters: sachets and bulk packs dispatched from Karachi. PKR prices, no minimum order.",
     kicker: "Peshawar & KPK",
     h1: "Silica gel supplier for Peshawar dry fruit, marble, and furniture buyers.",
     lead:
@@ -4833,7 +4833,7 @@ export const seoLandingPages = {
     slug: "silica-gel-supplier-hyderabad",
     title: "Silica Gel Supplier Hyderabad Sindh | Textile & Agri Packing",
     metaDescription:
-      "Silica gel for Hyderabad and Kotri industry: textile cartons, agri and rice packing, warehouse stock. Dispatched from the Karachi factory, close by, PKR prices, no minimum order.",
+      "Silica gel for Hyderabad and Kotri textile, rice, and warehouse packing. Dispatched fast from Karachi with PKR prices and no minimum order.",
     kicker: "Hyderabad & Kotri",
     h1: "Silica gel supplier for Hyderabad, Kotri, and interior Sindh buyers.",
     lead:
@@ -4932,7 +4932,7 @@ export const seoLandingPages = {
     slug: "silica-gel-supplier-lahore",
     title: "Silica Gel Supplier in Lahore | Factory-Direct, PKR Price",
     metaDescription:
-      "Silica gel supplier for Lahore buyers: sachets 0.5g-20g, packs to 500g, bulk beads, dispatched factory-direct from Karachi. PKR prices, no minimum order, WhatsApp quotes.",
+      "Silica gel for Lahore: 0.5g-20g sachets, packs to 500g, and bulk beads shipped from Karachi. PKR prices, no minimum order, fast WhatsApp quotes.",
     kicker: "Lahore silica gel supply",
     h1: "Silica gel supplier for Lahore packaging lines, warehouses, and exporters.",
     lead:
