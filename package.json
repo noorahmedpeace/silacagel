@@ -16,9 +16,9 @@
     "freshness:pick": "node scripts/daily-freshness.mjs pick",
     "freshness:bump": "node scripts/daily-freshness.mjs bump",
     "freshness:ai": "node scripts/daily-blog-ai-faq.mjs",
-    "cf:build": "opennextjs-cloudflare build",
-    "cf:preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy"
+    "cf:build": "opennextjs-cloudflare build && node scripts/export-static-pages.mjs",
+    "cf:preview": "npm run cf:build && opennextjs-cloudflare preview",
+    "cf:deploy": "npm run cf:build && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
