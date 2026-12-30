@@ -114,7 +114,7 @@ export function ContactContent({ rfqHref, hero }: { rfqHref: string; hero: React
             <p>
               Indicative PKR and USD bands are published on the <Link href="/pricing">pricing page</Link>. For a firm rate,
               send the format, quantity, destination port and any documents you need. The factory export desk usually
-              replies within 1 hour in Karachi business hours (same day otherwise).
+              replies within 1 hour in the Karachi daytime, and the same day otherwise.
             </p>
             {/* The form itself, not a link to it. Clarity, Aug-Sep 2026: every
                 Google Ads click landed on this page and none reached

@@ -5629,7 +5629,7 @@ export const seoLandingPages = {
     faqs: [
       {
         question: "Where is DryGelWorld located in Karachi?",
-        answer: "The head office is at A-488, Block 1, Gulshan-e-Iqbal, Karachi 74000. Production is at North Karachi Industrial Area, Sector 6B. Hours are Monday to Saturday, 8 am to 5 pm PKT, and the sales line and WhatsApp number is +92 333 022 3337.",
+        answer: "The head office is at A-488, Block 1, Gulshan-e-Iqbal, Karachi 74000. Production is at North Karachi Industrial Area, Sector 6B. We are open 24 hours, and the sales line and WhatsApp number is +92 333 022 3337. Factory pickup is Monday to Saturday, 8 am to 5 pm PKT.",
       },
       {
         question: "Can I collect silica gel from the factory in Karachi?",

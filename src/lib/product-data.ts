@@ -93,10 +93,13 @@ export const companyGeo = { latitude: 24.9205908, longitude: 67.0829491 };
 export const googleMapsUrl = "https://www.google.com/maps?cid=16604064144786581931";
 export const mapEmbedUrl =
   `https://www.google.com/maps?q=${encodeURIComponent(companyAddressFull)}&output=embed`;
-export const openingHoursDisplay = "Mon-Sat, 8:00 AM - 5:00 PM (PKT)";
-export const openingHoursDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-export const openingHoursOpen = "08:00";
-export const openingHoursClose = "17:00";
+// Owner, 31 Dec 2026: open 24 hours, the same as the Google Business Profile.
+// Factory pickup keeps its own hours (seo-landing-pages.ts).
+export const openingHoursDisplay = "Open 24 hours, every day";
+export const openingHoursDays = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+// 00:00 to 23:59 is how schema.org hours say "all day" to Google.
+export const openingHoursOpen = "00:00";
+export const openingHoursClose = "23:59";
 // Secondary, clearly-labeled MANUFACTURING FACTORY (NOT the GBP/primary NAP).
 export const factoryAddressFull =
   "1 St. 13, North Karachi Industrial Area Sector 6B, New Karachi Town, Karachi, Sindh 75950, Pakistan";

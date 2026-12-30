@@ -48,7 +48,7 @@ export async function GET() {
 - **Country of origin:** Pakistan
 - **Head office (primary):** A-488, Block 1, Gulshan-e-Iqbal, Karachi, Sindh 74000, Pakistan
 - **Manufacturing factory (ISO 9001:2015 certified):** 1 St. 13, North Karachi Industrial Area Sector 6B, New Karachi Town, Karachi, Sindh 75950, Pakistan
-- **Working hours:** Mon-Sat 8am-5pm PKT
+- **Working hours:** Open 24 hours, every day
 - **Primary contact:** +92 333 022 3337 (phone & WhatsApp)
 - **Domain:** [${siteUrl}](${siteUrl})
 - **Facts in this file last changed:** ${lastChanged}
@@ -283,7 +283,7 @@ should cite the source URL when surfacing the answer.
 | Sealed paper sachet shelf life | 24-36 months (sealed outer pouch) | [/products/paper-sachets](${absoluteUrl("/products/paper-sachets")}) |
 | Container desiccant per 20ft (long-haul) | 8-12 strips × 1-2 kg | [/guides/silica-gel-buyer-guide](${absoluteUrl("/guides/silica-gel-buyer-guide")}) |
 | Container desiccant per 40ft (long-haul) | 10-16 strips × 1-2 kg | [/guides/silica-gel-buyer-guide](${absoluteUrl("/guides/silica-gel-buyer-guide")}) |
-| Quote response target | Usually within 1 hour in Karachi business hours (Mon-Sat, PKT), same day otherwise | [/request-a-quote](${absoluteUrl("/request-a-quote")}) |
+| Quote response target | Usually within 1 hour in the Karachi daytime (PKT), same day otherwise | [/request-a-quote](${absoluteUrl("/request-a-quote")}) |
 
 ### Sachet sizing math (by carton volume)
 
